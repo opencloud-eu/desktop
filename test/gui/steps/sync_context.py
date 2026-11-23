@@ -14,6 +14,7 @@ from helpers.SyncHelper import (
     wait_for_resource_to_have_sync_error,
 )
 from helpers.SetupClientHelper import (
+    get_current_user_sync_path,
     get_temp_resource_path,
     set_current_user_sync_path,
     substitute_inline_codes,
@@ -218,6 +219,15 @@ def step(context, folder_name):
 
 @When('the user syncs the "{space_name}" space')
 def step(context, space_name):
+    set_config('syncConnectionName', space_name)
+    SyncConnectionWizard.set_sync_path(get_current_user_sync_path())
+    SyncConnectionWizard.sync_space(space_name)
+
+
+@When('the user syncs the another space "{space_name}"')
+def step(context, space_name):
+    set_config('syncConnectionName', space_name)
+    SyncConnectionWizard.open_add_space_wizard()
     SyncConnectionWizard.sync_space(space_name)
 
 
