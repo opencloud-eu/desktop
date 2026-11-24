@@ -2,6 +2,7 @@ from types import SimpleNamespace
 from urllib.parse import urlparse
 from appium.webdriver.common.appiumby import AppiumBy as By
 from selenium.common.exceptions import NoSuchElementException
+
 from helpers.ConfigHelper import get_config, is_linux, is_windows
 from helpers.AppHelper import app
 from helpers.UserHelper import get_displayname_for_user
@@ -84,7 +85,7 @@ class Toolbar:
         account_tab = Toolbar.get_account(username)
         account_tab.click()
         # confirm account is active
-        if account_tab.get_attribute("checked") != "true":
+        if not account_tab.is_checked():
             raise AssertionError(f"Account is not active: {username}")
 
     @staticmethod

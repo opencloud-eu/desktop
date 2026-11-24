@@ -1,6 +1,8 @@
+import os
 from urllib.parse import urlparse
 from os.path import join
 from PySide6.QtCore import QSettings, QUuid, QUrl, QJsonValue
+
 from helpers.SpaceHelper import get_space_id, get_personal_space_id
 from helpers.ConfigHelper import get_config, set_config, is_windows
 from helpers.SyncHelper import listen_sync_status_for_item
@@ -8,7 +10,6 @@ from helpers.api.utils import url_join
 from helpers.UserHelper import get_displayname_for_user
 from helpers.api import provisioning
 from helpers.AppHelper import create_app_session
-import os
 
 
 def substitute_inline_codes(value):

@@ -2,6 +2,7 @@ import os
 import re
 import time
 import urllib.request
+
 from pageObjects.SyncConnection import SyncConnection
 from helpers.ConfigHelper import get_config, is_windows, is_linux
 from helpers.FilesHelper import normalize_path
@@ -77,16 +78,6 @@ SYNC_PATTERNS = {
         # when adding account via New Account wizard (Windows Spaces Personal folder)
         [
             SYNC_STATUS['NOP'],
-            SYNC_STATUS['UPDATE'],
-        ],
-        [
-            SYNC_STATUS['REGISTER'],
-            SYNC_STATUS['NOP'],
-            SYNC_STATUS['UPDATE'],
-        ],
-        [
-            SYNC_STATUS['REGISTER'],
-            SYNC_STATUS['REGISTER'],
             SYNC_STATUS['UPDATE'],
         ],
         [

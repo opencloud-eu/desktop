@@ -2,16 +2,15 @@ import re
 import pyautogui
 import psutil
 import threading
-import json
 import base64
 import time
-import helpers.api.http_helper as request
 from appium.webdriver import Remote, WebElement
 from appium.options.common.base import AppiumOptions
 from appium.webdriver.common.appiumby import AppiumBy as By
 from selenium.common.exceptions import WebDriverException, NoSuchElementException
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
+
 from helpers.ConfigHelper import get_config, get_app_env, is_linux, is_windows
 from helpers.ElementHelper import get_element_center_xy
 from helpers.keys.keys_map import get_key
@@ -211,16 +210,3 @@ def get_window_location():
     display_name = get_config('app_display_name')
     window = app().find_element(By.XPATH, f"//*[contains(@name,'{display_name}')]").location
     return window['x'], window['y']
-
-
-def set_implicit_wait(timeout):
-    """
-    Set the implicit wait time for the current session.
-    """
-    session_id = app().session_id
-    body = {'ms': timeout * 1000}
-    response = request.post(
-        f'{get_config("webdriver_url")}/session/{session_id}/timeouts/implicit_wait',
-        json.dumps(body),
-    )
-    request.assert_http_status(response, 200, 'Failed to set implicit timeout')
