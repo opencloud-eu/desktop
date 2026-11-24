@@ -1,6 +1,8 @@
+import os
 from urllib.parse import urlparse
-from os.path import join
+from os.path import join, normpath
 from PySide6.QtCore import QSettings, QUuid, QUrl, QJsonValue
+
 from helpers.SpaceHelper import get_space_id, get_personal_space_id
 from helpers.ConfigHelper import get_config, set_config, is_windows
 from helpers.SyncHelper import listen_sync_status_for_item
@@ -8,7 +10,6 @@ from helpers.api.utils import url_join
 from helpers.UserHelper import get_displayname_for_user
 from helpers.api import provisioning
 from helpers.AppHelper import create_app_session
-import os
 
 
 def substitute_inline_codes(value):
@@ -41,7 +42,7 @@ def get_client_details(table):
 
 
 def create_user_sync_path(username):
-    user_sync_path = os.path.normpath(os.path.join(get_config('clientRootSyncPath'), username, ''))
+    user_sync_path = normpath(join(get_config('clientRootSyncPath'), username, ''))
     user_sync_path += os.sep if not user_sync_path.endswith(os.sep) else ''
     os.makedirs(user_sync_path, exist_ok=True)
     set_current_user_sync_path(user_sync_path)
@@ -50,7 +51,7 @@ def create_user_sync_path(username):
 
 def create_space_path(username, space='Personal'):
     user_sync_path = create_user_sync_path(username)
-    space_path = os.path.join(user_sync_path, space, '')
+    space_path = join(user_sync_path, space, '')
     os.makedirs(space_path, exist_ok=True)
     return space_path
 

@@ -4,14 +4,14 @@ import psutil
 import threading
 import json
 import base64
-import time
-import helpers.api.http_helper as request
 from appium.webdriver import Remote, WebElement
 from appium.options.common.base import AppiumOptions
 from appium.webdriver.common.appiumby import AppiumBy as By
 from selenium.common.exceptions import WebDriverException, NoSuchElementException
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
+
+import helpers.api.http_helper as request
 from helpers.ConfigHelper import get_config, get_app_env, is_linux, is_windows
 from helpers.ElementHelper import get_element_center_xy
 from helpers.keys.keys_map import get_key
@@ -57,10 +57,10 @@ def find_element(self, by, selector, timeout=None):
     Returns a visible element.
     Throws if no elements are found or if multiple visible elements are found.
     """
-    wait_time = timeout if timeout is not None else get_config('min_timeout')
-    deadline = time.time() + wait_time
+    if timeout is not None:
+        set_implicit_wait(timeout)
 
-    while True:
+    try:
         elements = self.find_elements(by, selector)
         elements_count = len(elements)
         if elements_count > 1:
@@ -68,11 +68,13 @@ def find_element(self, by, selector, timeout=None):
             if len(visible_elements) == 1:
                 return visible_elements.pop()
             raise WebDriverException(f'Found {elements_count} elements using "{by}={selector}"')
-        if elements_count == 1:
-            return elements[0]
-        if time.time() >= deadline:
+        if elements_count == 0:
             raise NoSuchElementException(f'No element found for "{by}={selector}"')
-        time.sleep(0.2)
+        return elements[0]
+    finally:
+        # reset implicit wait to default value
+        if timeout is not None:
+            set_implicit_wait(get_config('min_timeout'))
 
 
 def find_elements_with_wait(self, by, selector, timeout=get_config('min_timeout')):
@@ -90,6 +92,22 @@ def is_checked(self):
         return self.is_selected()
     if is_linux():
         return self.get_attribute("checked") == "true"
+    raise NotImplementedError("unsupported platform.")
+
+
+def is_displayed(self):
+    if is_windows():
+        return super().is_displayed()
+    if is_linux():
+        return self.get_attribute("showing") == "true"
+    raise NotImplementedError("unsupported platform.")
+
+
+def is_selected(self):
+    if is_windows():
+        return super().is_selected()
+    if is_linux():
+        return self.get_attribute("selected") == "true"
     raise NotImplementedError("unsupported platform.")
 
 
@@ -218,9 +236,16 @@ def set_implicit_wait(timeout):
     Set the implicit wait time for the current session.
     """
     session_id = app().session_id
-    body = {'ms': timeout * 1000}
-    response = request.post(
-        f'{get_config("webdriver_url")}/session/{session_id}/timeouts/implicit_wait',
-        json.dumps(body),
-    )
+    endpoint = f'{get_config("webdriver_url")}/session/{session_id}/timeouts'
+    timeout_ms = int(timeout * 1000)
+
+    if is_windows():
+        body = {'implicit': timeout_ms}
+    elif is_linux():
+        body = {'ms': timeout_ms}
+        endpoint += '/implicit_wait'
+    else:
+        raise NotImplementedError("Unsupported platform.")
+
+    response = request.post(endpoint, json.dumps(body))
     request.assert_http_status(response, 200, 'Failed to set implicit timeout')

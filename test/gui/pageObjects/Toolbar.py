@@ -2,6 +2,7 @@ from types import SimpleNamespace
 from urllib.parse import urlparse
 from appium.webdriver.common.appiumby import AppiumBy as By
 from selenium.common.exceptions import NoSuchElementException
+
 from helpers.ConfigHelper import get_config, is_linux, is_windows
 from helpers.AppHelper import app
 from helpers.UserHelper import get_displayname_for_user
@@ -11,17 +12,17 @@ from helpers.Utils import wait_for
 class Toolbar:
     NAVIGATION_BAR = SimpleNamespace(by=By.XPATH, selector="//*[@name='Navigation bar']/..")
     if is_windows():
-        ACCOUNT_TAB = SimpleNamespace(by=By.XPATH, selector="//TabItem[@Name='{text}']")
-        ADD_ACCOUNT_BUTTON = SimpleNamespace(by=By.XPATH, selector="//Button[@Name='Add Account']")
+        ACCOUNT_TAB = SimpleNamespace(by=By.XPATH, selector="//TabItem[@name='{text}']")
+        ADD_ACCOUNT_BUTTON = SimpleNamespace(by=By.XPATH, selector="//Button[@name='Add Account']")
         ACTIVITY_TAB = SimpleNamespace(by=By.NAME, selector="Activity")
         SETTINGS_TAB = SimpleNamespace(by=By.NAME, selector="Settings")
         QUIT_BUTTON = SimpleNamespace(by=By.NAME, selector="Quit")
         PERSONAL_SPACE = SimpleNamespace(
             by=By.XPATH,
             selector=(
-                "//ListItem[starts-with(@Name, 'Personal,') "
-                "and contains(@Name, 'Local folder:') "
-                "and contains(@Name, '\\{username}\\')]"
+                "//ListItem[starts-with(@name, 'Personal,') "
+                "and contains(@name, 'Local folder:') "
+                "and contains(@name, '\\{username}\\')]"
             ),
         )
     elif is_linux():
@@ -32,8 +33,6 @@ class Toolbar:
         ACTIVITY_TAB = SimpleNamespace(by=By.CLASS_NAME, selector="[page tab | Activity]")
         SETTINGS_TAB = SimpleNamespace(by=By.CLASS_NAME, selector="[page tab | Settings]")
         QUIT_BUTTON = SimpleNamespace(by=By.CLASS_NAME, selector="[push button | Quit]")
-    else:
-        raise NotImplementedError("Unsupported platform")
 
     CONFIRM_QUIT_BUTTON = SimpleNamespace(
         by=By.NAME,
@@ -84,7 +83,7 @@ class Toolbar:
         account_tab = Toolbar.get_account(username)
         account_tab.click()
         # confirm account is active
-        if account_tab.get_attribute("checked") != "true":
+        if not account_tab.is_checked():
             raise AssertionError(f"Account is not active: {username}")
 
     @staticmethod
@@ -119,10 +118,11 @@ class Toolbar:
 
     @staticmethod
     def account_has_focus(username):
+        account = Toolbar.get_account(username)
+        if account is None:
+            return False
+
         if is_windows():
-            account = Toolbar.get_account(username)
-            if account is None:
-                return False
             try:
                 personal_space = app().find_element(
                     Toolbar.PERSONAL_SPACE.by,
@@ -132,8 +132,7 @@ class Toolbar:
                 return personal_space.is_displayed()
             except NoSuchElementException:
                 return False
-        account = Toolbar.get_account(username)
-        return account.get_attribute("checked") == "true"
+        return account.is_checked()
 
     @staticmethod
     def account_exists(username):
