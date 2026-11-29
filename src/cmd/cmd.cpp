@@ -11,6 +11,7 @@
 #include "libsync/graphapi/spacesmanager.h"
 #include "libsync/logger.h"
 #include "libsync/theme.h"
+#include "networkjobs.h"
 #include "networkjobs/checkserverjobfactory.h"
 #include "networkjobs/jsonjob.h"
 #include "platform.h"
@@ -209,6 +210,58 @@ void sync(const SyncCTX &ctx, const QUrl &spaceUrl)
         exit(EXIT_FAILURE);
     }
     engine->startSync();
+}
+
+/**
+ * Create the missing parts of the remote folder, one MKCOL per path segment, starting at the space root.
+ * A 405 Method Not Allowed answer means that the folder already exists.
+ */
+void createRemoteFolder(const SyncCTX &ctx, const QUrl &spaceUrl, const QStringList &segments, qsizetype depth, const std::function<void()> &onSuccess)
+{
+    if (depth > segments.size()) {
+        onSuccess();
+        return;
+    }
+    const QString path = segments.first(depth).join(QLatin1Char('/'));
+    auto *job = new MkColJob(ctx.account, spaceUrl, path, {}, qApp);
+    QObject::connect(job, &MkColJob::finishedWithoutError, qApp, [=] {
+        qInfo() << u"Created remote folder" << path;
+        createRemoteFolder(ctx, spaceUrl, segments, depth + 1, onSuccess);
+    });
+    QObject::connect(job, &MkColJob::finishedWithError, qApp, [=](QNetworkReply *reply) {
+        if (job->httpStatusCode() == 405) {
+            createRemoteFolder(ctx, spaceUrl, segments, depth + 1, onSuccess);
+            return;
+        }
+        qCritical() << u"Failed to create remote folder" << path << u":" << reply->errorString();
+        exit(EXIT_FAILURE);
+    });
+    job->start();
+}
+
+/**
+ * Make sure the folder passed with --remote-folder exists on the server, create it if needed.
+ */
+void ensureRemoteFolder(const SyncCTX &ctx, const QUrl &spaceUrl, const std::function<void()> &onSuccess)
+{
+    const QStringList segments = ctx.options.remoteFolder.split(QLatin1Char('/'), Qt::SkipEmptyParts);
+    if (segments.isEmpty()) {
+        onSuccess();
+        return;
+    }
+    auto *job = new PropfindJob(ctx.account, spaceUrl, ctx.options.remoteFolder, PropfindJob::Depth::Zero, qApp);
+    job->setProperties({QByteArrayLiteral("resourcetype")});
+    QObject::connect(job, &PropfindJob::finishedWithoutError, qApp, onSuccess);
+    QObject::connect(job, &PropfindJob::finishedWithError, qApp, [=] {
+        if (job->httpStatusCode() == 404) {
+            qInfo() << u"Remote folder" << ctx.options.remoteFolder << u"does not exist, creating it";
+            createRemoteFolder(ctx, spaceUrl, segments, 1, onSuccess);
+            return;
+        }
+        qCritical() << u"Failed to check remote folder" << ctx.options.remoteFolder << u":" << job->reply()->errorString();
+        exit(EXIT_FAILURE);
+    });
+    job->start();
 }
 
 void setupCredentials(SyncCTX &ctx)
@@ -530,7 +583,8 @@ int main(int argc, char **argv)
 
                             // much lower age than the default since this utility is usually made to be run right after a change in the tests
                             SyncEngine::minimumFileAgeForUpload = std::chrono::seconds(0);
-                            sync(ctx, space->webdavUrl());
+                            const QUrl spaceUrl = space->webdavUrl();
+                            ensureRemoteFolder(ctx, spaceUrl, [ctx, spaceUrl] { sync(ctx, spaceUrl); });
                         });
                     }
 
