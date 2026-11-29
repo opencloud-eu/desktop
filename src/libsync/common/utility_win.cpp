@@ -129,7 +129,8 @@ void Utility::setLaunchOnStartup(const QString &appName, const QString &guiName,
     Q_UNUSED(guiName)
     Settings settings(runPathC(), QSettings::NativeFormat);
     if (enable) {
-        settings.setValue(appName, QDir::toNativeSeparators(QCoreApplication::applicationFilePath()));
+        // --no-show: the client brings its window to the front by default on Windows, which is not wanted on login
+        settings.setValue(appName, u"\"%1\" --no-show"_s.arg(QDir::toNativeSeparators(QCoreApplication::applicationFilePath())));
     } else {
         settings.remove(appName);
     }
