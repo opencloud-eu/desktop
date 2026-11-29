@@ -14,6 +14,7 @@
 
 #pragma once
 #include "accountfwd.h"
+#include "gui/opencloudguilib.h"
 #include <QDialog>
 #include <QTreeWidget>
 #include <QUrl>
@@ -32,7 +33,7 @@ class Folder;
  * @brief The SelectiveSyncWidget contains a folder tree with labels
  * @ingroup gui
  */
-class SelectiveSyncWidget : public QWidget
+class OPENCLOUD_GUI_EXPORT SelectiveSyncWidget : public QWidget
 {
     Q_OBJECT
 public:
