@@ -108,13 +108,14 @@ private Q_SLOTS:
         connect(&parser, &LsColXMLParser::directoryListingIterated, this, &TestXmlParse::slotDirectoryListingIterated);
         connect(&parser, &LsColXMLParser::finishedWithoutError, this, &TestXmlParse::slotFinishedSuccessfully);
 
-        QHash<QString, qint64> sizes;
-        QSet<QString> vaults;
-        QVERIFY(parser.parse(testXml, &sizes, &vaults, QStringLiteral("/oc/remote.php/webdav/sharefolder")));
+        QVERIFY(parser.parse(testXml, QStringLiteral("/oc/remote.php/webdav/sharefolder")));
 
         QVERIFY(_success);
-        QCOMPARE(sizes.size(), 1); // Quota info in the XML
-        QCOMPARE(vaults.size(), 1);
+        // the size and the vault marker are reported with the properties of the item
+        const auto rootProperties = _properties.value(QStringLiteral("/oc/remote.php/webdav/sharefolder"));
+        QCOMPARE(rootProperties.value(QStringLiteral("size")), QStringLiteral("121780"));
+        QVERIFY(rootProperties.contains(QStringLiteral("integrity-id")));
+        QVERIFY(!_properties.value(QStringLiteral("/oc/remote.php/webdav/sharefolder/quitte.pdf")).contains(QStringLiteral("integrity-id")));
 
         QVERIFY(_items.contains(QStringLiteral("/oc/remote.php/webdav/sharefolder/quitte.pdf")));
         QVERIFY(_items.contains(QStringLiteral("/oc/remote.php/webdav/sharefolder")));
@@ -183,13 +184,9 @@ private Q_SLOTS:
         connect(&parser, &LsColXMLParser::directoryListingIterated, this, &TestXmlParse::slotDirectoryListingIterated);
         connect(&parser, &LsColXMLParser::finishedWithoutError, this, &TestXmlParse::slotFinishedSuccessfully);
 
-        QHash<QString, qint64> sizes;
-        QSet<QString> vaults;
-        QVERIFY(false == parser.parse(testXml, &sizes, &vaults, QStringLiteral("/oc/remote.php/webdav/sharefolder"))); // verify false
+        QVERIFY(false == parser.parse(testXml, QStringLiteral("/oc/remote.php/webdav/sharefolder"))); // verify false
 
         QVERIFY(!_success);
-        QVERIFY(sizes.size() == 0); // No quota info in the XML
-        QVERIFY(vaults.size() == 0);
 
         QVERIFY(_items.size() == 0); // FIXME: We should change the parser to not emit during parsing but at the end
 
@@ -206,13 +203,9 @@ private Q_SLOTS:
         connect(&parser, &LsColXMLParser::directoryListingIterated, this, &TestXmlParse::slotDirectoryListingIterated);
         connect(&parser, &LsColXMLParser::finishedWithoutError, this, &TestXmlParse::slotFinishedSuccessfully);
 
-        QHash<QString, qint64> sizes;
-        QSet<QString> vaults;
-        QVERIFY(false == parser.parse(testXml, &sizes, &vaults, QStringLiteral("/oc/remote.php/webdav/sharefolder"))); // verify false
+        QVERIFY(false == parser.parse(testXml, QStringLiteral("/oc/remote.php/webdav/sharefolder"))); // verify false
 
         QVERIFY(!_success);
-        QVERIFY(sizes.size() == 0); // No quota info in the XML
-        QVERIFY(vaults.size() == 0);
 
         QVERIFY(_items.size() == 0); // FIXME: We should change the parser to not emit during parsing but at the end
         QVERIFY(_subdirs.size() == 0);
@@ -228,13 +221,9 @@ private Q_SLOTS:
         connect(&parser, &LsColXMLParser::directoryListingIterated, this, &TestXmlParse::slotDirectoryListingIterated);
         connect(&parser, &LsColXMLParser::finishedWithoutError, this, &TestXmlParse::slotFinishedSuccessfully);
 
-        QHash<QString, qint64> sizes;
-        QSet<QString> vaults;
-        QVERIFY(false == parser.parse(testXml, &sizes, &vaults, QStringLiteral("/oc/remote.php/webdav/sharefolder"))); // verify false
+        QVERIFY(false == parser.parse(testXml, QStringLiteral("/oc/remote.php/webdav/sharefolder"))); // verify false
 
         QVERIFY(!_success);
-        QVERIFY(sizes.size() == 0); // No quota info in the XML
-        QVERIFY(vaults.size() == 0);
 
         QVERIFY(_items.size() == 0); // FIXME: We should change the parser to not emit during parsing but at the end
         QVERIFY(_subdirs.size() == 0);
@@ -267,9 +256,7 @@ private Q_SLOTS:
         connect(&parser, &LsColXMLParser::directoryListingIterated, this, &TestXmlParse::slotDirectoryListingIterated);
         connect(&parser, &LsColXMLParser::finishedWithoutError, this, &TestXmlParse::slotFinishedSuccessfully);
 
-        QHash<QString, qint64> sizes;
-        QSet<QString> vaults;
-        QVERIFY(!parser.parse(testXml, &sizes, &vaults, QStringLiteral("/oc/remote.php/webdav/sharefolder")));
+        QVERIFY(!parser.parse(testXml, QStringLiteral("/oc/remote.php/webdav/sharefolder")));
         QVERIFY(!_success);
     }
 
@@ -331,9 +318,7 @@ private Q_SLOTS:
         connect(&parser, &LsColXMLParser::directoryListingIterated, this, &TestXmlParse::slotDirectoryListingIterated);
         connect(&parser, &LsColXMLParser::finishedWithoutError, this, &TestXmlParse::slotFinishedSuccessfully);
 
-        QHash<QString, qint64> sizes;
-        QSet<QString> vaults;
-        QVERIFY(false == parser.parse(testXml, &sizes, &vaults, QStringLiteral("/oc/remote.php/webdav/sharefolder")));
+        QVERIFY(false == parser.parse(testXml, QStringLiteral("/oc/remote.php/webdav/sharefolder")));
         QVERIFY(!_success);
     }
 
@@ -395,9 +380,7 @@ private Q_SLOTS:
         connect(&parser, &LsColXMLParser::directoryListingIterated, this, &TestXmlParse::slotDirectoryListingIterated);
         connect(&parser, &LsColXMLParser::finishedWithoutError, this, &TestXmlParse::slotFinishedSuccessfully);
 
-        QHash<QString, qint64> sizes;
-        QSet<QString> vaults;
-        QVERIFY(false == parser.parse(testXml, &sizes, &vaults, QStringLiteral("/oc/remote.php/webdav/sharefolder")));
+        QVERIFY(false == parser.parse(testXml, QStringLiteral("/oc/remote.php/webdav/sharefolder")));
         QVERIFY(!_success);
     }
 
@@ -458,9 +441,7 @@ private Q_SLOTS:
         connect(&parser, &LsColXMLParser::directoryListingIterated, this, &TestXmlParse::slotDirectoryListingIterated);
         connect(&parser, &LsColXMLParser::finishedWithoutError, this, &TestXmlParse::slotFinishedSuccessfully);
 
-        QHash<QString, qint64> sizes;
-        QSet<QString> vaults;
-        QVERIFY(parser.parse(testXml, &sizes, &vaults, QString::fromUtf8("/ä")));
+        QVERIFY(parser.parse(testXml, QString::fromUtf8("/ä")));
         QVERIFY(_success);
 
         QVERIFY(_items.contains(QString::fromUtf8("/ä/ä.pdf")));
@@ -521,7 +502,7 @@ private Q_SLOTS:
         connect(&parser, &LsColXMLParser::directoryListingIterated, this, &TestXmlParse::slotDirectoryListingIterated);
         connect(&parser, &LsColXMLParser::finishedWithoutError, this, &TestXmlParse::slotFinishedSuccessfully);
 
-        QVERIFY(parser.parse(testXml, nullptr, nullptr, QStringLiteral("/dav")));
+        QVERIFY(parser.parse(testXml, QStringLiteral("/dav")));
         QVERIFY(_success);
         QCOMPARE(_items.size(), 3);
 

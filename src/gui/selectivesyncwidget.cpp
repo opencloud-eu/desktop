@@ -99,15 +99,25 @@ QSize SelectiveSyncWidget::sizeHint() const
     return QWidget::sizeHint().expandedTo(QSize(600, 600));
 }
 
-void SelectiveSyncWidget::refreshFolders()
+PropfindJob *SelectiveSyncWidget::listFolder(const QString &path)
 {
-    auto *job = new PropfindJob(_account, davUrl(), _folderPath, PropfindJob::Depth::One, this);
+    auto *job = new PropfindJob(_account, davUrl(), path, PropfindJob::Depth::One, this);
     job->setProperties({
         QByteArrayLiteral("resourcetype"), //
         QByteArrayLiteral("http://owncloud.org/ns:size"), //
         QByteArrayLiteral("ocrclone:integrity-id"), // vault files
     });
-    connect(job, &PropfindJob::directoryListingSubfolders, this, &SelectiveSyncWidget::slotUpdateDirectories);
+    // collect the listing item by item, and update the tree once it is complete
+    auto entries = std::make_shared<QList<ListingEntry>>();
+    connect(job, &PropfindJob::directoryListingIterated, this,
+        [entries](const QString &href, const QMap<QString, QString> &properties) { entries->append({href, properties}); });
+    connect(job, &PropfindJob::finishedWithoutError, this, [entries, this] { updateDirectories(*entries); });
+    return job;
+}
+
+void SelectiveSyncWidget::refreshFolders()
+{
+    auto *job = listFolder(_folderPath);
     connect(job, &PropfindJob::finishedWithError, this, [job, this] {
         if (job->reply()->error() == QNetworkReply::ContentNotFoundError) {
             _loading->setText(tr("Currently there are no subfolders on the server."));
@@ -208,22 +218,33 @@ void SelectiveSyncWidget::recursiveInsert(QTreeWidgetItem *parent, QStringList p
     }
 }
 
-void SelectiveSyncWidget::slotUpdateDirectories(QStringList list)
+void SelectiveSyncWidget::updateDirectories(const QList<ListingEntry> &entries)
 {
-    auto job = qobject_cast<PropfindJob *>(sender());
     QScopedValueRollback<bool> isInserting(_inserting, true);
 
     SelectiveSyncTreeViewItem *root = static_cast<SelectiveSyncTreeViewItem *>(_folderTree->topLevelItem(0));
 
     const QString rootPath = Utility::ensureTrailingSlash(Utility::concatUrlPath(davUrl(), _folderPath).path());
 
-    // Check for excludes.
-    list.erase(std::remove_if(list.begin(), list.end(),
-                   [&rootPath, &job, this](const QString &it) {
-                       return _excludedFiles.isExcludedRemote(it, rootPath, FolderMan::instance()->ignoreHiddenFiles(), ItemTypeDirectory)
-                           || job->vaults().contains(it);
-                   }),
-        list.end());
+    // the folders of the listing, with a trailing slash, without excluded folders and vaults
+    QStringList list;
+    QHash<QString, qint64> sizes;
+    for (const auto &entry : entries) {
+        if (!entry.properties.value(QStringLiteral("resourcetype")).contains(QLatin1String("collection"))) {
+            continue;
+        }
+        const QString path = Utility::ensureTrailingSlash(entry.href);
+        if (entry.properties.contains(QStringLiteral("integrity-id"))
+            || _excludedFiles.isExcludedRemote(path, rootPath, FolderMan::instance()->ignoreHiddenFiles(), ItemTypeDirectory)) {
+            continue;
+        }
+        list.append(path);
+        bool ok = false;
+        const qint64 size = entry.properties.value(QStringLiteral("size")).toLongLong(&ok);
+        if (ok) {
+            sizes.insert(path, size);
+        }
+    }
 
     QStringList relativeList;
     relativeList.reserve(list.size());
@@ -258,7 +279,7 @@ void SelectiveSyncWidget::slotUpdateDirectories(QStringList list)
         root->setIcon(0, Resources::JsonTheme::instance().applicationIcon());
         root->setData(0, Qt::UserRole, QString());
         root->setCheckState(0, Qt::Checked);
-        qint64 size = job ? job->sizes().value(rootPath, -1) : -1;
+        const qint64 size = sizes.value(rootPath, -1);
         if (size >= 0) {
             root->setText(1, Utility::octetsToString(size));
             root->setData(1, Qt::UserRole, size);
@@ -273,7 +294,7 @@ void SelectiveSyncWidget::slotUpdateDirectories(QStringList list)
 
     Utility::sortFilenames(relativeList);
     for (const QString &path : std::as_const(relativeList)) {
-        const auto size = job ? job->sizes().value(Utility::ensureTrailingSlash(Utility::concatUrlPathItems({rootPath, path}))) : 0;
+        const auto size = sizes.value(Utility::ensureTrailingSlash(Utility::concatUrlPathItems({rootPath, path})));
         const QStringList paths = path.split(QLatin1Char('/'), Qt::SkipEmptyParts);
         if (paths.isEmpty()) {
             continue;
@@ -299,14 +320,7 @@ void SelectiveSyncWidget::slotItemExpanded(QTreeWidgetItem *item)
     if (dir.isEmpty()) {
         return;
     }
-    PropfindJob *job = new PropfindJob(_account, davUrl(), Utility::concatUrlPathItems({_folderPath, dir}), PropfindJob::Depth::One, this);
-    job->setProperties({
-        QByteArrayLiteral("resourcetype"), //
-        QByteArrayLiteral("http://owncloud.org/ns:size"), //
-        QByteArrayLiteral("ocrclone:integrity-id"), // vault files
-    });
-    connect(job, &PropfindJob::directoryListingSubfolders, this, &SelectiveSyncWidget::slotUpdateDirectories);
-    job->start();
+    listFolder(Utility::concatUrlPathItems({_folderPath, dir}))->start();
 }
 
 void SelectiveSyncWidget::slotItemChanged(QTreeWidgetItem *item, int col)
