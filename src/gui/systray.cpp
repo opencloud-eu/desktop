@@ -13,6 +13,7 @@
  */
 
 #include "systray.h"
+#include "traystatus.h"
 
 #include "common/restartmanager.h"
 #include "gui/accountmanager.h"
@@ -93,12 +94,15 @@ Systray::Systray(QObject *parent)
             ocApp()->showSettings();
         }
     });
-    connect(AccountManager::instance(), &AccountManager::accountAdded, this,
-        [this](AccountStatePtr accountState) { connect(accountState.data(), &AccountState::stateChanged, this, &Systray::slotComputeOverallSyncStatus); });
-    connect(FolderMan::instance(), &FolderMan::folderSyncStateChange, this, &Systray::slotComputeOverallSyncStatus);
+    auto *status = new TrayStatus(this);
+    auto updateStatus = [this, status] {
+        setIcon(getIcon(status->syncResult()));
+        setToolTip(status->toolTip());
+    };
+    connect(status, &TrayStatus::changed, this, updateStatus);
 
     // init systray
-    slotComputeOverallSyncStatus();
+    updateStatus();
     computeContextMenu();
     show();
 }
@@ -110,85 +114,6 @@ void Systray::setToolTip(const QString &tip)
 #else
     QSystemTrayIcon::setToolTip(u"%1\n%2"_s.arg(Resources::JsonTheme::instance().applicationDisplayName(), tip));
 #endif
-}
-
-void Systray::slotComputeOverallSyncStatus()
-{
-    auto getIconFromStatus = [](const SyncResult::Status &status) { return getIcon(SyncResult{status}); };
-    bool allSignedOut = true;
-    bool allPaused = true;
-    QVector<AccountStatePtr> problemAccounts;
-
-    for (const auto &a : AccountManager::instance()->accounts()) {
-        if (!a->isSignedOut()) {
-            allSignedOut = false;
-        }
-        if (!a->isConnected()) {
-            problemAccounts.append(a);
-        }
-    }
-
-    const auto &map = FolderMan::instance()->folders();
-    for (auto *f : map) {
-        if (!f->isSyncPaused()) {
-            allPaused = false;
-        }
-    }
-
-    if (!problemAccounts.empty()) {
-        setIcon(getIconFromStatus(SyncResult::Status::Offline));
-#ifdef Q_OS_WIN
-        // Windows has a 128-char tray tooltip length limit.
-        QStringList accountNames;
-        for (const auto &a : std::as_const(problemAccounts)) {
-            accountNames.append(a->account()->displayNameWithHost());
-        }
-        setToolTip(tr("Disconnected from %1").arg(accountNames.join(QLatin1String(", "))));
-#else
-        QStringList messages;
-        messages.append(tr("Disconnected from accounts:"));
-        for (const auto &a : std::as_const(problemAccounts)) {
-            QString message = tr("Account %1").arg(a->account()->displayNameWithHost());
-            if (!a->connectionErrors().empty()) {
-                message += QLatin1String("\n") + a->connectionErrors().join(QLatin1String("\n"));
-            }
-            messages.append(message);
-        }
-        setToolTip(messages.join(QLatin1String("\n\n")));
-#endif
-        return;
-    }
-
-    if (allSignedOut) {
-        setIcon(getIconFromStatus(SyncResult::Status::Offline));
-        setToolTip(tr("Please sign in"));
-        return;
-    } else if (allPaused) {
-        setIcon(getIconFromStatus(SyncResult::Paused));
-        setToolTip(tr("Account synchronization is disabled"));
-        return;
-    }
-
-    // display the info of the least successful sync (eg. do not just display the result of the latest sync)
-    QString trayMessage;
-
-    auto trayOverallStatusResult = FolderMan::trayOverallStatus(map);
-    const QIcon statusIcon = getIcon(trayOverallStatusResult.overallStatus());
-    setIcon(statusIcon);
-
-    // create the tray blob message, check if we have an defined state
-#ifdef Q_OS_WIN
-    // Windows has a 128-char tray tooltip length limit.
-    trayMessage = FolderMan::instance()->trayTooltipStatusString(trayOverallStatusResult.overallStatus(), false);
-#else
-    QStringList allStatusStrings;
-    for (auto *folder : map) {
-        QString folderMessage = FolderMan::trayTooltipStatusString(folder->syncResult(), folder->isSyncPaused());
-        allStatusStrings += tr("Space »%1«: %2").arg(folder->shortGuiLocalPath(), folderMessage);
-    }
-    trayMessage = allStatusStrings.join(QLatin1String("\n"));
-#endif
-    setToolTip(trayMessage);
 }
 
 void Systray::computeContextMenu()
