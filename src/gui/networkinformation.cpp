@@ -3,6 +3,8 @@
 
 #include "networkinformation.h"
 
+#include "libsync/configfile.h"
+
 #include <QLoggingCategory>
 
 using namespace OCC;
@@ -60,11 +62,37 @@ NetworkInformation *NetworkInformation::instance()
 
 bool NetworkInformation::isMetered()
 {
+    if (_forcedMetered) {
+        return true;
+    }
+
     if (auto *qNetInfo = QNetworkInformation::instance()) {
         return qNetInfo->isMetered();
     }
 
     return false;
+}
+
+bool NetworkInformation::isSyncPausedByNetwork()
+{
+    return isBehindCaptivePortal() || (isMetered() && ConfigFile().pauseSyncWhenMetered());
+}
+
+bool NetworkInformation::isForcedMetered() const
+{
+    return _forcedMetered;
+}
+
+void NetworkInformation::setForcedMetered(bool onoff)
+{
+    if (_forcedMetered != onoff) {
+        const bool wasMetered = isMetered();
+        _forcedMetered = onoff;
+        qCDebug(lcNetInfo) << u"Switching forced metered connection to" << onoff;
+        if (wasMetered != isMetered()) {
+            Q_EMIT isMeteredChanged(isMetered());
+        }
+    }
 }
 
 bool NetworkInformation::supports(Features features) const
