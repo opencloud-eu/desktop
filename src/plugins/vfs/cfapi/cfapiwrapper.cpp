@@ -440,13 +440,19 @@ void OCC::CfApiWrapper::registerSyncRoot(const VfsSetupParams &params, const std
                     }
                     // With package identity Register intermittently fails with ERROR_NOT_FOUND, leaving an incomplete registration
                     // that can't be unregistered. Repeating the registration succeeds.
+                    // It also intermittently fails with ERROR_NO_MORE_ITEMS ("No more data is available") and ERROR_KEY_DELETED
+                    // ("Illegal operation attempted on a registry key that has been marked for deletion"), seen in CI on x64 and arm64.
                     constexpr int maxAttempts = 5;
+                    const auto isTransientError = [](const winrt::hresult &code) {
+                        return code == HRESULT_FROM_WIN32(ERROR_NOT_FOUND) || code == HRESULT_FROM_WIN32(ERROR_NO_MORE_ITEMS)
+                            || code == HRESULT_FROM_WIN32(ERROR_KEY_DELETED);
+                    };
                     for (int attempt = 1;; ++attempt) {
                         try {
                             winrt::StorageProviderSyncRootManager::Register(info);
                             break;
                         } catch (const winrt::hresult_error &ex) {
-                            if (ex.code() != HRESULT_FROM_WIN32(ERROR_NOT_FOUND) || attempt == maxAttempts) {
+                            if (!isTransientError(ex.code()) || attempt == maxAttempts) {
                                 throw;
                             }
                             qCWarning(lcCfApiWrapper) << u"Failed to register sync root, retrying" << id << u"attempt:" << attempt
