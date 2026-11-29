@@ -15,6 +15,8 @@
 #ifndef IGNORELISTEDITOR_H
 #define IGNORELISTEDITOR_H
 
+#include "gui/opencloudguilib.h"
+
 #include <QDialog>
 
 class QListWidgetItem;
@@ -29,7 +31,7 @@ namespace Ui {
  * @brief The IgnoreListEditor class
  * @ingroup gui
  */
-class IgnoreListEditor : public QDialog
+class OPENCLOUD_GUI_EXPORT IgnoreListEditor : public QDialog
 {
     Q_OBJECT
 
