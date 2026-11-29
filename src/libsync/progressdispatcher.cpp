@@ -64,10 +64,17 @@ QString Progress::asActionString(const SyncFileItem &item)
     case CSYNC_INSTRUCTION_SYNC:
     case CSYNC_INSTRUCTION_NEW:
     case CSYNC_INSTRUCTION_TYPE_CHANGE:
-        if (item._direction != SyncFileItem::Up)
+        if (item._direction != SyncFileItem::Up) {
+            // no content is transferred for virtual files, only a placeholder is created or the local content is dropped
+            if (item._type == ItemTypeVirtualFile) {
+                return QCoreApplication::translate("progress", "creating virtual file");
+            } else if (item._type == ItemTypeVirtualFileDehydration) {
+                return QCoreApplication::translate("progress", "replacing by virtual file");
+            }
             return QCoreApplication::translate("progress", "downloading");
-        else
+        } else {
             return QCoreApplication::translate("progress", "uploading");
+        }
     case CSYNC_INSTRUCTION_REMOVE:
         return QCoreApplication::translate("progress", "deleting");
     case CSYNC_INSTRUCTION_RENAME:
