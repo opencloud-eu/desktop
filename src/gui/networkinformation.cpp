@@ -34,8 +34,13 @@ void loadQNetworkInformationBackend()
 
     if (auto qni = QNetworkInformation::instance()) {
         QObject::connect(qni, &QNetworkInformation::reachabilityChanged, qni, [qni](QNetworkInformation::Reachability reachability) {
-            qCInfo(lcNetInfo) << u"Connection Status changed to:" << reachability << u"captive portal status:" << qni->isBehindCaptivePortal();
+            qCInfo(lcNetInfo) << u"Connection Status changed to:" << reachability << u"captive portal status:" << qni->isBehindCaptivePortal() << u"metered:"
+                              << qni->isMetered();
         });
+        QObject::connect(qni, &QNetworkInformation::isMeteredChanged, qni,
+            [](bool isMetered) { qCInfo(lcNetInfo) << u"Metered connection status changed to:" << isMetered; });
+        qCInfo(lcNetInfo) << u"Initial network status: reachability:" << qni->reachability() << u"captive portal:" << qni->isBehindCaptivePortal()
+                          << u"metered:" << qni->isMetered();
     }
 }
 
