@@ -79,7 +79,15 @@ void displayHelpText(const QString &t)
 
 struct CommandLineOptions
 {
+    // On Windows, launching the client from the start menu or a shortcut is a user interaction,
+    // so the client comes to the front by default. Autostart passes --no-show.
+    // On other platforms the client starts in the background by default, to not show up on
+    // session restore or autostart.
+#ifdef Q_OS_WIN
+    bool show = true;
+#else
     bool show = false;
+#endif
     bool quitInstance = false;
 
     QString logDir;
@@ -121,8 +129,10 @@ CommandLineOptions parseOptions(const QStringList &arguments)
     parser.addOption(showSettingsLegacyOption);
 
     auto showOption = addOption({{QStringLiteral("s"), QStringLiteral("show")},
-        QApplication::translate("CommandLine",
-            "Start with the main window visible, or if it is already running, bring it to the front. By default, the client launches in the background.")});
+        QApplication::translate("CommandLine", "Start with the main window visible, or if it is already running, bring it to the front.")});
+    auto noShowOption = addOption({QStringLiteral("no-show"),
+        QApplication::translate(
+            "CommandLine", "Start in the background without showing the main window. This is the default on all platforms except Windows.")});
     auto quitInstanceOption = addOption({{QStringLiteral("q"), QStringLiteral("quit")}, QApplication::translate("CommandLine", "Quit the running instance.")});
     auto logFileOption = addOption(
         {QStringLiteral("logfile"), QApplication::translate("CommandLine", "Write log to file (use - to write to stdout)."), QStringLiteral("filename")});
@@ -137,10 +147,18 @@ CommandLineOptions parseOptions(const QStringList &arguments)
 
     CommandLineOptions out;
     if (parser.isSet(showOption) || parser.isSet(showSettingsLegacyOption)) {
+        if (parser.isSet(noShowOption)) {
+            displayHelpText(QApplication::translate("CommandLine", "--show and --no-show are mutually exclusive"));
+            std::exit(1);
+        }
         out.show = true;
+    } else if (parser.isSet(noShowOption)) {
+        out.show = false;
     }
     if (parser.isSet(quitInstanceOption)) {
         out.quitInstance = true;
+        // don't bring the window to the front just to quit
+        out.show = false;
     }
     if (parser.isSet(logFileOption)) {
         out.logFile = parser.value(logFileOption);
@@ -442,11 +460,11 @@ int main(int argc, char **argv)
                 return -1;
             }
 
-            QStringList args = app.arguments();
-            if (args.size() > 1) {
-                QString msg = args.join(QLatin1String("|"));
-                if (!singleApplication.sendMessage((msgParseOptionsC() + msg).toUtf8()))
-                    return -1;
+            // Always notify the running instance, even without arguments: depending on the platform
+            // default, a plain start brings the running instance to the front.
+            const QString msg = app.arguments().join(QLatin1String("|"));
+            if (!singleApplication.sendMessage((msgParseOptionsC() + msg).toUtf8())) {
+                return -1;
             }
 
             return 0;
