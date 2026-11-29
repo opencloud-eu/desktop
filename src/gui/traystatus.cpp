@@ -11,9 +11,20 @@ using namespace OCC;
 TrayStatus::TrayStatus(QObject *parent)
     : QObject(parent)
 {
-    connect(AccountManager::instance(), &AccountManager::accountAdded, this,
-        [this](AccountStatePtr accountState) { connect(accountState.data(), &AccountState::stateChanged, this, &TrayStatus::recompute); });
+    auto watchAccount = [this](
+                            const AccountStatePtr &accountState) { connect(accountState.data(), &AccountState::stateChanged, this, &TrayStatus::recompute); };
+    // the accounts are usually restored before the tray is created
+    for (const auto &accountState : AccountManager::instance()->accounts()) {
+        watchAccount(accountState);
+    }
+    connect(AccountManager::instance(), &AccountManager::accountAdded, this, [this, watchAccount](const AccountStatePtr &accountState) {
+        watchAccount(accountState);
+        recompute();
+    });
+    connect(AccountManager::instance(), &AccountManager::accountRemoved, this, &TrayStatus::recompute);
     connect(FolderMan::instance(), &FolderMan::folderSyncStateChange, this, &TrayStatus::recompute);
+    // a removed folder is paused before it is unloaded, recompute once it is gone
+    connect(FolderMan::instance(), &FolderMan::folderListChanged, this, &TrayStatus::recompute);
     recompute();
 }
 
