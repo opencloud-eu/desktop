@@ -43,6 +43,7 @@ endif()
 opencloud_add_test(ExcludedFiles)
 
 opencloud_add_test(Utility)
+opencloud_add_test(AccountBar)
 
 opencloud_add_test(SyncEngine)
 
