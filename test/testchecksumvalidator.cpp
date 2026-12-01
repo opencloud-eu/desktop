@@ -5,9 +5,9 @@
  *
  */
 
-#include <QtTest>
 #include <QDir>
 #include <QString>
+#include <QTest>
 
 #include "common/checksums.h"
 #include "common/utility.h"

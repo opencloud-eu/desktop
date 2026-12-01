@@ -12,7 +12,7 @@
  * for more details.
  */
 
-#include <QtTest>
+#include <QTest>
 
 #include "gui/connectionvalidator.h"
 #include "libsync/abstractnetworkjob.h"

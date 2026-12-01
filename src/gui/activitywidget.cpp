@@ -14,15 +14,13 @@
 
 #include "activitywidget.h"
 
-
 #include "issueswidget.h"
 #include "protocolwidget.h"
 #include "resources/fonticon.h"
 #include "theme.h"
 
-#include <QtGui>
-#include <QtWidgets>
-
+#include <QHBoxLayout>
+#include <QTabWidget>
 
 using namespace std::chrono;
 using namespace std::chrono_literals;

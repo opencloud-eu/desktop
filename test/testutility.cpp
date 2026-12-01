@@ -26,7 +26,7 @@
 
 #include <QDomDocument>
 #include <QTemporaryDir>
-#include <QtTest>
+#include <QTest>
 
 
 using namespace Qt::Literals::StringLiterals;

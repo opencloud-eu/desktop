@@ -5,9 +5,9 @@
  *
  */
 
-#include <qglobal.h>
 #include <QTemporaryDir>
-#include <QtTest>
+#include <QTest>
+#include <qglobal.h>
 
 #include "account.h"
 #include "accountstate.h"

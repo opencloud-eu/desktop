@@ -11,7 +11,7 @@
 #include <syncengine.h>
 #include <localdiscoverytracker.h>
 
-#include <QtTest>
+#include <QTest>
 
 using namespace OCC;
 using namespace std::chrono_literals;

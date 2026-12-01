@@ -4,8 +4,8 @@
    any purpose.
 */
 
-#include <QtTest>
 #include <QDebug>
+#include <QTest>
 
 #include "owncloudpropagator_p.h"
 #include "propagatedownload.h"

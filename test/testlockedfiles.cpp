@@ -11,7 +11,7 @@
 #include "testutils.h"
 #include "testutils/syncenginetestutils.h"
 
-#include <QtTest>
+#include <QTest>
 
 using namespace std::chrono_literals;
 using namespace OCC;

@@ -7,7 +7,7 @@
 
 #include "libsync/csync_exclude.h"
 #include "testutils/syncenginetestutils.h"
-#include <QtTest>
+#include <QTest>
 
 using namespace Qt::Literals::StringLiterals;
 

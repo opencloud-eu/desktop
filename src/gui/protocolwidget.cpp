@@ -12,8 +12,9 @@
  * for more details.
  */
 
-#include <QtGui>
-#include <QtWidgets>
+#include <QActionGroup>
+#include <QClipboard>
+#include <QMenu>
 
 #include "accountmanager.h"
 #include "accountstate.h"
@@ -40,7 +41,7 @@ ProtocolWidget::ProtocolWidget(QWidget *parent)
     connect(ProgressDispatcher::instance(), &ProgressDispatcher::itemCompleted,
         this, &ProtocolWidget::slotItemCompleted);
 
-    connect(_ui->_tableView, &QTreeWidget::customContextMenuRequested, this, &ProtocolWidget::slotItemContextMenu);
+    connect(_ui->_tableView, &QTableView::customContextMenuRequested, this, &ProtocolWidget::slotItemContextMenu);
 
     // Build the model-view "stack":
     //  _model <- _sortModel <- _statusSortModel <- _tableView
