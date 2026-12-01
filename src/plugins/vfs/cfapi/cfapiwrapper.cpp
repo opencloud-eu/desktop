@@ -625,8 +625,12 @@ OCC::Result<void, QString> OCC::CfApiWrapper::createPlaceholderInfo(
         qCWarning(lcCfApiWrapper) << errorMessage;
         return errorMessage;
     }
+    // The parent is not a placeholder yet if it was created locally and on the server with the same name:
+    // it is only converted after all its children were propagated.
     const auto parentInfo = findPlaceholderInfo<CF_PLACEHOLDER_BASIC_INFO>(parentHandle);
-    Q_ASSERT(parentInfo);
+    if (!parentInfo) {
+        qCDebug(lcCfApiWrapper) << u"The parent of" << path.native() << u"is not a placeholder yet, using the inherited pin state";
+    }
     const auto state = parentInfo && parentInfo.pinState() == PinState::OnlineOnly ? PinState::OnlineOnly : PinState::Inherited;
 
     const auto handle = OCC::Utility::Handle::createHandle(path);

@@ -128,6 +128,29 @@ private Q_SLOTS:
         QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
     }
 
+    // The same new folder on both sides: the local folder is not a placeholder yet while the remote files are created in it
+    void testSameNewDirOnBothSides()
+    {
+        QFETCH_GLOBAL(Vfs::Mode, vfsMode);
+        QFETCH_GLOBAL(bool, filesAreDehydrated);
+
+        FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12(), vfsMode, filesAreDehydrated);
+        ItemCompletedSpy completeSpy(fakeFolder);
+        fakeFolder.remoteModifier().mkdir(QStringLiteral("offline"));
+        fakeFolder.remoteModifier().insert(QStringLiteral("offline/remote"));
+        fakeFolder.localModifier().mkdir(QStringLiteral("offline"));
+        fakeFolder.localModifier().insert(QStringLiteral("offline/local"));
+
+        QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+        QVERIFY(itemDidCompleteSuccessfully(completeSpy, QStringLiteral("offline/remote")));
+        QVERIFY(itemDidCompleteSuccessfully(completeSpy, QStringLiteral("offline/local")));
+        QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
+
+        // the folder is in sync afterwards
+        QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+        QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
+    }
+
     void testLocalDelete() {
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
