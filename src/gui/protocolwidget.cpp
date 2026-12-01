@@ -16,17 +16,17 @@
 #include <QClipboard>
 #include <QMenu>
 
-#include "accountmanager.h"
-#include "accountstate.h"
-#include "commonstrings.h"
-#include "folder.h"
-#include "folderman.h"
-#include "guiutility.h"
-#include "openfilemanager.h"
-#include "protocolwidget.h"
-#include "syncfileitem.h"
+#include "gui/accountmanager.h"
+#include "gui/accountstate.h"
+#include "gui/commonstrings.h"
+#include "gui/folder.h"
+#include "gui/folderman.h"
+#include "gui/guiutility.h"
+#include "gui/openfilemanager.h"
+#include "gui/protocolwidget.h"
+#include "libsync/syncfileitem.h"
 
-#include "models/expandingheaderview.h"
+#include "gui/models/expandingheaderview.h"
 
 #include "ui_protocolwidget.h"
 

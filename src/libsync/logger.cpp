@@ -12,9 +12,9 @@
  * for more details.
  */
 
-#include "logger.h"
-#include "configfile.h"
-#include "theme.h"
+#include "libsync/logger.h"
+#include "libsync/configfile.h"
+#include "libsync/theme.h"
 
 #include <QCoreApplication>
 #include <QDir>

@@ -5,9 +5,9 @@
  *
  */
 
+#include "libsync/syncengine.h"
 #include "testutils/syncenginetestutils.h"
 #include <QTest>
-#include <syncengine.h>
 
 using namespace OCC;
 

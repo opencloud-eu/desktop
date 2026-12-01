@@ -15,21 +15,21 @@
 #include <QActionGroup>
 #include <QMenu>
 
-#include "account.h"
-#include "accountmanager.h"
-#include "commonstrings.h"
-#include "folder.h"
-#include "folderman.h"
+#include "gui/accountmanager.h"
+#include "gui/commonstrings.h"
+#include "gui/folder.h"
+#include "gui/folderman.h"
+#include "gui/issueswidget.h"
 #include "gui/models/expandingheaderview.h"
-#include "issueswidget.h"
+#include "libsync/account.h"
 
+#include "gui/models/models.h"
+#include "gui/protocolwidget.h"
 #include "libsync/configfile.h"
-#include "models/models.h"
-#include "protocolwidget.h"
+#include "libsync/syncengine.h"
+#include "libsync/syncfileitem.h"
+#include "libsync/theme.h"
 #include "resources/jsontheme.h"
-#include "syncengine.h"
-#include "syncfileitem.h"
-#include "theme.h"
 
 #include "ui_issueswidget.h"
 

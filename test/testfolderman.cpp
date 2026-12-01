@@ -9,23 +9,23 @@
 #include <QTest>
 #include <qglobal.h>
 
-#include "account.h"
-#include "accountstate.h"
-#include "common/syncjournaldb.h"
-#include "common/syncjournalfilerecord.h"
-#include "common/utility.h"
-#include "configfile.h"
-#include "filesystem.h"
-#include "folder.h"
-#include "folderman.h"
-#include "syncfileitem.h"
+#include "gui/accountstate.h"
+#include "gui/folder.h"
+#include "gui/folderman.h"
+#include "libsync/account.h"
+#include "libsync/common/syncjournaldb.h"
+#include "libsync/common/syncjournalfilerecord.h"
+#include "libsync/common/utility.h"
+#include "libsync/configfile.h"
+#include "libsync/filesystem.h"
+#include "libsync/syncfileitem.h"
 
 #include "testutils/testutils.h"
 
 #ifndef Q_OS_WIN
 #include <unistd.h>
 #else
-#include "common/utility_win.h"
+#include "libsync/common/utility_win.h"
 #endif
 
 using namespace OCC;

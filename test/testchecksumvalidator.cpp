@@ -9,11 +9,11 @@
 #include <QString>
 #include <QTest>
 
-#include "common/checksums.h"
-#include "common/utility.h"
-#include "filesystem.h"
-#include "networkjobs.h"
-#include "propagatorjobs.h"
+#include "libsync/common/checksums.h"
+#include "libsync/common/utility.h"
+#include "libsync/filesystem.h"
+#include "libsync/networkjobs.h"
+#include "libsync/propagatorjobs.h"
 #include "testutils/testutils.h"
 
 using namespace OCC;

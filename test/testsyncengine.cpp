@@ -5,7 +5,7 @@
  *
  */
 
-#include <syncengine.h>
+#include "libsync/syncengine.h"
 
 #include "libsync/filesystem.h"
 #include "testutils/syncenginetestutils.h"
