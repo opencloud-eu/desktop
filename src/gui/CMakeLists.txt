@@ -90,8 +90,6 @@ add_subdirectory(newwizard)
 add_subdirectory(folderwizard)
 
 set_target_properties(OpenCloudGui PROPERTIES AUTOUIC ON AUTORCC ON)
-# for the generated qml module
-target_include_directories(OpenCloudGui PRIVATE models spaces creds)
 target_link_libraries(OpenCloudGui
     PUBLIC
         Qt::Widgets Qt::Network Qt::Xml Qt::Quick Qt::QuickWidgets Qt::QuickControls2
@@ -118,6 +116,10 @@ ecm_add_qml_module(OpenCloudGui
 
             spaces/qml/SpaceDelegate.qml
             spaces/qml/SpacesView.qml
+)
+# QTBUG-93443: the generated type registration includes the headers by their file name
+set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/opencloudgui_qmltyperegistrations.cpp
+    PROPERTIES INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/creds;${CMAKE_CURRENT_SOURCE_DIR}/spaces"
 )
 
 generate_export_header(OpenCloudGui
