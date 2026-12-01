@@ -26,11 +26,17 @@
 #include "updater/ocupdater.h"
 #include "updater/updater_private.h"
 
+#include <QApplication>
+#include <QDesktopServices>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QFileInfo>
+#include <QHBoxLayout>
+#include <QLabel>
 #include <QObject>
-#include <QtCore>
-#include <QtGui>
-#include <QtNetwork>
-#include <QtWidgets>
+#include <QPushButton>
+#include <QTimer>
+#include <QVBoxLayout>
 
 using namespace std::chrono_literals;
 

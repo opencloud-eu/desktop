@@ -8,7 +8,7 @@
 #include "syncfileitem.h"
 
 
-#include <QtTest>
+#include <QTest>
 
 #include "common/syncjournaldb.h"
 #include "common/syncjournalfilerecord.h"

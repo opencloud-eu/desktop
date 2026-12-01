@@ -36,7 +36,6 @@
 #endif
 
 #include <QMessageBox>
-#include <QtCore>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace std::chrono;

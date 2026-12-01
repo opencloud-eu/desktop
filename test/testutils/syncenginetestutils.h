@@ -19,8 +19,9 @@
 #include <QDir>
 #include <QMap>
 #include <QNetworkReply>
+#include <QSignalSpy>
+#include <QTest>
 #include <QTimer>
-#include <QtTest>
 
 #include <chrono>
 

@@ -4,7 +4,7 @@
  *          any purpose.
  *          */
 
-#include <QtTest>
+#include <QTest>
 
 #include "folderwatcher_linux.h"
 #include "testutils/testutils.h"

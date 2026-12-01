@@ -7,7 +7,7 @@
 
 #include "libsync/configfile.h"
 
-#include <QtTest>
+#include <QTest>
 
 #include "libsync/csync_exclude.h"
 #include "testutils.h"

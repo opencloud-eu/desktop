@@ -11,7 +11,7 @@
 #include "testutils/syncenginetestutils.h"
 #include "testutils/testutils.h"
 
-#include <QtTest>
+#include <QTest>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace std::chrono_literals;

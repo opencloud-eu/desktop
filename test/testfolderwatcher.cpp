@@ -5,7 +5,8 @@
  *
  */
 
-#include <QtTest>
+#include <QSignalSpy>
+#include <QTest>
 
 #include "common/chronoelapsedtimer.h"
 #include "common/utility.h"

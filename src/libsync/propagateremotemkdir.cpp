@@ -21,7 +21,6 @@
 
 #include <QFile>
 #include <QLoggingCategory>
-#include <QtConcurrent>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace std::chrono_literals;

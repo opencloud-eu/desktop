@@ -17,7 +17,8 @@
 #include "theme.h"
 
 #include <QCoreApplication>
-#include <QtConcurrent>
+#include <QDir>
+#include <QtConcurrentRun>
 #include <QtGlobal>
 
 #include <iostream>

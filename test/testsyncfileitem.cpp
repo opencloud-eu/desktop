@@ -4,7 +4,7 @@
  *          any purpose.
  *          */
 
-#include <QtTest>
+#include <QTest>
 
 #include "syncfileitem.h"
 

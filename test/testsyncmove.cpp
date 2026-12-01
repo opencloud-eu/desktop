@@ -8,7 +8,7 @@
 #include "testutils/syncenginetestutils.h"
 #include "testutils/testutils.h"
 
-#include <QtTest>
+#include <QTest>
 #include <syncengine.h>
 #include <theme.h>
 

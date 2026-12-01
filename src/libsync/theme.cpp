@@ -22,10 +22,9 @@
 #include "resources/qmlresources.h"
 #include "resources/resources.h"
 
+#include <QGuiApplication>
 #include <QSslSocket>
 #include <QStyle>
-#include <QtCore>
-#include <QtGui>
 
 #include "themewatcher.h"
 

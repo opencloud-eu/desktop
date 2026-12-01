@@ -9,7 +9,7 @@
 #include "testutils/syncenginetestutils.h"
 #include "testutils/testutils.h"
 
-#include <QtTest>
+#include <QTest>
 
 using namespace OCC;
 
