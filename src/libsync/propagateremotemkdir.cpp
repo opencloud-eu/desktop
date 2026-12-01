@@ -12,12 +12,12 @@
  * for more details.
  */
 
-#include "propagateremotemkdir.h"
-#include "owncloudpropagator_p.h"
-#include "account.h"
-#include "common/syncjournalfilerecord.h"
-#include "propagateremotedelete.h"
-#include "common/asserts.h"
+#include "libsync/propagateremotemkdir.h"
+#include "libsync/account.h"
+#include "libsync/common/asserts.h"
+#include "libsync/common/syncjournalfilerecord.h"
+#include "libsync/owncloudpropagator_p.h"
+#include "libsync/propagateremotedelete.h"
 
 #include <QFile>
 #include <QLoggingCategory>

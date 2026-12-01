@@ -5,10 +5,10 @@
  *
  */
 
+#include "libsync/localdiscoverytracker.h"
+#include "libsync/syncengine.h"
 #include "testutils/syncenginetestutils.h"
 #include <QTest>
-#include <localdiscoverytracker.h>
-#include <syncengine.h>
 
 using namespace std::chrono_literals;
 using namespace Qt::Literals::StringLiterals;

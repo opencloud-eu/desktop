@@ -7,7 +7,7 @@
 
 #include <QTest>
 
-#include "creds/jwt.h"
+#include "libsync/creds/jwt.h"
 
 using namespace OCC;
 

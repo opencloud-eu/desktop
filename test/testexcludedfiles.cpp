@@ -10,7 +10,7 @@
 #include <QTest>
 
 #include "libsync/csync_exclude.h"
-#include "testutils.h"
+#include "testutils/testutils.h"
 
 using namespace OCC;
 

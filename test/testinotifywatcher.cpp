@@ -6,7 +6,7 @@
 
 #include <QTest>
 
-#include "folderwatcher_linux.h"
+#include "gui/folderwatcher_linux.h"
 #include "testutils/testutils.h"
 
 

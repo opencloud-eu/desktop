@@ -12,12 +12,12 @@
  * for more details.
  */
 
-#include "activitywidget.h"
+#include "gui/activitywidget.h"
 
-#include "issueswidget.h"
-#include "protocolwidget.h"
+#include "gui/issueswidget.h"
+#include "gui/protocolwidget.h"
+#include "libsync/theme.h"
 #include "resources/fonticon.h"
-#include "theme.h"
 
 #include <QHBoxLayout>
 #include <QTabWidget>

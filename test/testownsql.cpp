@@ -4,8 +4,8 @@
  *          any purpose.
  *          */
 
-#include "common/ownsql.h"
-#include "testutils.h"
+#include "libsync/common/ownsql.h"
+#include "testutils/testutils.h"
 
 #include <QTest>
 
