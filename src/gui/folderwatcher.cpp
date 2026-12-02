@@ -118,8 +118,8 @@ void FolderWatcher::addChanges(QSet<QString> &&paths)
     Q_ASSERT((!_timer.isActive() && _changeSet.isEmpty()) || !_changeSet.isEmpty());
     Q_ASSERT(!paths.isEmpty());
     // ------- handle ignores:
-    auto it = paths.cbegin();
-    while (it != paths.cend()) {
+    auto it = paths.begin();
+    while (it != paths.end()) {
         if (pathIsIgnored(*it)) {
             it = paths.erase(it);
         } else {
