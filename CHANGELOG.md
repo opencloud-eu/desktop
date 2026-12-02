@@ -8,6 +8,7 @@
 
 ### 🐛 Bug Fixes
 
+- CmdOptions: Always load the system excludes [[#1301](https://github.com/opencloud-eu/desktop/pull/1301)]
 - CmdOptions: Use correct user input for upload limit [[#1299](https://github.com/opencloud-eu/desktop/pull/1299)]
 
 ## [5.0.0](https://github.com/opencloud-eu/desktop/releases/tag/v5.0.0) - 2026-12-02
