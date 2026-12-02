@@ -4,7 +4,7 @@
 
 ### ❤️ Thanks to all contributors! ❤️
 
-@Asmitapaudel, @Mortimer-RR, @TheOneRing, @dragotin, @flimmy, @fracturehill, @jnodev, @jnweiger, @junkerderprovinz, @prashant-gurung899, @saw-jan, @treee111, @v-scharf
+@Asmitapaudel, @Bardan2, @Mortimer-RR, @TheOneRing, @dragotin, @flimmy, @fracturehill, @jnodev, @jnweiger, @junkerderprovinz, @prashant-gurung899, @saw-jan, @treee111, @v-scharf
 
 ### 💥 Breaking changes
 
