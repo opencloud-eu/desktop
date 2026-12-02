@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.0.1](https://github.com/opencloud-eu/desktop/releases/tag/v5.0.1) - 2026-12-02
+
+### ❤️ Thanks to all contributors! ❤️
+
+@Bardan2, @TheOneRing, @fracturehill, @treee111
+
+### 🐛 Bug Fixes
+
+- CmdOptions: Use correct user input for upload limit [[#1299](https://github.com/opencloud-eu/desktop/pull/1299)]
+
 ## [5.0.0](https://github.com/opencloud-eu/desktop/releases/tag/v5.0.0) - 2026-12-02
 
 ### ❤️ Thanks to all contributors! ❤️
