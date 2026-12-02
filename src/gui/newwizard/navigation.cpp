@@ -51,9 +51,7 @@ void Navigation::removeAllItems()
 
 void Navigation::enableOrDisableButtons()
 {
-    for (const auto state : _entries.keys()) {
-        auto button = _entries.value(state);
-
+    for (auto [state, button] : _entries.asKeyValueRange()) {
         const auto enabled = [&state, this]() {
             if (_enabled) {
                 return state <= _activeState;
@@ -71,8 +69,7 @@ void Navigation::setActiveState(SetupWizardState newState)
 {
     _activeState = newState;
 
-    for (const auto key : _entries.keys()) {
-        auto button = _entries.value(key);
+    for (auto [key, button] : _entries.asKeyValueRange()) {
         button->setChecked(key == _activeState);
     }
 
