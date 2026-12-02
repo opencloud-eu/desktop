@@ -58,7 +58,7 @@ void HttpCredentialsGui::restartOauth()
         _modalWidget->reject();
         _modalWidget.clear();
         _asyncAuth.reset();
-        requestLogout();
+        Q_EMIT requestLogout();
     });
     connect(oauthCredentials, &QmlOAuthCredentials::requestRestart, this, [this] {
         _modalWidget->reject();
