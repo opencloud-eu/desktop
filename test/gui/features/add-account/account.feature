@@ -54,6 +54,12 @@ Feature: adding accounts
     @smoke
     Scenario: Add space manually from sync connection window
         Given user "Alice" has created folder "simple-folder" in the server
+        And user "Brian" has been created in the server with default attributes
+        And user "Brian" has created folder "shared-folder" in the server
+        And user "Brian" has sent the following resource share invitation:
+            | resource        | shared-folder |
+            | sharee          | Alice         |
+            | permissionsRole | Editor        |
         And the user has started the client
         And the user has entered the following account information:
             | server   | %local_server% |
@@ -62,6 +68,8 @@ Feature: adding accounts
         When the user selects manual sync folder option in advanced section
         And the user syncs the "Personal" space
         Then the folder "simple-folder" should exist on the file system
+        When the user syncs the another space "Shares"
+        Then the folder "shared-folder" should exist on the file system
 
 
     Scenario: Check for suffix when sync path exists
