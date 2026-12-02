@@ -4,10 +4,10 @@
  *          any purpose.
  *          */
 
-#include "common/ownsql.h"
-#include "testutils.h"
+#include "libsync/common/ownsql.h"
+#include "testutils/testutils.h"
 
-#include <QtTest>
+#include <QTest>
 
 #include <sqlite3.h>
 

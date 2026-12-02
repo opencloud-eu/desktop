@@ -111,6 +111,10 @@ ecm_add_qml_module(libsync
         NAMESPACE OCC
         GENERATE_PLUGIN_SOURCE
 )
+# QTBUG-93443: the generated type registration includes the headers by their file name
+set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/libsync_qmltyperegistrations.cpp
+    PROPERTIES INCLUDE_DIRECTORIES ${CMAKE_CURRENT_SOURCE_DIR}/graphapi
+)
 
 ecm_finalize_qml_module(libsync DESTINATION ${KDE_INSTALL_QMLDIR})
 

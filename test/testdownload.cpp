@@ -6,11 +6,11 @@
  */
 
 
-#include "owncloudpropagator.h"
-#include "syncengine.h"
+#include "libsync/owncloudpropagator.h"
+#include "libsync/syncengine.h"
 #include "testutils/syncenginetestutils.h"
 
-#include <QtTest>
+#include <QTest>
 
 #ifndef Q_OS_WIN
 #include <unistd.h>

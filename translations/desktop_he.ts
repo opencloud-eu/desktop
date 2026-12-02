@@ -704,18 +704,18 @@ File synchronization desktop utility.</source>
 <context>
     <name>OCC::ActivitySettings</name>
     <message>
-        <location filename="../src/gui/activitywidget.cpp" line="44"/>
+        <location filename="../src/gui/activitywidget.cpp" line="42"/>
         <source>Local Activity</source>
         <translation>פעילות מקומית</translation>
     </message>
     <message>
+        <location filename="../src/gui/activitywidget.cpp" line="45"/>
         <location filename="../src/gui/activitywidget.cpp" line="47"/>
-        <location filename="../src/gui/activitywidget.cpp" line="49"/>
         <source>Not Synced</source>
         <translation>לא מסונכרן</translation>
     </message>
     <message>
-        <location filename="../src/gui/activitywidget.cpp" line="52"/>
+        <location filename="../src/gui/activitywidget.cpp" line="50"/>
         <source>Not Synced (%1)</source>
         <extracomment>%1 is the number of not synced files.</extracomment>
         <translation>לא מסונכרן (%1)</translation>
@@ -1038,97 +1038,97 @@ This means that the synchronization client might not upload local changes immedi
 <context>
     <name>OCC::FolderMan</name>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="239"/>
+        <location filename="../src/gui/folderman.cpp" line="238"/>
         <source>Could not reset folder state</source>
         <translation>לא ניתן לאפס את מצב התיקייה</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="240"/>
+        <location filename="../src/gui/folderman.cpp" line="239"/>
         <source>An old sync journal %1 was found, but could not be removed. Please make sure that no application is currently using it.</source>
         <translation>יומן סנכרון ישן %1 נמצא, אך לא ניתן להסירו. נא לוודא שאף אפליקציה אינה משתמשת בו כרגע.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="302"/>
+        <location filename="../src/gui/folderman.cpp" line="301"/>
         <source>Account disconnected or paused</source>
         <translation>החשבון מנותק או מושהה</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="446"/>
+        <location filename="../src/gui/folderman.cpp" line="445"/>
         <source>Folder is about to be removed</source>
         <translation>התיקייה עומדת להסרה</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="469"/>
+        <location filename="../src/gui/folderman.cpp" line="468"/>
         <source> (backup)</source>
         <translation> (גיבוי)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="474"/>
+        <location filename="../src/gui/folderman.cpp" line="473"/>
         <source> (backup %1)</source>
         <translation> (גיבוי %1)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="515"/>
+        <location filename="../src/gui/folderman.cpp" line="514"/>
         <source>Sync was successful, unresolved conflicts.</source>
         <translation>הסנכרון עבר בהצלחה, קיימות התנגשויות לא פתורות.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="524"/>
+        <location filename="../src/gui/folderman.cpp" line="523"/>
         <source>%1 (Sync is paused)</source>
         <translation>%1 (הסנכרון מושהה)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="535"/>
+        <location filename="../src/gui/folderman.cpp" line="534"/>
         <source>The folder »%1« is already in use by application %2!</source>
         <translation>התיקייה »%1« כבר בשימוש על ידי האפליקציה %2!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="548"/>
+        <location filename="../src/gui/folderman.cpp" line="547"/>
         <source>The folder »%1« is already in use by another account.</source>
         <translation>התיקייה »%1« כבר בשימוש על ידי חשבון אחר.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="624"/>
+        <location filename="../src/gui/folderman.cpp" line="623"/>
         <source>The local folder »%1« already contains a folder used in a folder sync connection. Please pick another local folder!</source>
         <translation>התיקייה המקומית »%1« כבר מכילה תיקייה המשמשת לחיבור סנכרון. נא לבחור תיקייה מקומית אחרת!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="630"/>
+        <location filename="../src/gui/folderman.cpp" line="629"/>
         <source>The local folder »%1« is already contained in a folder used in a folder sync connection. Please pick another local folder!</source>
         <translation>התיקייה המקומית »%1« כבר כלולה בתוך תיקייה המשמשת לחיבור סנכרון. נא לבחור תיקייה מקומית אחרת!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="638"/>
+        <location filename="../src/gui/folderman.cpp" line="637"/>
         <source>Please pick another local folder for »%1«.</source>
         <translation>נא לבחור תיקייה מקומית אחרת עבור »%1«.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="563"/>
+        <location filename="../src/gui/folderman.cpp" line="562"/>
         <source>No valid folder selected!</source>
         <translation>לא נבחרה תיקייה חוקית!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="581"/>
+        <location filename="../src/gui/folderman.cpp" line="580"/>
         <source>The selected path does not exist!</source>
         <translation>הנתיב שנבחר אינו קיים!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="585"/>
+        <location filename="../src/gui/folderman.cpp" line="584"/>
         <source>The folder »%1« is used in a folder sync connection!</source>
         <translation>התיקייה »%1« משמשת לחיבור סנכרון!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="591"/>
+        <location filename="../src/gui/folderman.cpp" line="590"/>
         <source>The selected path is not a folder!</source>
         <translation>הנתיב שנבחר אינו תיקייה!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="595"/>
+        <location filename="../src/gui/folderman.cpp" line="594"/>
         <source>You have no permission to write to the selected folder!</source>
         <translation>אין לך הרשאת כתיבה לתיקייה שנבחרה!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="621"/>
+        <location filename="../src/gui/folderman.cpp" line="620"/>
         <source>There is already a sync from the server to this local folder. Please pick another local folder!</source>
         <translation>כבר קיים סנכרון מהשרת לתיקייה מקומית זו. נא לבחור תיקייה מקומית אחרת!</translation>
     </message>
@@ -1730,52 +1730,52 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::OCUpdater</name>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="154"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="160"/>
         <source>Could not download update. Please click &lt;a href=&apos;%1&apos;&gt;here&lt;/a&gt; to download the update manually.</source>
         <translation>לא ניתן להוריד את העדכון. נא ללחוץ &lt;a href=&apos;%1&apos;&gt;כאן&lt;/a&gt; כדי להוריד את העדכון באופן ידני.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="156"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="162"/>
         <source>Could not check for new updates.</source>
         <translation>לא ניתן לבדוק אם קיימים עדכונים חדשים.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="146"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="152"/>
         <source>Downloading %1. Please wait...</source>
         <translation>מוריד %1. נא להמתין...</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="149"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="155"/>
         <source>%1 installed successfully. Restart the application to finish installing the update.</source>
         <translation>%1 הותקן בהצלחה. הפעילו מחדש את האפליקציה כדי לסיים את התקנת העדכון.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="151"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="157"/>
         <source>%1 available. Restart application to start the update.</source>
         <translation>%1 זמין. הפעילו מחדש את האפליקציה כדי להתחיל בעדכון.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="162"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="168"/>
         <source>New %1 available. Please click &lt;a href=&apos;%2&apos;&gt;here&lt;/a&gt; to download the new AppImage manually.</source>
         <translation>%1 חדש זמין. נא ללחוץ &lt;a href=&apos;%2&apos;&gt;כאן&lt;/a&gt; כדי להוריד את ה-AppImage החדש באופן ידני.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="165"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="171"/>
         <source>New %1 available. Please use the system&apos;s update tool to install it.</source>
         <translation>%1 חדש זמין. נא להשתמש בכלי העדכון של המערכת כדי להתקין אותו.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="167"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="173"/>
         <source>Checking update server...</source>
         <translation>בודק את שרת העדכונים...</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="169"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="175"/>
         <source>Update status is unknown: Did not check for new updates.</source>
         <translation>סטטוס העדכון לא ידוע: לא בוצעה בדיקת עדכונים חדשים.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="173"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="179"/>
         <source>No updates available. Your installation is at the latest version.</source>
         <translation>אין עדכונים זמינים. ההתקנה שלכם היא בגרסה העדכנית ביותר.</translation>
     </message>
@@ -2132,17 +2132,17 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::PropagateRemoteMkdir</name>
     <message>
-        <location filename="../src/libsync/propagateremotemkdir.cpp" line="105"/>
+        <location filename="../src/libsync/propagateremotemkdir.cpp" line="104"/>
         <source>Wrong HTTP code returned by server. Expected 201, but received &quot;%1 %2&quot;.</source>
         <translation>קוד HTTP שגוי הוחזר על ידי השרת. צפוי 201, אך התקבל &quot;%1 %2&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateremotemkdir.cpp" line="147"/>
+        <location filename="../src/libsync/propagateremotemkdir.cpp" line="146"/>
         <source>Error writing metadata to the database: %1</source>
         <translation>שגיאה בכתיבת מטא-דאטה למסד הנתונים: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateremotemkdir.cpp" line="189"/>
+        <location filename="../src/libsync/propagateremotemkdir.cpp" line="188"/>
         <source>Setting file status failed due to file lock</source>
         <translation>הגדרת סטטוס קובץ נכשלה עקב נעילת קובץ</translation>
     </message>
@@ -2326,33 +2326,33 @@ Note that using any logging command line options will override the settings.</so
         <translation>טבלת פעילות מקומית</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="62"/>
-        <location filename="../src/gui/protocolwidget.cpp" line="68"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="63"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="69"/>
         <source>Account</source>
         <translation>חשבון</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="96"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="97"/>
         <source>Filter menu</source>
         <translation>תפריט סינון</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="111"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="112"/>
         <source>Actions menu</source>
         <translation>תפריט פעולות</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="170"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="171"/>
         <source>Sort ascending by %1</source>
         <translation>מיין בסדר עולה לפי %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="174"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="175"/>
         <source>Sort descending by %1</source>
         <translation>מיין בסדר יורד לפי %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="196"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="197"/>
         <source>Retry sync</source>
         <translation>נסה שוב סנכרון</translation>
     </message>
@@ -2683,7 +2683,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::Theme</name>
     <message>
-        <location filename="../src/libsync/theme.cpp" line="145"/>
+        <location filename="../src/libsync/theme.cpp" line="144"/>
         <source>&lt;p&gt;Version %1. For more information visit &lt;a href=&quot;https://opencloud.eu/&quot;&gt;https://opencloud.eu/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;For known issues and help, please visit: &lt;a href=&quot;https://github.com/opencloud-eu/desktop&quot;&gt;GitHub&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Copyright OpenCloud GmbH&lt;br/&gt;Copyright ownCloud GmbH&lt;/p&gt;&lt;p&gt;Distributed by OpenCloud GmbH and licensed under the GNU General Public License (GPL) Version 2.0.&lt;br/&gt;&lt;p&gt;&lt;small&gt;%2&lt;/small&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;גרסה %1. למידע נוסף בקרו בכתובת &lt;a href=&quot;https://opencloud.eu/&quot;&gt;https://opencloud.eu/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;לבעיות מוכרות ועזרה, נא לבקר בכתובת: &lt;a href=&quot;https://github.com/opencloud-eu/desktop&quot;&gt;GitHub&lt;/a&gt;&lt;/p&gt;&lt;p&gt;כל הזכויות שמורות ל-OpenCloud GmbH&lt;br/&gt;כל הזכויות שמורות ל-ownCloud GmbH&lt;/p&gt;&lt;p&gt;מופץ על ידי OpenCloud GmbH ומופץ תחת הרישיון הציבורי הכללי של גנו (GPL) גרסה 2.0.&lt;br/&gt;&lt;p&gt;&lt;small&gt;%2&lt;/small&gt;&lt;/p&gt;</translation>
     </message>
@@ -2764,7 +2764,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::UpdaterScheduler</name>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="50"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="56"/>
         <source>Update available</source>
         <translation>עדכון זמין</translation>
     </message>
@@ -2780,37 +2780,37 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::WindowsUpdater</name>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="422"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="428"/>
         <source>Skip this version</source>
         <translation>דילוג על גרסה זו</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="403"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="409"/>
         <source>Update Failed</source>
         <translation>העדכון נכשל</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="376"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="382"/>
         <source>&lt;p&gt;A new version of the %1 Desktop App is available.&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; is available for download. The installed version is %3.&lt;/p&gt;</source>
         <translation>&lt;p&gt;גרסה חדשה של אפליקציית השולחן %1 זמינה.&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; זמינה להורדה. הגרסה המותקנת היא %3.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="409"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="415"/>
         <source>&lt;p&gt;A new version of the %1 Desktop App is available but the updating process failed.&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; has been downloaded. The installed version is %3.&lt;/p&gt;</source>
         <translation>&lt;p&gt;גרסה חדשה של אפליקציית השולחן %1 זמינה אך תהליך העדכון נכשל.&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; הורדה. הגרסה המותקנת היא %3.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="423"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="429"/>
         <source>Ask again later</source>
         <translation>שאל שוב מאוחר יותר</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="424"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="430"/>
         <source>Restart and update</source>
         <translation>הפעל מחדש ועדכן</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="425"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="431"/>
         <source>Update manually</source>
         <translation>עדכן באופן ידני</translation>
     </message>
@@ -2953,7 +2953,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OpenCloudTheme::aboutVersions()</name>
     <message>
-        <location filename="../src/libsync/theme.cpp" line="132"/>
+        <location filename="../src/libsync/theme.cpp" line="131"/>
         <source>%1 %2%7%8Libraries Qt %3, %4%7Using virtual files plugin: %5%7%6</source>
         <translation>%1 %2%7%8ספריות Qt %3, %4%7שימוש בתוסף קבצים וירטואליים: %5%7%6</translation>
     </message>
@@ -2961,7 +2961,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OpenCloudTheme::qtVer</name>
     <message>
-        <location filename="../src/libsync/theme.cpp" line="115"/>
+        <location filename="../src/libsync/theme.cpp" line="114"/>
         <source>%1 (Built against Qt %2)</source>
         <translation>%1 (נבנה כנגד Qt %2)</translation>
     </message>
@@ -2969,7 +2969,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OpenCloudTheme::versionWithSha</name>
     <message>
-        <location filename="../src/libsync/theme.cpp" line="120"/>
+        <location filename="../src/libsync/theme.cpp" line="119"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>

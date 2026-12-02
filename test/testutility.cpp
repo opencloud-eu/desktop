@@ -20,13 +20,13 @@
 #include <shlguid.h>
 #include <shobjidl.h>
 
-#include "common/utility_win.h"
+#include "libsync/common/utility_win.h"
 #endif
 
 
 #include <QDomDocument>
 #include <QTemporaryDir>
-#include <QtTest>
+#include <QTest>
 
 
 using namespace Qt::Literals::StringLiterals;

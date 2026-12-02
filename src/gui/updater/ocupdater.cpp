@@ -12,25 +12,31 @@
  * for more details.
  */
 
-#include "accessmanager.h"
-#include "application.h"
-#include "common/restartmanager.h"
-#include "common/utility.h"
-#include "common/version.h"
-#include "configfile.h"
-#include "theme.h"
+#include "gui/application.h"
+#include "libsync/accessmanager.h"
+#include "libsync/common/restartmanager.h"
+#include "libsync/common/utility.h"
+#include "libsync/common/version.h"
+#include "libsync/configfile.h"
+#include "libsync/theme.h"
 
-#include "settingsdialog.h"
-#include "updatedownloadedwidget.h"
-#include "updater/newversionavailablewidget.h"
-#include "updater/ocupdater.h"
-#include "updater/updater_private.h"
+#include "gui/settingsdialog.h"
+#include "gui/updater/newversionavailablewidget.h"
+#include "gui/updater/ocupdater.h"
+#include "gui/updater/updatedownloadedwidget.h"
+#include "gui/updater/updater_private.h"
 
+#include <QApplication>
+#include <QDesktopServices>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QFileInfo>
+#include <QHBoxLayout>
+#include <QLabel>
 #include <QObject>
-#include <QtCore>
-#include <QtGui>
-#include <QtNetwork>
-#include <QtWidgets>
+#include <QPushButton>
+#include <QTimer>
+#include <QVBoxLayout>
 
 using namespace std::chrono_literals;
 

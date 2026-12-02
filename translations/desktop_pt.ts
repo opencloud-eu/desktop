@@ -704,18 +704,18 @@ Utilitário de sincronização de ficheiros para ambiente de trabalho.</translat
 <context>
     <name>OCC::ActivitySettings</name>
     <message>
-        <location filename="../src/gui/activitywidget.cpp" line="44"/>
+        <location filename="../src/gui/activitywidget.cpp" line="42"/>
         <source>Local Activity</source>
         <translation>Atividade local</translation>
     </message>
     <message>
+        <location filename="../src/gui/activitywidget.cpp" line="45"/>
         <location filename="../src/gui/activitywidget.cpp" line="47"/>
-        <location filename="../src/gui/activitywidget.cpp" line="49"/>
         <source>Not Synced</source>
         <translation>Não sincronizado</translation>
     </message>
     <message>
-        <location filename="../src/gui/activitywidget.cpp" line="52"/>
+        <location filename="../src/gui/activitywidget.cpp" line="50"/>
         <source>Not Synced (%1)</source>
         <extracomment>%1 is the number of not synced files.</extracomment>
         <translation>Não sincronizado (%1)</translation>
@@ -1038,97 +1038,97 @@ Isto significa que o cliente de sincronização pode não enviar imediatamente a
 <context>
     <name>OCC::FolderMan</name>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="239"/>
+        <location filename="../src/gui/folderman.cpp" line="238"/>
         <source>Could not reset folder state</source>
         <translation>Não foi possível repor o estado da pasta</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="240"/>
+        <location filename="../src/gui/folderman.cpp" line="239"/>
         <source>An old sync journal %1 was found, but could not be removed. Please make sure that no application is currently using it.</source>
         <translation>Foi encontrado um diário de sincronização antigo %1, mas não foi possível removê-lo. Certifique-se de que nenhuma aplicação o está a utilizar atualmente.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="302"/>
+        <location filename="../src/gui/folderman.cpp" line="301"/>
         <source>Account disconnected or paused</source>
         <translation>Conta desligada ou pausada</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="446"/>
+        <location filename="../src/gui/folderman.cpp" line="445"/>
         <source>Folder is about to be removed</source>
         <translation>A pasta será removida</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="469"/>
+        <location filename="../src/gui/folderman.cpp" line="468"/>
         <source> (backup)</source>
         <translation> (cópia de segurança)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="474"/>
+        <location filename="../src/gui/folderman.cpp" line="473"/>
         <source> (backup %1)</source>
         <translation> (cópia de segurança %1)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="515"/>
+        <location filename="../src/gui/folderman.cpp" line="514"/>
         <source>Sync was successful, unresolved conflicts.</source>
         <translation>Sincronização concluída com sucesso, mas existem conflitos por resolver.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="524"/>
+        <location filename="../src/gui/folderman.cpp" line="523"/>
         <source>%1 (Sync is paused)</source>
         <translation>%1 (Sincronização pausada)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="535"/>
+        <location filename="../src/gui/folderman.cpp" line="534"/>
         <source>The folder »%1« is already in use by application %2!</source>
         <translation>A pasta «%1» já está a ser utilizada pela aplicação %2!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="548"/>
+        <location filename="../src/gui/folderman.cpp" line="547"/>
         <source>The folder »%1« is already in use by another account.</source>
         <translation>A pasta «%1» já está a ser utilizada por outra conta.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="624"/>
+        <location filename="../src/gui/folderman.cpp" line="623"/>
         <source>The local folder »%1« already contains a folder used in a folder sync connection. Please pick another local folder!</source>
         <translation>A pasta local «%1» já contém uma pasta utilizada numa ligação de sincronização. Escolha outra pasta local!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="630"/>
+        <location filename="../src/gui/folderman.cpp" line="629"/>
         <source>The local folder »%1« is already contained in a folder used in a folder sync connection. Please pick another local folder!</source>
         <translation>A pasta local «%1» já está dentro de uma pasta utilizada numa ligação de sincronização. Escolha outra pasta local!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="638"/>
+        <location filename="../src/gui/folderman.cpp" line="637"/>
         <source>Please pick another local folder for »%1«.</source>
         <translation>Escolha outra pasta local para «%1».</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="563"/>
+        <location filename="../src/gui/folderman.cpp" line="562"/>
         <source>No valid folder selected!</source>
         <translation>Nenhuma pasta válida selecionada!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="581"/>
+        <location filename="../src/gui/folderman.cpp" line="580"/>
         <source>The selected path does not exist!</source>
         <translation>O caminho selecionado não existe!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="585"/>
+        <location filename="../src/gui/folderman.cpp" line="584"/>
         <source>The folder »%1« is used in a folder sync connection!</source>
         <translation>A pasta «%1» está a ser utilizada numa ligação de sincronização!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="591"/>
+        <location filename="../src/gui/folderman.cpp" line="590"/>
         <source>The selected path is not a folder!</source>
         <translation>O caminho selecionado não é uma pasta!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="595"/>
+        <location filename="../src/gui/folderman.cpp" line="594"/>
         <source>You have no permission to write to the selected folder!</source>
         <translation>Não tem permissão para escrever na pasta selecionada!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="621"/>
+        <location filename="../src/gui/folderman.cpp" line="620"/>
         <source>There is already a sync from the server to this local folder. Please pick another local folder!</source>
         <translation>Já existe uma sincronização do servidor para esta pasta local. Escolha outra pasta local!</translation>
     </message>
@@ -1730,52 +1730,52 @@ Note que usar opções de registo na linha de comandos substituirá estas defini
 <context>
     <name>OCC::OCUpdater</name>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="154"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="160"/>
         <source>Could not download update. Please click &lt;a href=&apos;%1&apos;&gt;here&lt;/a&gt; to download the update manually.</source>
         <translation>Não foi possível descarregar a atualização. Clique &lt;a href=&apos;%1&apos;&gt;aqui&lt;/a&gt; para a descarregar manualmente.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="156"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="162"/>
         <source>Could not check for new updates.</source>
         <translation>Não foi possível verificar novas atualizações.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="146"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="152"/>
         <source>Downloading %1. Please wait...</source>
         <translation>A descarregar %1. Aguarde…</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="149"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="155"/>
         <source>%1 installed successfully. Restart the application to finish installing the update.</source>
         <translation>%1 instalado com sucesso. Reinicie a aplicação para concluir a atualização.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="151"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="157"/>
         <source>%1 available. Restart application to start the update.</source>
         <translation>%1 disponível. Reinicie a aplicação para iniciar a atualização.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="162"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="168"/>
         <source>New %1 available. Please click &lt;a href=&apos;%2&apos;&gt;here&lt;/a&gt; to download the new AppImage manually.</source>
         <translation>Nova %1 disponível. Clique &lt;a href=&apos;%2&apos;&gt;aqui&lt;/a&gt; para descarregar a nova AppImage manualmente.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="165"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="171"/>
         <source>New %1 available. Please use the system&apos;s update tool to install it.</source>
         <translation>Nova %1 disponível. Use a ferramenta de atualização do sistema para a instalar.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="167"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="173"/>
         <source>Checking update server...</source>
         <translation>A verificar servidor de atualizações…</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="169"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="175"/>
         <source>Update status is unknown: Did not check for new updates.</source>
         <translation>Estado da atualização desconhecido: não foi verificado se há novas atualizações.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="173"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="179"/>
         <source>No updates available. Your installation is at the latest version.</source>
         <translation>Não há atualizações disponíveis. A sua instalação está na versão mais recente.</translation>
     </message>
@@ -2132,17 +2132,17 @@ Note que usar opções de registo na linha de comandos substituirá estas defini
 <context>
     <name>OCC::PropagateRemoteMkdir</name>
     <message>
-        <location filename="../src/libsync/propagateremotemkdir.cpp" line="105"/>
+        <location filename="../src/libsync/propagateremotemkdir.cpp" line="104"/>
         <source>Wrong HTTP code returned by server. Expected 201, but received &quot;%1 %2&quot;.</source>
         <translation>Código HTTP errado devolvido pelo servidor. Esperado 201, recebido «%1 %2».</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateremotemkdir.cpp" line="147"/>
+        <location filename="../src/libsync/propagateremotemkdir.cpp" line="146"/>
         <source>Error writing metadata to the database: %1</source>
         <translation>Erro ao gravar metadados na base de dados: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateremotemkdir.cpp" line="189"/>
+        <location filename="../src/libsync/propagateremotemkdir.cpp" line="188"/>
         <source>Setting file status failed due to file lock</source>
         <translation>Falha ao definir estado do ficheiro devido a bloqueio</translation>
     </message>
@@ -2326,33 +2326,33 @@ Note que usar opções de registo na linha de comandos substituirá estas defini
         <translation>Tabela de atividade local</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="62"/>
-        <location filename="../src/gui/protocolwidget.cpp" line="68"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="63"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="69"/>
         <source>Account</source>
         <translation>Conta</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="96"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="97"/>
         <source>Filter menu</source>
         <translation>Menu de filtros</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="111"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="112"/>
         <source>Actions menu</source>
         <translation>Menu de ações</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="170"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="171"/>
         <source>Sort ascending by %1</source>
         <translation>Ordenar ascendente por %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="174"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="175"/>
         <source>Sort descending by %1</source>
         <translation>Ordenar descendente por %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="196"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="197"/>
         <source>Retry sync</source>
         <translation>Repetir sincronização</translation>
     </message>
@@ -2683,7 +2683,7 @@ Note que usar opções de registo na linha de comandos substituirá estas defini
 <context>
     <name>OCC::Theme</name>
     <message>
-        <location filename="../src/libsync/theme.cpp" line="145"/>
+        <location filename="../src/libsync/theme.cpp" line="144"/>
         <source>&lt;p&gt;Version %1. For more information visit &lt;a href=&quot;https://opencloud.eu/&quot;&gt;https://opencloud.eu/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;For known issues and help, please visit: &lt;a href=&quot;https://github.com/opencloud-eu/desktop&quot;&gt;GitHub&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Copyright OpenCloud GmbH&lt;br/&gt;Copyright ownCloud GmbH&lt;/p&gt;&lt;p&gt;Distributed by OpenCloud GmbH and licensed under the GNU General Public License (GPL) Version 2.0.&lt;br/&gt;&lt;p&gt;&lt;small&gt;%2&lt;/small&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;Versão %1. Para mais informações visite &lt;a href=&quot;https://opencloud.eu/&quot;&gt;https://opencloud.eu/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Para problemas conhecidos e ajuda, visite: &lt;a href=&quot;https://github.com/opencloud-eu/desktop&quot;&gt;GitHub&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Copyright OpenCloud GmbH&lt;br/&gt;Copyright ownCloud GmbH&lt;/p&gt;&lt;p&gt;Distribuído pela OpenCloud GmbH e licenciado sob a GNU General Public License (GPL) Versão 2.0.&lt;br/&gt;&lt;p&gt;&lt;small&gt;%2&lt;/small&gt;&lt;/p&gt;</translation>
     </message>
@@ -2764,7 +2764,7 @@ Note que usar opções de registo na linha de comandos substituirá estas defini
 <context>
     <name>OCC::UpdaterScheduler</name>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="50"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="56"/>
         <source>Update available</source>
         <translation>Atualização disponível</translation>
     </message>
@@ -2780,37 +2780,37 @@ Note que usar opções de registo na linha de comandos substituirá estas defini
 <context>
     <name>OCC::WindowsUpdater</name>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="422"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="428"/>
         <source>Skip this version</source>
         <translation>Ignorar esta versão</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="403"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="409"/>
         <source>Update Failed</source>
         <translation>A atualização falhou</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="376"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="382"/>
         <source>&lt;p&gt;A new version of the %1 Desktop App is available.&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; is available for download. The installed version is %3.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Está disponível uma nova versão da aplicação de ambiente de trabalho %1.&lt;/p&gt;&lt;p&gt;Pode transferir a versão &lt;b&gt;%2&lt;/b&gt;. A versão instalada é a %3.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="409"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="415"/>
         <source>&lt;p&gt;A new version of the %1 Desktop App is available but the updating process failed.&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; has been downloaded. The installed version is %3.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Está disponível uma nova versão da aplicação de ambiente de trabalho %1, mas o processo de atualização falhou.&lt;/p&gt;&lt;p&gt;A versão &lt;b&gt;%2&lt;/b&gt; foi transferida. A versão instalada é a %3.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="423"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="429"/>
         <source>Ask again later</source>
         <translation>Perguntar novamente mais tarde</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="424"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="430"/>
         <source>Restart and update</source>
         <translation>Reiniciar e atualizar</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="425"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="431"/>
         <source>Update manually</source>
         <translation>Atualizar manualmente</translation>
     </message>
@@ -2953,7 +2953,7 @@ Note que usar opções de registo na linha de comandos substituirá estas defini
 <context>
     <name>OpenCloudTheme::aboutVersions()</name>
     <message>
-        <location filename="../src/libsync/theme.cpp" line="132"/>
+        <location filename="../src/libsync/theme.cpp" line="131"/>
         <source>%1 %2%7%8Libraries Qt %3, %4%7Using virtual files plugin: %5%7%6</source>
         <translation>%1 %2%7%8Bibliotecas Qt %3, %4%7A utilizar o plugin de ficheiros virtuais: %5%7%6</translation>
     </message>
@@ -2961,7 +2961,7 @@ Note que usar opções de registo na linha de comandos substituirá estas defini
 <context>
     <name>OpenCloudTheme::qtVer</name>
     <message>
-        <location filename="../src/libsync/theme.cpp" line="115"/>
+        <location filename="../src/libsync/theme.cpp" line="114"/>
         <source>%1 (Built against Qt %2)</source>
         <translation>%1 (Compilado com Qt %2)</translation>
     </message>
@@ -2969,7 +2969,7 @@ Note que usar opções de registo na linha de comandos substituirá estas defini
 <context>
     <name>OpenCloudTheme::versionWithSha</name>
     <message>
-        <location filename="../src/libsync/theme.cpp" line="120"/>
+        <location filename="../src/libsync/theme.cpp" line="119"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>

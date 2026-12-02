@@ -4,12 +4,11 @@
    any purpose.
 */
 
-#include <QtTest>
 #include <QDebug>
+#include <QTest>
 
-#include "owncloudpropagator_p.h"
-#include "propagatedownload.h"
-#include "qchar.h"
+#include "libsync/owncloudpropagator_p.h"
+#include "libsync/propagatedownload.h"
 
 using namespace OCC;
 namespace OCC {

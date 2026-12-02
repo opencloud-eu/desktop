@@ -12,22 +12,21 @@
  * for more details.
  */
 
-#include "theme.h"
-#include "common/utility.h"
-#include "common/version.h"
-#include "configfile.h"
+#include "libsync/theme.h"
+#include "libsync/common/utility.h"
+#include "libsync/common/version.h"
+#include "libsync/configfile.h"
+#include "libsync/vfs/vfs.h"
 #include "resources/jsontheme.h"
-#include "vfs/vfs.h"
 
 #include "resources/qmlresources.h"
 #include "resources/resources.h"
 
+#include <QGuiApplication>
 #include <QSslSocket>
 #include <QStyle>
-#include <QtCore>
-#include <QtGui>
 
-#include "themewatcher.h"
+#include "resources/themewatcher.h"
 
 
 using namespace Qt::Literals::StringLiterals;

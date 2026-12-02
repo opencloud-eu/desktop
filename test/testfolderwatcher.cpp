@@ -5,11 +5,12 @@
  *
  */
 
-#include <QtTest>
+#include <QSignalSpy>
+#include <QTest>
 
-#include "common/chronoelapsedtimer.h"
-#include "common/utility.h"
-#include "folderwatcher.h"
+#include "gui/folderwatcher.h"
+#include "libsync/common/chronoelapsedtimer.h"
+#include "libsync/common/utility.h"
 #include "testutils/testutils.h"
 
 using namespace std::chrono_literals;

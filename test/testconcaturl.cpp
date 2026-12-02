@@ -5,12 +5,12 @@
  *
  */
 
-#include <QtTest>
+#include <QTest>
 
 #include <QUrl>
 #include <QString>
 
-#include "account.h"
+#include "libsync/account.h"
 
 using namespace OCC;
 

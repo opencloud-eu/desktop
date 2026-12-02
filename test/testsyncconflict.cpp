@@ -5,12 +5,12 @@
  *
  */
 
-#include <syncengine.h>
+#include "libsync/syncengine.h"
 
 #include "testutils/syncenginetestutils.h"
 #include "testutils/testutils.h"
 
-#include <QtTest>
+#include <QTest>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace OCC;

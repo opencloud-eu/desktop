@@ -5,10 +5,10 @@
  *
  */
 
-#include <QtTest>
+#include "libsync/common/ownsql.h"
+#include "libsync/syncengine.h"
 #include "testutils/syncenginetestutils.h"
-#include <syncengine.h>
-#include "common/ownsql.h"
+#include <QTest>
 
 using namespace OCC;
 

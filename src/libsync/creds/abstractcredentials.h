@@ -17,10 +17,10 @@
 
 #include <QObject>
 
-#include "accessmanager.h"
-#include "accountfwd.h"
+#include "libsync/accessmanager.h"
+#include "libsync/accountfwd.h"
+#include "libsync/csync.h"
 #include "opencloudsynclib.h"
-#include <../csync.h>
 
 class QNetworkAccessManager;
 class QNetworkReply;

@@ -6,21 +6,22 @@
  */
 #pragma once
 
-#include "account.h"
-#include "common/filesystembase.h"
-#include "common/syncjournaldb.h"
-#include "creds/abstractcredentials.h"
-#include "folder.h"
+#include "gui/folder.h"
+#include "libsync/account.h"
+#include "libsync/common/filesystembase.h"
+#include "libsync/common/syncjournaldb.h"
+#include "libsync/creds/abstractcredentials.h"
+#include "libsync/syncengine.h"
 #include "libsync/vfs/vfs.h"
-#include "syncengine.h"
-#include "testutils.h"
+#include "testutils/testutils.h"
 
 
 #include <QDir>
 #include <QMap>
 #include <QNetworkReply>
+#include <QSignalSpy>
+#include <QTest>
 #include <QTimer>
-#include <QtTest>
 
 #include <chrono>
 

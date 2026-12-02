@@ -5,13 +5,13 @@
  *
  */
 
-#include <syncengine.h>
+#include "libsync/syncengine.h"
 
 #include "libsync/filesystem.h"
 #include "testutils/syncenginetestutils.h"
 #include "testutils/testutils.h"
 
-#include <QtTest>
+#include <QTest>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace std::chrono_literals;

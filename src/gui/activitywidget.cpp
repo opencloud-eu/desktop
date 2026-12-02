@@ -12,17 +12,15 @@
  * for more details.
  */
 
-#include "activitywidget.h"
+#include "gui/activitywidget.h"
 
-
-#include "issueswidget.h"
-#include "protocolwidget.h"
+#include "gui/issueswidget.h"
+#include "gui/protocolwidget.h"
+#include "libsync/theme.h"
 #include "resources/fonticon.h"
-#include "theme.h"
 
-#include <QtGui>
-#include <QtWidgets>
-
+#include <QHBoxLayout>
+#include <QTabWidget>
 
 using namespace std::chrono;
 using namespace std::chrono_literals;

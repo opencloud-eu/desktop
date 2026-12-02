@@ -8,9 +8,9 @@
 #include "testutils/syncenginetestutils.h"
 #include "testutils/testutils.h"
 
-#include <QtTest>
-#include <syncengine.h>
-#include <theme.h>
+#include "libsync/syncengine.h"
+#include "libsync/theme.h"
+#include <QTest>
 
 using namespace OCC;
 

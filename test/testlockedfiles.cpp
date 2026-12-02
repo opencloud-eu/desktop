@@ -5,19 +5,19 @@
  *
  */
 
-#include "localdiscoverytracker.h"
-#include "lockwatcher.h"
-#include "syncengine.h"
-#include "testutils.h"
+#include "gui/lockwatcher.h"
+#include "libsync/localdiscoverytracker.h"
+#include "libsync/syncengine.h"
 #include "testutils/syncenginetestutils.h"
+#include "testutils/testutils.h"
 
-#include <QtTest>
+#include <QTest>
 
 using namespace std::chrono_literals;
 using namespace OCC;
 
 #ifdef Q_OS_WIN
-#include "common/utility_win.h"
+#include "libsync/common/utility_win.h"
 // pass combination of FILE_SHARE_READ, FILE_SHARE_WRITE, FILE_SHARE_DELETE
 Utility::Handle makeHandle(const QString &file, uint32_t shareMode)
 {

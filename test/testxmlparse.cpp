@@ -4,9 +4,9 @@
  *          any purpose.
  *          */
 
-#include <QtTest>
+#include <QTest>
 
-#include "networkjobs.h"
+#include "libsync/networkjobs.h"
 
 using namespace OCC;
 

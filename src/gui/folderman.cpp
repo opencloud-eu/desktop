@@ -12,31 +12,30 @@
  * for more details.
  */
 
-#include "folderman.h"
+#include "gui/folderman.h"
 
-#include "account.h"
-#include "accountmanager.h"
-#include "accountstate.h"
-#include "common/asserts.h"
-#include "configfile.h"
+#include "gui/accountmanager.h"
+#include "gui/accountstate.h"
 #include "gui/folder.h"
 #include "gui/folderdefinition.h"
+#include "gui/guiutility.h"
+#include "gui/lockwatcher.h"
 #include "gui/networkinformation.h"
-#include "guiutility.h"
+#include "gui/scheduling/syncscheduler.h"
+#include "gui/socketapi/socketapi.h"
+#include "libsync/account.h"
+#include "libsync/common/asserts.h"
+#include "libsync/configfile.h"
 #include "libsync/syncengine.h"
-#include "lockwatcher.h"
+#include "libsync/syncresult.h"
+#include "libsync/theme.h"
 #include "resources/jsontheme.h"
-#include "scheduling/syncscheduler.h"
-#include "socketapi/socketapi.h"
-#include "syncresult.h"
-#include "theme.h"
 
 #ifdef Q_OS_WIN
-#include "common/utility_win.h"
+#include "libsync/common/utility_win.h"
 #endif
 
 #include <QMessageBox>
-#include <QtCore>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace std::chrono;

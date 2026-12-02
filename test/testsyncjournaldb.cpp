@@ -4,14 +4,14 @@
  *          any purpose.
  *          */
 
-#include "folderman.h"
-#include "syncfileitem.h"
+#include "gui/folderman.h"
+#include "libsync/syncfileitem.h"
 
 
-#include <QtTest>
+#include <QTest>
 
-#include "common/syncjournaldb.h"
-#include "common/syncjournalfilerecord.h"
+#include "libsync/common/syncjournaldb.h"
+#include "libsync/common/syncjournalfilerecord.h"
 
 #include "testutils/testutils.h"
 
