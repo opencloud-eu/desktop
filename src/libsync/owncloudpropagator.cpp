@@ -1274,8 +1274,6 @@ void OCC::PropagateUpdateMetaDataJob::start()
     // size and mtime is the same on the server.  This typically happens when the
     // database is removed. Nothing will be done for those files, but we still need
     // to update the database.
-
-    const QString filePath = propagator()->fullLocalPath(_item->destination());
     if (_item->_direction == SyncFileItem::Down) {
         const SyncJournalFileRecord prev = propagator()->_journal->getFileRecord(_item->localName());
         if (prev.isValid()) {
