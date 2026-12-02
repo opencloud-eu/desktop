@@ -36,8 +36,6 @@ WebFingerInstanceLookupJobFactory::WebFingerInstanceLookupJobFactory(QNetworkAcc
 
 CoreJob *WebFingerInstanceLookupJobFactory::startJob(const QUrl &url, QObject *parent)
 {
-    QUrlQuery urlQuery({{QStringLiteral("format"), QStringLiteral("json")}});
-
     const QString resource = QStringLiteral("acct:me@%1").arg(url.host());
 
     // TODO: acct:me@host
