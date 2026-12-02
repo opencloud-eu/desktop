@@ -1,12 +1,13 @@
 when:
-  event: push
-  branch: ${CI_REPO_DEFAULT_BRANCH}
+  event: [push, manual]
+  branch: stable-5.0
 
 steps:
   - name: release-helper
     image: woodpeckerci/plugin-ready-release-go:latest
     settings:
       git_email: devops@opencloud.eu
+      release_branch: stable-5.0
       forge_type: github
       forge_token:
         from_secret: github_token
