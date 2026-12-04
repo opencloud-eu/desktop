@@ -1,6 +1,6 @@
+import os
 from urllib.parse import urlparse
-from os import makedirs
-from os.path import exists, join
+from os.path import join
 from PySide6.QtCore import QSettings, QUuid, QUrl, QJsonValue
 
 from helpers.SpaceHelper import get_space_id, get_personal_space_id
@@ -42,21 +42,17 @@ def get_client_details(table):
 
 
 def create_user_sync_path(username):
-    # '' at the end adds '/' to the path
-    user_sync_path = join(get_config('clientRootSyncPath'), username, '')
-
-    if not exists(user_sync_path):
-        makedirs(user_sync_path)
-
+    user_sync_path = os.path.normpath(os.path.join(get_config('clientRootSyncPath'), username, ''))
+    user_sync_path += os.sep if not user_sync_path.endswith(os.sep) else ''
+    os.makedirs(user_sync_path, exist_ok=True)
     set_current_user_sync_path(user_sync_path)
     return user_sync_path
 
 
 def create_space_path(username, space='Personal'):
     user_sync_path = create_user_sync_path(username)
-    space_path = join(user_sync_path, space, '')
-    if not exists(space_path):
-        makedirs(space_path)
+    space_path = os.path.join(user_sync_path, space, '')
+    os.makedirs(space_path, exist_ok=True)
     return space_path
 
 
