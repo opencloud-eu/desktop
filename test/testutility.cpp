@@ -77,6 +77,21 @@ private Q_SLOTS:
         QVERIFY(hasLaunchOnStartup(appName) == false);
         setLaunchOnStartup(appName, guiName, true);
         QVERIFY(hasLaunchOnStartup(appName) == true);
+
+        // autostart must not bring the main window to the front
+#if defined(Q_OS_WIN)
+        const QSettings runSettings(QStringLiteral("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"), QSettings::NativeFormat);
+        QCOMPARE(
+            runSettings.value(appName).toString(), QStringLiteral("\"%1\" --no-show").arg(QDir::toNativeSeparators(QCoreApplication::applicationFilePath())));
+#elif defined(Q_OS_LINUX)
+        QFile desktopFile(QStandardPaths::writableLocation(QStandardPaths::ConfigLocation) + QStringLiteral("/autostart/%1.desktop").arg(appName));
+        QVERIFY(desktopFile.open(QIODevice::ReadOnly));
+        const auto lines = QString::fromUtf8(desktopFile.readAll()).split(QLatin1Char('\n'));
+        const auto exec = std::find_if(lines.cbegin(), lines.cend(), [](const QString &line) { return line.startsWith(QLatin1String("Exec=")); });
+        QVERIFY(exec != lines.cend());
+        QVERIFY(exec->endsWith(QLatin1String(" --no-show")));
+#endif
+
         setLaunchOnStartup(appName, guiName, false);
         QVERIFY(hasLaunchOnStartup(appName) == false);
     }
