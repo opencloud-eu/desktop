@@ -61,6 +61,7 @@ target_sources(OpenCloudGui PRIVATE
     settingsdialog.cpp
     tlserrordialog.cpp
     systray.cpp
+    traystatus.cpp
     accountstate.cpp
     guiutility.cpp
     translations.cpp

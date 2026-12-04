@@ -39,8 +39,6 @@ public:
 private:
     void slotTrayMessageIfServerUnsupported(Account *account);
 
-    void slotComputeOverallSyncStatus();
-
     void computeContextMenu();
 };
 
