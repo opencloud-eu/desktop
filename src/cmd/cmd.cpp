@@ -23,6 +23,7 @@
 #include "libsync/logger.h"
 #include "libsync/theme.h"
 #include "networkjobs/checkserverjobfactory.h"
+#include "networkjobs/createremotefolderjob.h"
 #include "networkjobs/jsonjob.h"
 #include "platform.h"
 #include "resources/jsontheme.h"
@@ -220,6 +221,25 @@ void sync(const SyncCTX &ctx, const QUrl &spaceUrl)
         exit(EXIT_FAILURE);
     }
     engine->startSync();
+}
+
+/**
+ * Make sure the folder passed with --remote-folder exists on the server, create it if needed.
+ */
+void ensureRemoteFolder(const SyncCTX &ctx, const QUrl &spaceUrl, const std::function<void()> &onSuccess)
+{
+    auto *job = new CreateRemoteFolderJob(ctx.account, spaceUrl, ctx.options.remoteFolder, qApp);
+    QObject::connect(job, &CreateRemoteFolderJob::finished, qApp, [ctx, job, onSuccess](bool success) {
+        if (!success) {
+            qCritical() << u"Failed to create remote folder" << ctx.options.remoteFolder << u":" << job->errorString();
+            exit(EXIT_FAILURE);
+        }
+        for (const auto &folder : job->createdFolders()) {
+            qInfo() << u"Created remote folder" << folder;
+        }
+        onSuccess();
+    });
+    job->start();
 }
 
 void setupCredentials(SyncCTX &ctx)
@@ -541,7 +561,8 @@ int main(int argc, char **argv)
 
                             // much lower age than the default since this utility is usually made to be run right after a change in the tests
                             SyncEngine::minimumFileAgeForUpload = std::chrono::seconds(0);
-                            sync(ctx, space->webdavUrl());
+                            const QUrl spaceUrl = space->webdavUrl();
+                            ensureRemoteFolder(ctx, spaceUrl, [ctx, spaceUrl] { sync(ctx, spaceUrl); });
                         });
                     }
 
