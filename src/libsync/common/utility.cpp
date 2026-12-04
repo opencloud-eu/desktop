@@ -87,13 +87,15 @@ QString Utility::octetsToString(qint64 octets)
     // We do what macOS 10.8 and above do: 0 fraction digits for bytes and KB; 1 fraction digits for MB; 2 for GB and above.
     // See also https://developer.apple.com/documentation/foundation/nsbytecountformatter/1417887-adaptive
     int precision = 0;
-    if (quint64(octets) >= 1_GiB) {
+    if (quint64(octets) >= 1_GB) {
         precision = 2;
-    } else if (quint64(octets) >= 1_MiB) {
+    } else if (quint64(octets) >= 1_MB) {
         precision = 1;
     }
 
-    return QLocale().formattedDataSize(octets, precision, QLocale::DataSizeTraditionalFormat);
+    // Use decimal units (1 kB = 1000 bytes), like the web interface and the file managers on macOS and Linux.
+    // The traditional format divides by 1024 but still says "GB", so a 50 GB quota was shown as 46.57 GB.
+    return QLocale().formattedDataSize(octets, precision, QLocale::DataSizeSIFormat);
 }
 
 static QLatin1String platform()
