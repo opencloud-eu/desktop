@@ -2176,12 +2176,12 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::PropagateUpdateMetaDataJob</name>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1290"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="1288"/>
         <source>Could not update file: %1</source>
         <translation>파일을 업데이트할 수 없음: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1293"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="1291"/>
         <source>The file »%1« is currently in use</source>
         <translation>파일 »%1«이(가) 현재 사용 중입니다</translation>
     </message>
@@ -3337,7 +3337,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>WebFingerUserInfoJobFactory</name>
     <message>
-        <location filename="../src/gui/newwizard/jobs/webfingeruserinfojobfactory.cpp" line="61"/>
+        <location filename="../src/gui/newwizard/jobs/webfingeruserinfojobfactory.cpp" line="59"/>
         <source>Failed to retrieve user info</source>
         <translation>사용자 정보를 가져오지 못했습니다</translation>
     </message>
