@@ -2173,12 +2173,12 @@ Tingues en compte que l’ús de qualsevol opció de línia d’ordres per a reg
 <context>
     <name>OCC::PropagateUpdateMetaDataJob</name>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1290"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="1288"/>
         <source>Could not update file: %1</source>
         <translation>No s&apos;ha pogut actualitzar el fitxer: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1293"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="1291"/>
         <source>The file »%1« is currently in use</source>
         <translation>El fitxer »%1« està actualment en ús</translation>
     </message>
@@ -3334,7 +3334,7 @@ Tingues en compte que l’ús de qualsevol opció de línia d’ordres per a reg
 <context>
     <name>WebFingerUserInfoJobFactory</name>
     <message>
-        <location filename="../src/gui/newwizard/jobs/webfingeruserinfojobfactory.cpp" line="61"/>
+        <location filename="../src/gui/newwizard/jobs/webfingeruserinfojobfactory.cpp" line="59"/>
         <source>Failed to retrieve user info</source>
         <translation>No s&apos;ha pogut recuperar la informació de l&apos;usuari</translation>
     </message>

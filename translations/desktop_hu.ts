@@ -2173,12 +2173,12 @@ Figyelje, hogy a parancssori naplózási beállítások felülírják ezeket.</t
 <context>
     <name>OCC::PropagateUpdateMetaDataJob</name>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1290"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="1288"/>
         <source>Could not update file: %1</source>
         <translation>Nem sikerült frissíteni a fájlt: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1293"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="1291"/>
         <source>The file »%1« is currently in use</source>
         <translation>A(z) »%1« fájl jelenleg használatban van</translation>
     </message>
@@ -3334,7 +3334,7 @@ Figyelje, hogy a parancssori naplózási beállítások felülírják ezeket.</t
 <context>
     <name>WebFingerUserInfoJobFactory</name>
     <message>
-        <location filename="../src/gui/newwizard/jobs/webfingeruserinfojobfactory.cpp" line="61"/>
+        <location filename="../src/gui/newwizard/jobs/webfingeruserinfojobfactory.cpp" line="59"/>
         <source>Failed to retrieve user info</source>
         <translation>Nem sikerült lekérni a felhasználói adatokat</translation>
     </message>

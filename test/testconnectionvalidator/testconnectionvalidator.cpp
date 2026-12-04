@@ -62,7 +62,6 @@ private Q_SLOTS:
 
         fakeFolder.setServerOverride([&](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *) -> QNetworkReply * {
             const auto path = request.url().path();
-            const auto verb = HttpLogger::requestVerb(op, request);
             if (op == QNetworkAccessManager::GetOperation) {
                 if (path.endsWith(QLatin1String("status.php"))) {
                     reachedStage = FailStage::StatusPhp;

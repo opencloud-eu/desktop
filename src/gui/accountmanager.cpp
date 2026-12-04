@@ -186,8 +186,8 @@ QList<AccountState *> AccountManager::accountsRaw() const
 {
     QList<AccountState *> out;
     out.reserve(_accounts.size());
-    for (auto &x : _accounts.values()) {
-        out.append(x);
+    for (auto [key, value] : _accounts.asKeyValueRange()) {
+        out.append(value);
     }
     return out;
 }

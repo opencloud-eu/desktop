@@ -677,7 +677,7 @@ Q_INVOKABLE void OCC::SocketApi::command_OPEN_APP_LINK(const QString &localFile,
 void SocketApi::command_V2_LIST_ACCOUNTS(const QSharedPointer<SocketApiJobV2> &job) const
 {
     QJsonArray out;
-    for (auto acc : AccountManager::instance()->accounts()) {
+    for (const auto &acc : AccountManager::instance()->accounts()) {
         out << QJsonObject(
             {{QStringLiteral("name"), acc->account()->displayNameWithHost()}, {QStringLiteral("uuid"), acc->account()->uuid().toString(QUuid::WithoutBraces)}});
     }
@@ -783,7 +783,7 @@ void SocketApi::command_GET_STRINGS(const QString &argument, SocketListener *lis
 #endif
     }};
     listener->sendMessage(QStringLiteral("GET_STRINGS:BEGIN"));
-    for (auto key_value : strings) {
+    for (const auto &key_value : strings) {
         if (argument.isEmpty() || argument == key_value.first) {
             listener->sendMessage(QStringLiteral("STRING:%1:%2").arg(key_value.first, key_value.second));
         }

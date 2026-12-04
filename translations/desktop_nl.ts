@@ -2172,12 +2172,12 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::PropagateUpdateMetaDataJob</name>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1290"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="1288"/>
         <source>Could not update file: %1</source>
         <translation>Kan bestand niet bijwerken: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1293"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="1291"/>
         <source>The file »%1« is currently in use</source>
         <translation>Het bestand &quot;%1&quot; is momenteel in gebruik</translation>
     </message>
@@ -3333,7 +3333,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>WebFingerUserInfoJobFactory</name>
     <message>
-        <location filename="../src/gui/newwizard/jobs/webfingeruserinfojobfactory.cpp" line="61"/>
+        <location filename="../src/gui/newwizard/jobs/webfingeruserinfojobfactory.cpp" line="59"/>
         <source>Failed to retrieve user info</source>
         <translation>Ophalen van gebruikersinformatie is mislukt</translation>
     </message>
