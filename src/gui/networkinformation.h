@@ -35,6 +35,12 @@ public:
 
     bool isMetered();
 
+    /**
+     * Whether the network state currently prevents syncing: behind a captive portal, or on a metered
+     * connection while the user chose to pause syncing on metered connections.
+     */
+    bool isSyncPausedByNetwork();
+
     using Feature = QNetworkInformation::Feature;
     using Features = QNetworkInformation::Features;
     using Reachability = QNetworkInformation::Reachability;
@@ -44,6 +50,9 @@ public:
     bool isForcedCaptivePortal() const;
     void setForcedCaptivePortal(bool onoff);
     bool isBehindCaptivePortal() const;
+
+    bool isForcedMetered() const;
+    void setForcedMetered(bool onoff);
 
 Q_SIGNALS:
     void isMeteredChanged(bool isMetered);
@@ -59,6 +68,8 @@ private:
     static NetworkInformation *_instance;
 
     bool _forcedCaptivePortal = false;
+
+    bool _forcedMetered = false;
 };
 
 }

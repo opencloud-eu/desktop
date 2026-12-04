@@ -43,7 +43,7 @@ class LockWatcher;
  * @brief Return object for Folder::trayOverallStatus.
  * @ingroup gui
  */
-class TrayOverallStatusResult
+class OPENCLOUD_GUI_EXPORT TrayOverallStatusResult
 {
 public:
     QDateTime lastSyncDone;
