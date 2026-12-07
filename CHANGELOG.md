@@ -8,6 +8,7 @@
 
 ### 🐛 Bug Fixes
 
+- Use the AppImage integration desktop file name for notifications and app id [[#1330](https://github.com/opencloud-eu/desktop/pull/1330)]
 - CmdOptions: Always load the system excludes [[#1301](https://github.com/opencloud-eu/desktop/pull/1301)]
 - CmdOptions: Use correct user input for upload limit [[#1299](https://github.com/opencloud-eu/desktop/pull/1299)]
 
