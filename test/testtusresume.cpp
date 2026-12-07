@@ -201,6 +201,86 @@ private Q_SLOTS:
         QVERIFY(!fakeFolder.syncJournal().getUploadInfo(tusFile())._valid);
     }
 
+    void testPatchConflictResumesFromServerOffset_data()
+    {
+        QTest::addColumn<qint64>("stalledBytes");
+        QTest::newRow("nothing written") << qint64{0};
+        QTest::newRow("part of the chunk written") << qint64{300};
+        QTest::newRow("whole chunk written") << qint64{1000};
+    }
+
+    // Another request for the same upload, e.g. a stalled earlier PATCH, wrote to it in the
+    // meantime and the server answers 409 Upload-Offset mismatch (opencloud-eu/reva#1093).
+    // The client has to ask for the offset with a HEAD and continue from there in the same sync.
+    void testPatchConflictResumesFromServerOffset()
+    {
+        QFETCH(qint64, stalledBytes);
+        FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12());
+        FakeTusServer server(fakeFolder);
+        fakeFolder.localModifier().insert(tusFile(), tusFileSize, 'T');
+        QVERIFY(fakeFolder.applyLocalModificationsWithoutSync());
+
+        bool conflicted = false;
+        server.patchHook = [&](const QString &, FakeTusServer::Upload &upload, qint64) {
+            if (std::exchange(conflicted, true)) {
+                return 0;
+            }
+            upload.data.append(QByteArray(stalledBytes, 'T'));
+            return 409;
+        };
+        QVERIFY(fakeFolder.syncOnce());
+        QCOMPARE(server.requests.mid(0, 3), (QByteArrayList{"POST", "PATCH", "HEAD"}));
+        QCOMPARE(server.requests.count("PATCH"), stalledBytes == 1000 ? 2 : 3);
+        QCOMPARE(fakeFolder.currentRemoteState().find(tusFile())->contentSize, tusFileSize);
+        QVERIFY(!fakeFolder.syncJournal().getUploadInfo(tusFile())._valid);
+    }
+
+    void testPatchLockedResumesInNextSync_data()
+    {
+        QTest::addColumn<qint64>("stalledBytes");
+        QTest::newRow("nothing written") << qint64{0};
+        QTest::newRow("part of the chunk written") << qint64{300};
+    }
+
+    // Another server process is still writing to the upload, e.g. for a stalled earlier PATCH, and
+    // the server answers 423 Locked (opencloud-eu/reva#1093). The client must keep the upload,
+    // schedule another sync without blacklisting the file, and resume from the server's offset.
+    void testPatchLockedResumesInNextSync()
+    {
+        QFETCH(qint64, stalledBytes);
+        FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12());
+        FakeTusServer server(fakeFolder);
+        fakeFolder.localModifier().insert(tusFile(), tusFileSize, 'T');
+        QVERIFY(fakeFolder.applyLocalModificationsWithoutSync());
+
+        bool locked = false;
+        server.patchHook = [&](const QString &, FakeTusServer::Upload &upload, qint64) {
+            if (std::exchange(locked, true)) {
+                return 0;
+            }
+            upload.data.append(QByteArray(stalledBytes, 'T'));
+            return 423;
+        };
+        {
+            ItemCompletedSpy completeSpy(fakeFolder);
+            fakeFolder.syncOnce();
+            const auto item = completeSpy.findItem(tusFile());
+            QVERIFY(item);
+            QCOMPARE(item->_httpErrorCode, 423);
+            QCOMPARE(item->_status, SyncFileItem::Message);
+        }
+        QVERIFY(fakeFolder.syncEngine().isAnotherSyncNeeded());
+        QVERIFY(fakeFolder.syncJournal().getUploadInfo(tusFile())._valid);
+        QVERIFY(!fakeFolder.syncJournal().errorBlacklistEntry(tusFile()).isValid());
+        QVERIFY(!fakeFolder.currentRemoteState().find(tusFile()));
+
+        server.requests.clear();
+        QVERIFY(fakeFolder.syncOnce());
+        QCOMPARE(server.requests, (QByteArrayList{"HEAD", "PATCH", "PATCH"}));
+        QCOMPARE(fakeFolder.currentRemoteState().find(tusFile())->contentSize, tusFileSize);
+        QVERIFY(!fakeFolder.syncJournal().getUploadInfo(tusFile())._valid);
+    }
+
     void testStaleResumeInfoRestartsUpload_data()
     {
         QTest::addColumn<int>("status");
