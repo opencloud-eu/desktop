@@ -16,6 +16,7 @@
 
 #include "accountmanager.h"
 #include "common/restartmanager.h"
+#include "common/utility.h"
 #include "gui/application.h"
 #include "gui/folderman.h"
 #include "gui/logbrowser.h"
@@ -39,9 +40,12 @@
 
 #include <QApplication>
 #include <QCommandLineParser>
+#include <QCryptographicHash>
+#include <QDir>
 #include <QLibraryInfo>
 #include <QMessageBox>
 #include <QProcess>
+#include <QStandardPaths>
 #include <QTimer>
 #include <QTranslator>
 #ifdef Q_OS_WIN
@@ -354,6 +358,24 @@ QString setupTranslations(QApplication *app)
 
     return displayLanguage;
 }
+
+#ifdef Q_OS_LINUX
+QString desktopFileName(const QString &executablePath)
+{
+    if (Utility::runningInAppImage()) {
+        // AppImageLauncher and appimaged install the desktop file as appimagekit_<md5 of "file://" + absolute AppImage path>-<Name>.desktop
+        const QString uri = u"file://%1"_s.arg(QFileInfo(Utility::appImageLocation()).absoluteFilePath());
+        const QString pattern = u"appimagekit_%1-*.desktop"_s.arg(QString::fromLatin1(QCryptographicHash::hash(uri.toUtf8(), QCryptographicHash::Md5).toHex()));
+        for (const QString &dir : QStandardPaths::standardLocations(QStandardPaths::ApplicationsLocation)) {
+            const auto entries = QDir(dir).entryInfoList({pattern}, QDir::Files);
+            if (!entries.isEmpty()) {
+                return entries.first().completeBaseName();
+            }
+        }
+    }
+    return QFileInfo(executablePath).baseName();
+}
+#endif
 } // Anonymous namespace
 
 int main(int argc, char **argv)
@@ -414,14 +436,9 @@ int main(int argc, char **argv)
         app.setApplicationVersion(Theme::instance()->versionSwitchOutput());
 
 #ifdef Q_OS_LINUX
-        // HACK:
-        // With X11 arg0.name is used to map WM_CLASS to the desktop file.
-        // With Wayland it uses app.desktopFileName() or app.organizationDomain()
-        // As we preferably use AppImages the real deskop file name is unknown, we just ensure it mathces the StartupWMClass entry in our desktop file
-        if (qgetenv("XDG_SESSION_TYPE") == "wayland") {
-            // https://bugreports.qt.io/browse/QTBUG-77182 Qt 6.9 brings setAppId() but its private api
-            app.setDesktopFileName(QFileInfo(app.applicationFilePath()).baseName());
-        }
+        // Wayland uses the desktop file name as app id, and notifications use it as desktop-entry hint.
+        // Fall back to the executable name, which matches the StartupWMClass entry in our desktop file.
+        app.setDesktopFileName(desktopFileName(app.applicationFilePath()));
 #endif
 
         // Load the translations before option parsing, so we can localize help text and error messages.
