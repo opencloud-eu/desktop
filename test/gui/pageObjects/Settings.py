@@ -68,8 +68,8 @@ class Settings:
             Settings.ADVANCED_SETTING_SYNC_HIDDEN_FILES.by,
             Settings.ADVANCED_SETTING_SYNC_HIDDEN_FILES.selector,
         )
-        if checkbox.is_selected() != enabled:
-            checkbox.click()
+        if checkbox.is_checked() != enabled:
+            checkbox.native_click()
 
     @staticmethod
     def open_about_dialog():
