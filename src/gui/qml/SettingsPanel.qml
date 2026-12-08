@@ -111,11 +111,22 @@ Pane {
                             text: qsTranslate("OCC::GeneralSettings", "Language changes require a restart of this application to take effect.")
                         }
 
-                        standardButtons: Dialog.Ok // TODO clicking the button makes it disappear?
+                        standardButtons: Dialog.Ok
                         modal: true
                         closePolicy: Popup.CloseOnEscape
                         popupType: Popup.Window
                         visible: false
+
+                        // Hack: without this, on Plasma/X11 the window will shrink vertically (and the Ok button will disappear)
+                        // while the window closing animation is playing
+                        onAboutToHide: {
+                            width = width;
+                            height = height;
+                        }
+                        onClosed: {
+                            width = undefined;
+                            height = undefined;
+                        }
                     }
 
                     textRole: "displayName"
