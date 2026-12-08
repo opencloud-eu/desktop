@@ -59,9 +59,10 @@ Feature: Syncing files
         And the folder "large-folder" should not exist on the file system
 
     @skipOnWindows @smoke
-    Scenario: Sync only one folder from the server
-        Given user "Alice" has created folder "simple-folder" in the server
-        And user "Alice" has created folder "large-folder" in the server
+    Scenario: Sync specific folders from the server
+        Given user "Alice" has created folder "folder-A" in the server
+        And user "Alice" has created folder "folder-B" in the server
+        And user "Alice" has created folder "folder-C" in the server
         And the user has started the client
         And the user has entered the following account information:
             | server   | %local_server% |
@@ -71,21 +72,33 @@ Feature: Syncing files
         And the user sets the sync path in sync connection wizard
         And the user selects "Personal" space in sync connection wizard
         And the user selects only the following folders to sync:
-            | folder        |
-            | simple-folder |
-        Then the folder "simple-folder" should exist on the file system
-        But the folder "large-folder" should not exist on the file system
-        When user "Alice" uploads file with content "some content" to "simple-folder/lorem.txt" in the server
-        And user "Alice" uploads file with content "openCloud" to "large-folder/lorem.txt" in the server
-        And user "Alice" creates a file "simple-folder/localFile.txt" with the following content inside the sync folder
+            | folder   |
+            | folder-A |
+        And the user waits for the files to sync
+        Then the folder "folder-A" should exist on the file system
+        But the folder "folder-B" should not exist on the file system
+        And the folder "folder-C" should not exist on the file system
+        When user "Alice" uploads file with content "some content" to "folder-A/serverfile.txt" in the server  
+        And user "Alice" uploads file with content "Hello OpenCloud" to "folder-B/note.txt" in the server
+        And user "Alice" creates a file "folder-A/localFile.txt" with the following content inside the sync folder
             """
             test content
             """
         And the user waits for the files to sync
-        Then the file "simple-folder/lorem.txt" should exist on the file system
-        And the file "large-folder/lorem.txt" should not exist on the file system
-        And as "Alice" file "simple-folder/localFile.txt" should exist in the server
-
+        Then the following files should exist on the file system with the content:
+            | filename                 | content         |
+            | folder-A/serverfile.txt  | some content    |
+        And the file "folder-B/note.txt" should not exist on the file system
+        And as "Alice" the file "folder-A/localFile.txt" should have the content "test content" in the server
+        When the user selects the following folders to sync in "Choose what to sync" window:
+            | folder   |
+            | folder-B |
+        And the user waits for the files to sync
+        Then the following files should exist on the file system with the content:
+            | filename             | content         |
+            | folder-B/note.txt    | Hello OpenCloud |
+        And the folder "folder-C" should not exist on the file system
+         
     @issue-9733 @skipOnWindows
     Scenario: sort folders list by name and size
         Given user "Alice" has created folder "123Folder" in the server
