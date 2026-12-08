@@ -97,7 +97,7 @@ void WinPlatform::startShutdownWatcher()
                 qCDebug(lcPlatform) << u"Received WM_ENDSESSION quitting";
                 QMetaObject::invokeMethod(qApp, &QApplication::quit);
                 auto start = steady_clock::now();
-                if (lParam == ENDSESSION_LOGOFF) {
+                if (lParam & ENDSESSION_LOGOFF) {
                     // block the windows shutdown until we are done
                     const QString description =
                         QApplication::translate("Utility", "Shutting down %1").arg(Resources::JsonTheme::instance().applicationDisplayName());
@@ -105,7 +105,7 @@ void WinPlatform::startShutdownWatcher()
                     OC_ASSERT(ShutdownBlockReasonCreate(hwnd, reinterpret_cast<const wchar_t *>(description.utf16())));
                 }
                 WaitForSingleObject(watchWMCtx.windowMessageWatcherEvent, INFINITE);
-                if (lParam == ENDSESSION_LOGOFF) {
+                if (lParam & ENDSESSION_LOGOFF) {
                     OC_ASSERT(ShutdownBlockReasonDestroy(hwnd));
                 }
                 qCInfo(lcPlatform) << u"WM_ENDSESSION successfully shut down" << (steady_clock::now() - start);
