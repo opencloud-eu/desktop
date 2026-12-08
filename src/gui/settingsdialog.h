@@ -4,7 +4,6 @@
 #pragma once
 
 #include "accountstate.h"
-#include "gui/opencloudguilib.h"
 #include "gui/qmlutils.h"
 #include "progressdispatcher.h"
 
@@ -26,7 +25,7 @@ class GeneralSettings;
  * @brief The SettingsDialog class
  * @ingroup gui
  */
-class OPENCLOUD_GUI_EXPORT SettingsDialog : public QMainWindow
+class SettingsDialog : public QMainWindow
 {
     Q_OBJECT
     Q_PROPERTY(SettingsPage currentPage READ currentPage WRITE setCurrentPage NOTIFY currentPageChanged)
