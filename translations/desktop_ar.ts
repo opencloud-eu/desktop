@@ -2,27 +2,27 @@
 <context>
     <name>AccountBar</name>
     <message>
-        <location filename="../src/gui/qml/AccountBar.qml" line="27"/>
+        <location filename="../src/gui/qml/AccountBar.qml" line="16"/>
         <source>Navigation bar</source>
         <translation>شريط التنقل</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/AccountBar.qml" line="118"/>
+        <location filename="../src/gui/qml/AccountBar.qml" line="107"/>
         <source>Add Account</source>
         <translation>اضافة الحساب</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/AccountBar.qml" line="148"/>
+        <location filename="../src/gui/qml/AccountBar.qml" line="137"/>
         <source>Activity</source>
         <translation>النشاط</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/AccountBar.qml" line="165"/>
+        <location filename="../src/gui/qml/AccountBar.qml" line="154"/>
         <source>Settings</source>
         <translation>الإعدادات</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/AccountBar.qml" line="195"/>
+        <location filename="../src/gui/qml/AccountBar.qml" line="184"/>
         <source>Quit</source>
         <translation>الخروج</translation>
     </message>
@@ -81,7 +81,7 @@
 <context>
     <name>AppProvider</name>
     <message>
-        <location filename="../src/libsync/appprovider.cpp" line="89"/>
+        <location filename="../src/libsync/appprovider.cpp" line="74"/>
         <source>Failed to open »%1« in web. Error: %2.</source>
         <translation>فشل فتح »%1« في الويب. خطأ: %2.</translation>
     </message>
@@ -89,12 +89,12 @@
 <context>
     <name>ChecksumHeader</name>
     <message>
-        <location filename="../src/libsync/common/checksums.cpp" line="124"/>
+        <location filename="../src/libsync/common/checksums.cpp" line="110"/>
         <source>The checksum header is malformed: %1</source>
         <translation>رأس المجموع الاختباري خاطئ: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/common/checksums.cpp" line="128"/>
+        <location filename="../src/libsync/common/checksums.cpp" line="114"/>
         <source>The checksum header contained an unknown checksum type &apos;%1&apos;</source>
         <translation>احتوى رأس المجموع الاختباري على نوع مجموع اختباري غير معروف &apos;%1&apos;</translation>
     </message>
@@ -102,60 +102,60 @@
 <context>
     <name>CommandLine</name>
     <message>
-        <location filename="../src/gui/main.cpp" line="101"/>
+        <location filename="../src/gui/main.cpp" line="94"/>
         <source>%1 version %2<byte value="xd"/>
 File synchronization desktop utility.</source>
         <translation>%1 إصدار %2&lt;byte value=&quot;xd&quot;/&gt;
 أداة مكتبية لمزامنة الملفات.</translation>
     </message>
     <message>
-        <location filename="../src/gui/main.cpp" line="106"/>
+        <location filename="../src/gui/main.cpp" line="99"/>
         <source>For more information, see %1</source>
         <comment>link to homepage</comment>
         <translation>لمزيد من المعلومات، يرجى مراجعة %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/main.cpp" line="124"/>
+        <location filename="../src/gui/main.cpp" line="117"/>
         <source>Start with the main window visible, or if it is already running, bring it to the front. By default, the client launches in the background.</source>
         <translation>ابدأ مع ظهور النافذة الرئيسية، أو إذا كان البرنامج يعمل بالفعل، أحضره إلى المقدمة. بشكل افتراضي، يبدأ العميل في الخلفية.</translation>
     </message>
     <message>
-        <location filename="../src/gui/main.cpp" line="126"/>
+        <location filename="../src/gui/main.cpp" line="119"/>
         <source>Quit the running instance.</source>
         <translation>إنهاء المثيل الجاري.</translation>
     </message>
     <message>
-        <location filename="../src/gui/main.cpp" line="128"/>
+        <location filename="../src/gui/main.cpp" line="121"/>
         <source>Write log to file (use - to write to stdout).</source>
         <translation>اكتب السجل إلى ملف (استخدم - للكتابة إلى stdout).</translation>
     </message>
     <message>
-        <location filename="../src/gui/main.cpp" line="130"/>
+        <location filename="../src/gui/main.cpp" line="123"/>
         <source>Write each sync log output in a new file in folder.</source>
         <translation>اكتب كل مخرجات سجل المزامنة في ملف جديد في المجلد.</translation>
     </message>
     <message>
-        <location filename="../src/gui/main.cpp" line="131"/>
+        <location filename="../src/gui/main.cpp" line="124"/>
         <source>Flush the log file after every write.</source>
         <translation>أفرغ ملف السجل بعد كل كتابة.</translation>
     </message>
     <message>
-        <location filename="../src/gui/main.cpp" line="132"/>
+        <location filename="../src/gui/main.cpp" line="125"/>
         <source>Output debug-level messages in the log.</source>
         <translation>إخراج رسائل مستوى التصحيح في السجل.</translation>
     </message>
     <message>
-        <location filename="../src/gui/main.cpp" line="133"/>
+        <location filename="../src/gui/main.cpp" line="126"/>
         <source>Enable debug mode.</source>
         <translation>تفعيل وضع التصحيح.</translation>
     </message>
     <message>
-        <location filename="../src/gui/main.cpp" line="134"/>
+        <location filename="../src/gui/main.cpp" line="127"/>
         <source>Forward all arguments to the cmd client. This argument must be the first.</source>
         <translation>أرسل جميع الوسيطات إلى عميل cmd. يجب أن تكون هذه الوسيطة الأولى.</translation>
     </message>
     <message>
-        <location filename="../src/gui/main.cpp" line="150"/>
+        <location filename="../src/gui/main.cpp" line="143"/>
         <source>--logfile and --logdir are mutually exclusive</source>
         <translation>--logfile و --logdir متنافران</translation>
     </message>
@@ -163,19 +163,19 @@ File synchronization desktop utility.</source>
 <context>
     <name>Credentials</name>
     <message>
-        <location filename="../src/gui/qml/credentials/Credentials.qml" line="51"/>
+        <location filename="../src/gui/qml/credentials/Credentials.qml" line="40"/>
         <source>Stay logged out</source>
         <translation>ابق خارج التسجيل</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/credentials/Credentials.qml" line="89"/>
+        <location filename="../src/gui/qml/credentials/Credentials.qml" line="78"/>
         <source>Connecting %1 to:
 %2</source>
         <translation>جارٍ الاتصال %1 بـ:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/credentials/Credentials.qml" line="89"/>
+        <location filename="../src/gui/qml/credentials/Credentials.qml" line="78"/>
         <source>Connecting to:
 %1</source>
         <translation>جارٍ الاتصال بـ:
@@ -185,7 +185,7 @@ File synchronization desktop utility.</source>
 <context>
     <name>FetchUserInfoJobFactory</name>
     <message>
-        <location filename="../src/libsync/networkjobs/fetchuserinfojobfactory.cpp" line="67"/>
+        <location filename="../src/libsync/networkjobs/fetchuserinfojobfactory.cpp" line="56"/>
         <source>Failed to retrieve user info</source>
         <translation>لم يتم العثور على معلومات المستخدم</translation>
     </message>
@@ -193,15 +193,15 @@ File synchronization desktop utility.</source>
 <context>
     <name>FileSystem</name>
     <message>
-        <location filename="../src/libsync/filesystem.cpp" line="273"/>
+        <location filename="../src/libsync/filesystem.cpp" line="262"/>
         <source>Could not remove folder</source>
         <translation>تعذر إزالة المجلد</translation>
     </message>
     <message>
-        <location filename="../src/libsync/common/filesystembase.cpp" line="196"/>
-        <location filename="../src/libsync/common/filesystembase.cpp" line="198"/>
-        <location filename="../src/libsync/common/filesystembase.cpp" line="257"/>
-        <location filename="../src/libsync/common/filesystembase.cpp" line="262"/>
+        <location filename="../src/libsync/common/filesystembase.cpp" line="181"/>
+        <location filename="../src/libsync/common/filesystembase.cpp" line="183"/>
+        <location filename="../src/libsync/common/filesystembase.cpp" line="242"/>
+        <location filename="../src/libsync/common/filesystembase.cpp" line="247"/>
         <source>Can&apos;t rename »%1«, the file is currently in use</source>
         <translation>لا يمكن إعادة تسمية »%1«، الملف قيد الاستخدام حاليًا</translation>
     </message>
@@ -209,82 +209,82 @@ File synchronization desktop utility.</source>
 <context>
     <name>FolderDelegate</name>
     <message>
-        <location filename="../src/gui/qml/FolderDelegate.qml" line="32"/>
+        <location filename="../src/gui/qml/FolderDelegate.qml" line="21"/>
         <source>Folder Sync</source>
         <translation>مزامنة الملفات</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/FolderDelegate.qml" line="81"/>
+        <location filename="../src/gui/qml/FolderDelegate.qml" line="70"/>
         <source>Manage Account</source>
         <translation>إدارة الحساب</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/FolderDelegate.qml" line="92"/>
+        <location filename="../src/gui/qml/FolderDelegate.qml" line="81"/>
         <source>Log in</source>
         <translation>تسجيل الدخول</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/FolderDelegate.qml" line="92"/>
+        <location filename="../src/gui/qml/FolderDelegate.qml" line="81"/>
         <source>Log out</source>
         <translation>تسجيل الخروج</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/FolderDelegate.qml" line="96"/>
+        <location filename="../src/gui/qml/FolderDelegate.qml" line="85"/>
         <source>Reconnect</source>
         <translation>إعادة الاتصال</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/FolderDelegate.qml" line="112"/>
+        <location filename="../src/gui/qml/FolderDelegate.qml" line="101"/>
         <source>Remove</source>
         <translation>حذف</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/FolderDelegate.qml" line="119"/>
+        <location filename="../src/gui/qml/FolderDelegate.qml" line="108"/>
         <source>Account options Menu</source>
         <translation>قائمة خيارات الحساب</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/FolderDelegate.qml" line="380"/>
+        <location filename="../src/gui/qml/FolderDelegate.qml" line="369"/>
         <source>Restart sync</source>
         <translation>إعادة تشغيل المزامنة</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/FolderDelegate.qml" line="380"/>
+        <location filename="../src/gui/qml/FolderDelegate.qml" line="369"/>
         <source>Force sync now</source>
         <translation>اجبر المزامنة الآن</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/FolderDelegate.qml" line="388"/>
+        <location filename="../src/gui/qml/FolderDelegate.qml" line="377"/>
         <source>Resume sync</source>
         <translation>استئناف المزامنة</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/FolderDelegate.qml" line="388"/>
+        <location filename="../src/gui/qml/FolderDelegate.qml" line="377"/>
         <source>Pause sync</source>
         <translation>إيقاف المزامنة مؤقتًا</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/FolderDelegate.qml" line="396"/>
+        <location filename="../src/gui/qml/FolderDelegate.qml" line="385"/>
         <source>Choose what to sync</source>
         <translation>اختر ما تريد مزامنته</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/FolderDelegate.qml" line="404"/>
+        <location filename="../src/gui/qml/FolderDelegate.qml" line="393"/>
         <source>Remove Space</source>
         <translation>إزالة المساحة</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/FolderDelegate.qml" line="412"/>
+        <location filename="../src/gui/qml/FolderDelegate.qml" line="401"/>
         <source>Sync options menu</source>
         <translation>قائمة خيارات المزامنة</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/FolderDelegate.qml" line="424"/>
+        <location filename="../src/gui/qml/FolderDelegate.qml" line="413"/>
         <source>Add Space</source>
         <translation>إضافة مساحة</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/FolderDelegate.qml" line="444"/>
+        <location filename="../src/gui/qml/FolderDelegate.qml" line="433"/>
         <source>You are synchronizing %1 out of %2 Spaces</source>
         <translation>أنت تقوم بمزامنة %1 من أصل %2 مساحة</translation>
     </message>
@@ -292,12 +292,12 @@ File synchronization desktop utility.</source>
 <context>
     <name>FolderError</name>
     <message>
-        <location filename="../src/gui/qml/FolderError.qml" line="68"/>
+        <location filename="../src/gui/qml/FolderError.qml" line="57"/>
         <source>Show less</source>
         <translation>إظهار أقل</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/FolderError.qml" line="95"/>
+        <location filename="../src/gui/qml/FolderError.qml" line="84"/>
         <source>Show more</source>
         <translation>إظهار المزيد</translation>
     </message>
@@ -305,52 +305,52 @@ File synchronization desktop utility.</source>
 <context>
     <name>FolderStatus</name>
     <message>
-        <location filename="../src/gui/folderstatusmodel.cpp" line="98"/>
+        <location filename="../src/gui/folderstatusmodel.cpp" line="87"/>
         <source>&apos;%1&apos;</source>
         <translation>&apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderstatusmodel.cpp" line="119"/>
+        <location filename="../src/gui/folderstatusmodel.cpp" line="108"/>
         <source>Syncing %1</source>
         <extracomment>Example text: &quot;Syncing 'foo.txt', 'bar.txt'&quot;</extracomment>
         <translation>جارٍ مزامنة %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderstatusmodel.cpp" line="121"/>
+        <location filename="../src/gui/folderstatusmodel.cpp" line="110"/>
         <source>, ⬇️ %1/s</source>
         <translation>, ⬇️ %1/ث</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderstatusmodel.cpp" line="124"/>
+        <location filename="../src/gui/folderstatusmodel.cpp" line="113"/>
         <source>, ⬆️ %1/s</source>
         <translation>, ⬆️ %1/ث</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderstatusmodel.cpp" line="128"/>
+        <location filename="../src/gui/folderstatusmodel.cpp" line="117"/>
         <source>%1 %2 (%3 of %4)</source>
         <extracomment>Example text: &quot;uploading foobar.png (2MB of 2MB)&quot;</extracomment>
         <translation>%1 %2 (%3 من %4)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderstatusmodel.cpp" line="133"/>
+        <location filename="../src/gui/folderstatusmodel.cpp" line="122"/>
         <source>%1 %2</source>
         <extracomment>Example text: &quot;uploading foobar.png&quot;</extracomment>
         <translation>%1 %2</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderstatusmodel.cpp" line="150"/>
+        <location filename="../src/gui/folderstatusmodel.cpp" line="139"/>
         <source>%5 left, %1 of %2, file %3 of %4</source>
         <extracomment>Example text: &quot;5 minutes left, 12 MB of 345 MB, file 6 of 7&quot;</extracomment>
         <translation>%5 متبقية، %1 من %2، ملف %3 من %4</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderstatusmodel.cpp" line="158"/>
+        <location filename="../src/gui/folderstatusmodel.cpp" line="147"/>
         <source>%1 of %2, file %3 of %4</source>
         <extracomment>Example text: &quot;12 MB of 345 MB, file 6 of 7&quot;</extracomment>
         <translation>%1 من %2، ملف %3 من %4</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderstatusmodel.cpp" line="162"/>
+        <location filename="../src/gui/folderstatusmodel.cpp" line="151"/>
         <source>file %1 of %2</source>
         <translation>ملف %1 من %2</translation>
     </message>
@@ -358,22 +358,22 @@ File synchronization desktop utility.</source>
 <context>
     <name>FolderWizard</name>
     <message>
-        <location filename="../src/gui/folderwizard/folderwizard.cpp" line="47"/>
+        <location filename="../src/gui/folderwizard/folderwizard.cpp" line="36"/>
         <source>&lt;b&gt;Error:&lt;/b&gt; %1</source>
         <translation>&lt;b&gt;خطأ:&lt;/b&gt; %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderwizard/folderwizard.cpp" line="47"/>
+        <location filename="../src/gui/folderwizard/folderwizard.cpp" line="36"/>
         <source>&lt;b&gt;Warning:&lt;/b&gt; %1</source>
         <translation>&lt;b&gt;تحذير:&lt;/b&gt; %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderwizard/folderwizard.cpp" line="53"/>
+        <location filename="../src/gui/folderwizard/folderwizard.cpp" line="42"/>
         <source>&lt;b&gt;Error:&lt;/b&gt;&lt;ul&gt;%1&lt;/ul&gt;</source>
         <translation>&lt;b&gt;خطأ:&lt;/b&gt;&lt;ul&gt;%1&lt;/ul&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderwizard/folderwizard.cpp" line="54"/>
+        <location filename="../src/gui/folderwizard/folderwizard.cpp" line="43"/>
         <source>&lt;b&gt;Warning:&lt;/b&gt;&lt;ul&gt;%1&lt;/ul&gt;</source>
         <translation>&lt;b&gt;تحذير:&lt;/b&gt;&lt;ul&gt;%1&lt;/ul&gt;</translation>
     </message>
@@ -437,32 +437,32 @@ File synchronization desktop utility.</source>
 <context>
     <name>OAuthCredentials</name>
     <message>
-        <location filename="../src/gui/qml/credentials/OAuthCredentials.qml" line="32"/>
+        <location filename="../src/gui/qml/credentials/OAuthCredentials.qml" line="21"/>
         <source>Log in with your web browser</source>
         <translation>تسجيل الدخول بالمتصفح الخاص بك</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/credentials/OAuthCredentials.qml" line="32"/>
+        <location filename="../src/gui/qml/credentials/OAuthCredentials.qml" line="21"/>
         <source>Login failed, please try it again</source>
         <translation>فشل تسجيل الدخول، يرجى المحاولة مرة أخرى</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/credentials/OAuthCredentials.qml" line="51"/>
+        <location filename="../src/gui/qml/credentials/OAuthCredentials.qml" line="40"/>
         <source>Reopen web browser</source>
         <translation>إعادة فتح متصفح الويب</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/credentials/OAuthCredentials.qml" line="51"/>
+        <location filename="../src/gui/qml/credentials/OAuthCredentials.qml" line="40"/>
         <source>Open web browser</source>
         <translation>افتح متصفح الويب</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/credentials/OAuthCredentials.qml" line="67"/>
+        <location filename="../src/gui/qml/credentials/OAuthCredentials.qml" line="56"/>
         <source>Copy URL</source>
         <translation>نسخ الرابط</translation>
     </message>
     <message>
-        <location filename="../src/gui/qml/credentials/OAuthCredentials.qml" line="102"/>
+        <location filename="../src/gui/qml/credentials/OAuthCredentials.qml" line="91"/>
         <source>Restart authentication</source>
         <translation>إعادة المصادقة</translation>
     </message>
@@ -490,27 +490,27 @@ File synchronization desktop utility.</source>
         <translation>الإصدارات</translation>
     </message>
     <message>
-        <location filename="../src/gui/aboutdialog.cpp" line="83"/>
+        <location filename="../src/gui/aboutdialog.cpp" line="73"/>
         <source>beta</source>
         <translation>بيتا</translation>
     </message>
     <message>
-        <location filename="../src/gui/aboutdialog.cpp" line="151"/>
+        <location filename="../src/gui/aboutdialog.cpp" line="141"/>
         <source>Change update channel?</source>
         <translation>تغيير قناة التحديث؟</translation>
     </message>
     <message>
-        <location filename="../src/gui/aboutdialog.cpp" line="152"/>
+        <location filename="../src/gui/aboutdialog.cpp" line="142"/>
         <source>&lt;html&gt;The update channel determines which client updates will be offered for installation.&lt;ul&gt;&lt;li&gt;&quot;stable&quot; contains only upgrades that are considered reliable&lt;/li&gt;&lt;/ul&gt;&lt;br&gt;⚠️Downgrades are not supported. If you switch to a stable channel this change will only be applied with the next major release.&lt;/html&gt;</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/gui/aboutdialog.cpp" line="157"/>
+        <location filename="../src/gui/aboutdialog.cpp" line="147"/>
         <source>Change update channel</source>
         <translation>تغيير قناة التحديث</translation>
     </message>
     <message>
-        <location filename="../src/gui/aboutdialog.cpp" line="158"/>
+        <location filename="../src/gui/aboutdialog.cpp" line="148"/>
         <source>Cancel</source>
         <translation>إلغاء</translation>
     </message>
@@ -518,22 +518,22 @@ File synchronization desktop utility.</source>
 <context>
     <name>OCC::AbstractNetworkJob</name>
     <message>
-        <location filename="../src/libsync/abstractnetworkjob.cpp" line="47"/>
+        <location filename="../src/libsync/abstractnetworkjob.cpp" line="36"/>
         <source>Operation canceled</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/abstractnetworkjob.cpp" line="278"/>
+        <location filename="../src/libsync/abstractnetworkjob.cpp" line="267"/>
         <source>Connection timed out</source>
         <translation>انتهت مهلة الاتصال</translation>
     </message>
     <message>
-        <location filename="../src/libsync/abstractnetworkjob.cpp" line="280"/>
+        <location filename="../src/libsync/abstractnetworkjob.cpp" line="269"/>
         <source>Unknown error: network reply was deleted</source>
         <translation>خطأ غير معروف: تم حذف رد الشبكة</translation>
     </message>
     <message>
-        <location filename="../src/libsync/abstractnetworkjob.cpp" line="386"/>
+        <location filename="../src/libsync/abstractnetworkjob.cpp" line="375"/>
         <source>Server replied &quot;%1 %2&quot; to &quot;%3 %4&quot;</source>
         <translation>رد الخادم &quot;%1 %2&quot; على &quot;%3 %4&quot;</translation>
     </message>
@@ -541,7 +541,7 @@ File synchronization desktop utility.</source>
 <context>
     <name>OCC::Account</name>
     <message>
-        <location filename="../src/libsync/account.cpp" line="136"/>
+        <location filename="../src/libsync/account.cpp" line="125"/>
         <source>%1@%2</source>
         <translation>%1@%2</translation>
     </message>
@@ -549,12 +549,12 @@ File synchronization desktop utility.</source>
 <context>
     <name>OCC::AccountBasedOAuth</name>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="857"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="846"/>
         <source>Could not parse the token response: %1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="864"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="853"/>
         <source>The token response did not contain an access token</source>
         <translation type="unfinished"/>
     </message>
@@ -590,113 +590,113 @@ File synchronization desktop utility.</source>
         <translation>اتصالات المزامنة</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="205"/>
-        <location filename="../src/gui/accountsettings.cpp" line="503"/>
+        <location filename="../src/gui/accountsettings.cpp" line="194"/>
+        <location filename="../src/gui/accountsettings.cpp" line="492"/>
         <source>Cancel</source>
         <translation>إلغاء</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="148"/>
+        <location filename="../src/gui/accountsettings.cpp" line="137"/>
         <source>Choose what to sync</source>
         <translation>اختر ما تريد مزامنته</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="198"/>
+        <location filename="../src/gui/accountsettings.cpp" line="187"/>
         <source>Confirm removal of Space</source>
         <translation>تأكيد إزالة المساحة</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="199"/>
+        <location filename="../src/gui/accountsettings.cpp" line="188"/>
         <source>&lt;p&gt;Do you really want to stop syncing the Space »%1«?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This will &lt;b&gt;not&lt;/b&gt; delete any files.&lt;/p&gt;</source>
         <translation>&lt;p&gt;هل تريد حقًا إيقاف مزامنة المساحة »%1«؟&lt;/p&gt;&lt;p&gt;&lt;b&gt;ملاحظة:&lt;/b&gt; لن يتم &lt;b&gt;حذف&lt;/b&gt; أي ملفات.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="204"/>
+        <location filename="../src/gui/accountsettings.cpp" line="193"/>
         <source>Remove Space</source>
         <translation>إزالة المساحة</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="241"/>
+        <location filename="../src/gui/accountsettings.cpp" line="230"/>
         <source>Sync Running</source>
         <translation>المزامنة قيد التشغيل</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="241"/>
+        <location filename="../src/gui/accountsettings.cpp" line="230"/>
         <source>The sync operation is running.&lt;br/&gt;Do you want to stop it?</source>
         <translation>عملية المزامنة قيد التشغيل.&lt;br/&gt;هل تريد إيقافها؟</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="264"/>
+        <location filename="../src/gui/accountsettings.cpp" line="253"/>
         <source>Sync paused by user</source>
         <translation>المزامنة متوقفة مؤقتًا من قبل المستخدم</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="273"/>
+        <location filename="../src/gui/accountsettings.cpp" line="262"/>
         <source>Internet connection is metered</source>
         <translation>اتصال الإنترنت مقيّد</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="274"/>
+        <location filename="../src/gui/accountsettings.cpp" line="263"/>
         <source>Synchronization is paused because the Internet connection is a metered connection&lt;p&gt;Do you really want to force a Synchronization now?</source>
         <translation>تم إيقاف المزامنة مؤقتًا لأن اتصال الإنترنت مقيّد&lt;p&gt;هل تريد حقًا إجبار المزامنة الآن؟</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="297"/>
+        <location filename="../src/gui/accountsettings.cpp" line="286"/>
         <source>User triggered force sync</source>
         <translation>المستخدم أطلق مزامنة إجبارية</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="321"/>
+        <location filename="../src/gui/accountsettings.cpp" line="310"/>
         <source>Mark as read</source>
         <translation>وضع علامة كمقروء</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="356"/>
+        <location filename="../src/gui/accountsettings.cpp" line="345"/>
         <source>Connected</source>
         <translation>متصل</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="364"/>
+        <location filename="../src/gui/accountsettings.cpp" line="353"/>
         <source>Signed out</source>
         <translation>تم تسجيل الخروج</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="368"/>
+        <location filename="../src/gui/accountsettings.cpp" line="357"/>
         <source>Captive portal prevents connections to the server.</source>
         <translation>البوابة المقيدة تمنع الاتصالات بالخادم.</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="370"/>
+        <location filename="../src/gui/accountsettings.cpp" line="359"/>
         <source>Sync is paused due to metered internet connection</source>
         <translation>تم إيقاف المزامنة مؤقتًا بسبب اتصال إنترنت مقيّد</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="372"/>
+        <location filename="../src/gui/accountsettings.cpp" line="361"/>
         <source>Connecting...</source>
         <translation>جارٍ الاتصال...</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="376"/>
+        <location filename="../src/gui/accountsettings.cpp" line="365"/>
         <source>Disconnected</source>
         <translation>منفصل</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="497"/>
+        <location filename="../src/gui/accountsettings.cpp" line="486"/>
         <source>Confirm Account Removal</source>
         <translation>تأكيد حذف الحساب</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="498"/>
+        <location filename="../src/gui/accountsettings.cpp" line="487"/>
         <source>&lt;p&gt;Do you really want to remove the connection to the account %1«?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This will &lt;b&gt;not&lt;/b&gt; delete any files.&lt;/p&gt;</source>
         <translation>&lt;p&gt;هل تريد حقًا إزالة الاتصال بالحساب %1«؟&lt;/p&gt;&lt;p&gt;&lt;b&gt;ملاحظة:&lt;/b&gt; لن يتم &lt;b&gt;حذف&lt;/b&gt; أي ملفات.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="502"/>
+        <location filename="../src/gui/accountsettings.cpp" line="491"/>
         <source>Remove connection</source>
         <translation>إزالة الاتصال</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="353"/>
+        <location filename="../src/gui/accountsettings.cpp" line="342"/>
         <source>The server version %1 is unsupported! Proceed at your own risk.</source>
         <translation>إصدار الخادم %1 غير مدعوم! المتابعة على مسؤوليتك الخاصة.</translation>
     </message>
@@ -704,18 +704,18 @@ File synchronization desktop utility.</source>
 <context>
     <name>OCC::ActivitySettings</name>
     <message>
-        <location filename="../src/gui/activitywidget.cpp" line="42"/>
+        <location filename="../src/gui/activitywidget.cpp" line="31"/>
         <source>Local Activity</source>
         <translation>النشاط المحلي</translation>
     </message>
     <message>
-        <location filename="../src/gui/activitywidget.cpp" line="45"/>
-        <location filename="../src/gui/activitywidget.cpp" line="47"/>
+        <location filename="../src/gui/activitywidget.cpp" line="34"/>
+        <location filename="../src/gui/activitywidget.cpp" line="36"/>
         <source>Not Synced</source>
         <translation>غير مزامن</translation>
     </message>
     <message>
-        <location filename="../src/gui/activitywidget.cpp" line="50"/>
+        <location filename="../src/gui/activitywidget.cpp" line="39"/>
         <source>Not Synced (%1)</source>
         <extracomment>%1 is the number of not synced files.</extracomment>
         <translation>غير مزامن (%1)</translation>
@@ -724,17 +724,17 @@ File synchronization desktop utility.</source>
 <context>
     <name>OCC::AppImageUpdateAvailableWidget</name>
     <message>
-        <location filename="../src/gui/updater/appimageupdateavailablewidget.cpp" line="35"/>
+        <location filename="../src/gui/updater/appimageupdateavailablewidget.cpp" line="24"/>
         <source>Installed version: %1</source>
         <translation>الإصدار المثبت: %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/appimageupdateavailablewidget.cpp" line="36"/>
+        <location filename="../src/gui/updater/appimageupdateavailablewidget.cpp" line="25"/>
         <source>Available update: %1</source>
         <translation>التحديث المتاح: %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/appimageupdateavailablewidget.cpp" line="37"/>
+        <location filename="../src/gui/updater/appimageupdateavailablewidget.cpp" line="26"/>
         <source>An update is available for this AppImage of %1. Do you want to install this update?
 
 The update will be performed in the background, and overwrite the current AppImage file. You need to restart the app to complete the update.</source>
@@ -746,22 +746,22 @@ The update will be performed in the background, and overwrite the current AppIma
 <context>
     <name>OCC::Application</name>
     <message>
-        <location filename="../src/gui/main.cpp" line="175"/>
+        <location filename="../src/gui/main.cpp" line="168"/>
         <source>Quit</source>
         <translation>الخروج</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="188"/>
+        <location filename="../src/gui/application.cpp" line="177"/>
         <source>Unsupported Server Version</source>
         <translation>إصدار الخادم غير مدعوم</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="189"/>
+        <location filename="../src/gui/application.cpp" line="178"/>
         <source>The server on account »%1« runs an unsupported version %2. Using this client with unsupported server versions is untested and potentially dangerous. Proceed at your own risk.</source>
         <translation>الخادم على الحساب »%1« يعمل بإصدار غير مدعوم %2. استخدام هذا العميل مع إصدارات الخادم غير المدعومة غير مختبر ومحفوف بالمخاطر المحتملة. المتابعة على مسؤوليتك الخاصة.</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="214"/>
+        <location filename="../src/gui/application.cpp" line="203"/>
         <source>Application is shutting down</source>
         <translation>التطبيق يتم إغلاقه</translation>
     </message>
@@ -787,42 +787,42 @@ The update will be performed in the background, and overwrite the current AppIma
 <context>
     <name>OCC::CommonStrings</name>
     <message>
-        <location filename="../src/gui/commonstrings.cpp" line="27"/>
+        <location filename="../src/gui/commonstrings.cpp" line="17"/>
         <source>file manager</source>
         <translation>مدير الملفات</translation>
     </message>
     <message>
-        <location filename="../src/gui/commonstrings.cpp" line="33"/>
+        <location filename="../src/gui/commonstrings.cpp" line="23"/>
         <source>Copy path to clipboard</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/gui/commonstrings.cpp" line="39"/>
+        <location filename="../src/gui/commonstrings.cpp" line="29"/>
         <source>Show in %1</source>
         <translation>إظهار في %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/commonstrings.cpp" line="41"/>
+        <location filename="../src/gui/commonstrings.cpp" line="31"/>
         <source>Show »%1« in %2</source>
         <translation>إظهار »%1« في %2</translation>
     </message>
     <message>
-        <location filename="../src/gui/commonstrings.cpp" line="46"/>
+        <location filename="../src/gui/commonstrings.cpp" line="36"/>
         <source>Show in web browser</source>
         <translation>إظهار في متصفح الويب</translation>
     </message>
     <message>
-        <location filename="../src/gui/commonstrings.cpp" line="51"/>
+        <location filename="../src/gui/commonstrings.cpp" line="41"/>
         <source>Copy URL to clipboard</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/gui/commonstrings.cpp" line="56"/>
+        <location filename="../src/gui/commonstrings.cpp" line="46"/>
         <source>Copy</source>
         <translation>نسخ</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/gui/commonstrings.cpp" line="61"/>
+        <location filename="../src/gui/commonstrings.cpp" line="51"/>
         <source>%n Filter(s)</source>
         <translation><numerusform>لا توجد مرشحات</numerusform><numerusform>مرشح واحد</numerusform><numerusform>مرشحان اثنان</numerusform><numerusform>%n مرشحات</numerusform><numerusform>%n مرشحا</numerusform><numerusform>%n مرشح</numerusform></translation>
     </message>
@@ -830,8 +830,8 @@ The update will be performed in the background, and overwrite the current AppIma
 <context>
     <name>OCC::ConnectionValidator</name>
     <message>
-        <location filename="../src/gui/connectionvalidator.cpp" line="58"/>
-        <location filename="../src/gui/connectionvalidator.cpp" line="96"/>
+        <location filename="../src/gui/connectionvalidator.cpp" line="48"/>
+        <location filename="../src/gui/connectionvalidator.cpp" line="86"/>
         <source>timeout</source>
         <translation>انتهاء المهلة</translation>
     </message>
@@ -847,8 +847,8 @@ The update will be performed in the background, and overwrite the current AppIma
 <context>
     <name>OCC::DiscoverySingleDirectoryJob</name>
     <message>
-        <location filename="../src/libsync/discoveryphase.cpp" line="263"/>
-        <location filename="../src/libsync/discoveryphase.cpp" line="305"/>
+        <location filename="../src/libsync/discoveryphase.cpp" line="252"/>
+        <location filename="../src/libsync/discoveryphase.cpp" line="294"/>
         <source>Server error: PROPFIND reply is not XML formatted!</source>
         <translation>خطأ في الخادم: رد PROPFIND ليس بتنسيق XML!</translation>
     </message>
@@ -856,17 +856,17 @@ The update will be performed in the background, and overwrite the current AppIma
 <context>
     <name>OCC::DiscoverySingleLocalDirectoryJob</name>
     <message>
-        <location filename="../src/libsync/discoveryphase.cpp" line="212"/>
+        <location filename="../src/libsync/discoveryphase.cpp" line="201"/>
         <source>Error while opening directory »%1«</source>
         <translation>خطأ أثناء فتح الدليل »%1«</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discoveryphase.cpp" line="214"/>
+        <location filename="../src/libsync/discoveryphase.cpp" line="203"/>
         <source>Directory not accessible on client, permission denied</source>
         <translation>الدليل غير متاح على العميل، تم رفض الإذن</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discoveryphase.cpp" line="218"/>
+        <location filename="../src/libsync/discoveryphase.cpp" line="207"/>
         <source>Directory not found: »%1«</source>
         <translation>لم يتم العثور على الدليل: »%1«</translation>
     </message>
@@ -874,7 +874,7 @@ The update will be performed in the background, and overwrite the current AppIma
 <context>
     <name>OCC::ExpandingHeaderView</name>
     <message>
-        <location filename="../src/gui/models/expandingheaderview.cpp" line="102"/>
+        <location filename="../src/gui/models/expandingheaderview.cpp" line="92"/>
         <source>Reset column sizes</source>
         <translation>إعادة تعيين أحجام الأعمدة</translation>
     </message>
@@ -882,147 +882,147 @@ The update will be performed in the background, and overwrite the current AppIma
 <context>
     <name>OCC::Folder</name>
     <message>
-        <location filename="../src/gui/folder.cpp" line="162"/>
+        <location filename="../src/gui/folder.cpp" line="151"/>
         <source>The path »%1« is too long. Please enable long paths in the Windows settings or choose a different folder.</source>
         <translation>المسار »%1« طويل جدًا. يرجى تمكين المسارات الطويلة في إعدادات ويندوز (Windows) أو اختيار مجلد مختلف.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="212"/>
+        <location filename="../src/gui/folder.cpp" line="201"/>
         <source>Failed to open the database for »%1«.</source>
         <translation>فشل فتح قاعدة البيانات لـ »%1«.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="190"/>
+        <location filename="../src/gui/folder.cpp" line="179"/>
         <source>Local folder »%1« does not exist.</source>
         <translation>المجلد المحلي »%1« غير موجود.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="94"/>
-        <location filename="../src/gui/folder.cpp" line="793"/>
+        <location filename="../src/gui/folder.cpp" line="83"/>
+        <location filename="../src/gui/folder.cpp" line="782"/>
         <source>Failed to load excludes</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="218"/>
+        <location filename="../src/gui/folder.cpp" line="207"/>
         <source>»%1« should be a folder but is not.</source>
         <translation>»%1« يجب أن يكون مجلدًا لكنه ليس كذلك.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="220"/>
+        <location filename="../src/gui/folder.cpp" line="209"/>
         <source>»%1« is not readable.</source>
         <translation>»%1« غير قابل للقراءة.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="222"/>
+        <location filename="../src/gui/folder.cpp" line="211"/>
         <source>»%1« is not writable.</source>
         <translation>»%1« غير قابل للكتابة.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/gui/folder.cpp" line="433"/>
+        <location filename="../src/gui/folder.cpp" line="422"/>
         <source>»%1« and %n other file(s) have been removed.</source>
         <translation><numerusform>تمت إزالة »%1« ولم تتم إزالة ملفات أخرى.</numerusform><numerusform>تمت إزالة »%1« وملف واحد آخر.</numerusform><numerusform>تمت إزالة »%1« وملفين اثنين آخرين.</numerusform><numerusform>تمت إزالة »%1« و%n ملفات أخرى.</numerusform><numerusform>تمت إزالة »%1« و%n ملفا آخر.</numerusform><numerusform>تمت إزالة »%1« و%n ملف آخر.</numerusform></translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="435"/>
+        <location filename="../src/gui/folder.cpp" line="424"/>
         <source>»%1« has been removed.</source>
         <comment>%1 names a file.</comment>
         <translation>تمت إزالة »%1«.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/gui/folder.cpp" line="440"/>
+        <location filename="../src/gui/folder.cpp" line="429"/>
         <source>»%1« and %n other file(s) have been added.</source>
         <translation><numerusform>تمت إضافة »%1« ولم تتم إضافة ملف آخر.</numerusform><numerusform>تمت إضافة »%1« وملف واحد  آخر.</numerusform><numerusform>تمت إضافة »%1« وملفين اثنين آخرين.</numerusform><numerusform>تمت إضافة »%1« و%n ملفات أخرى.</numerusform><numerusform>تمت إضافة »%1« و%n ملفا آخر.</numerusform><numerusform>تمت إضافة »%1« و%n ملف آخر.</numerusform></translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="442"/>
+        <location filename="../src/gui/folder.cpp" line="431"/>
         <source>»%1« has been added.</source>
         <comment>%1 names a file.</comment>
         <translation>تمت إضافة »%1«.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/gui/folder.cpp" line="447"/>
+        <location filename="../src/gui/folder.cpp" line="436"/>
         <source>»%1« and %n other file(s) have been updated.</source>
         <translation><numerusform>تم تحديث »%1« ولم تتم تحديث ملف آخر.</numerusform><numerusform>تم تحديث »%1« وملف واحد آخر.</numerusform><numerusform>تم تحديث »%1« وملفين اثنين آخرين.</numerusform><numerusform>تم تحديث »%1« و%n ملفات أخرى.</numerusform><numerusform>تم تحديث »%1« و%n ملفا آخر.</numerusform><numerusform>تم تحديث »%1« و%n ملف آخر.</numerusform></translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="449"/>
+        <location filename="../src/gui/folder.cpp" line="438"/>
         <source>»%1« has been updated.</source>
         <comment>%1 names a file.</comment>
         <translation>تم تحديث »%1«.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/gui/folder.cpp" line="454"/>
+        <location filename="../src/gui/folder.cpp" line="443"/>
         <source>»%1« has been renamed to »%2« and %n other file(s) have been renamed.</source>
         <translation><numerusform>تمت إعادة تسمية »%1« إلى »%2« ولم تتم إعادة تسمية ملف آخر.</numerusform><numerusform>تمت إعادة تسمية »%1« إلى »%2« وتمت إعادة تسمية ملف واحد آخر.</numerusform><numerusform>تمت إعادة تسمية »%1« إلى »%2« وتمت إعادة تسمية ملفين اثنين آخرين.</numerusform><numerusform>تمت إعادة تسمية »%1« إلى »%2« وتمت إعادة تسمية %n ملفات أخرى.</numerusform><numerusform>تمت إعادة تسمية »%1« إلى »%2« وتمت إعادة تسمية %n ملفا آخر.</numerusform><numerusform>تمت إعادة تسمية »%1« إلى »%2« وتمت إعادة تسمية %n ملف آخر.</numerusform></translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="456"/>
+        <location filename="../src/gui/folder.cpp" line="445"/>
         <source>»%1« has been renamed to »%2«.</source>
         <comment>%1 and %2 name files.</comment>
         <translation>تمت إعادة تسمية »%1« إلى »%2«.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/gui/folder.cpp" line="461"/>
+        <location filename="../src/gui/folder.cpp" line="450"/>
         <source>»%1« has been moved to »%2« and %n other file(s) have been moved.</source>
         <translation><numerusform>تم نقل »%1« إلى »%2« ولم يتم نقل ملف آخر.</numerusform><numerusform>تم نقل »%1« إلى »%2« وتم نقل ملف واحد آخر.</numerusform><numerusform>تم نقل »%1« إلى »%2« وتم نقل ملفين اثنين آخرين.</numerusform><numerusform>تم نقل »%1« إلى »%2« وتم نقل %n ملفات أخرى.</numerusform><numerusform>تم نقل »%1« إلى »%2« وتم نقل %n ملفا آخر.</numerusform><numerusform>تم نقل »%1« إلى »%2« وتم نقل %n ملف آخر.</numerusform></translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="463"/>
+        <location filename="../src/gui/folder.cpp" line="452"/>
         <source>»%1« has been moved to »%2«.</source>
         <translation>تم نقل »%1« إلى »%2«.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/gui/folder.cpp" line="468"/>
+        <location filename="../src/gui/folder.cpp" line="457"/>
         <source>»%1« and %n other file(s) have sync conflicts.</source>
         <translation><numerusform>لدى »%1« تعارضات في المزامنة ولا يوجد ملف آخر بتعارضات في المزامنة.</numerusform><numerusform>لدى »%1« وملف واحد آخر تعارضات في المزامنة.</numerusform><numerusform>لدى »%1« وملفين اثنين آخرين تعارضات في المزامنة.</numerusform><numerusform>لدى »%1« و%n ملفات أخرى تعارضات في المزامنة.</numerusform><numerusform>لدى »%1« و%n ملفا آخر تعارضات في المزامنة.</numerusform><numerusform>لدى »%1« و%n ملف آخر تعارضات في المزامنة.</numerusform></translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="470"/>
+        <location filename="../src/gui/folder.cpp" line="459"/>
         <source>»%1« has a sync conflict. Please check the conflict file!</source>
         <translation>لدى »%1« تعارض في المزامنة. يرجى التحقق من ملف التعارض!</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/gui/folder.cpp" line="475"/>
+        <location filename="../src/gui/folder.cpp" line="464"/>
         <source>»%1« and %n other file(s) could not be synced due to errors. See the log for details.</source>
         <translation><numerusform>تعذر مزامنة »%1« بسبب أخطاء ولا يوجد ملف آخر لا يمكن مزامنته. راجع السجل للتفاصيل.</numerusform><numerusform>تعذر مزامنة »%1« وملف واحد آخر بسبب أخطاء. راجع السجل للتفاصيل.</numerusform><numerusform>تعذر مزامنة »%1« وملفين اثنين آخرين بسبب أخطاء. راجع السجل للتفاصيل.</numerusform><numerusform>تعذر مزامنة »%1« و%n ملفات أخرى بسبب أخطاء. راجع السجل للتفاصيل.</numerusform><numerusform>تعذر مزامنة »%1« و%n ملفا آخر بسبب أخطاء. راجع السجل للتفاصيل.</numerusform><numerusform>تعذر مزامنة »%1« و%n ملف آخر بسبب أخطاء. راجع السجل للتفاصيل.</numerusform></translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="477"/>
+        <location filename="../src/gui/folder.cpp" line="466"/>
         <source>»%1« could not be synced due to an error. See the log for details.</source>
         <translation>تعذر مزامنة »%1« بسبب خطأ. راجع السجل للتفاصيل.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="483"/>
+        <location filename="../src/gui/folder.cpp" line="472"/>
         <source>Sync Activity</source>
         <translation>نشاط المزامنة</translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="685"/>
+        <location filename="../src/gui/folder.cpp" line="674"/>
         <source>Switching VFS mode on folder »%1«</source>
         <translation>جارٍ تبديل وضع VFS على المجلد »%1«</translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="818"/>
+        <location filename="../src/gui/folder.cpp" line="807"/>
         <source>Reloading excludes on folder »%1«</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="1040"/>
+        <location filename="../src/gui/folder.cpp" line="1029"/>
         <source>The folder »%1« was created but was excluded from synchronization previously. Data inside it will not be synchronized.</source>
         <translation>تم إنشاء المجلد »%1« لكنه تم استبعاده من المزامنة مسبقًا. لن يتم مزامنة البيانات الموجودة بداخله.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="1043"/>
+        <location filename="../src/gui/folder.cpp" line="1032"/>
         <source>The file »%1« was created but was excluded from synchronization previously. It will not be synchronized.</source>
         <translation>تم إنشاء الملف »%1« لكنه تم استبعاده من المزامنة مسبقًا. لن يتم مزامنته.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="1047"/>
+        <location filename="../src/gui/folder.cpp" line="1036"/>
         <source>»%1« is not synchronized</source>
         <translation>»%1« غير مزامن</translation>
     </message>
     <message>
-        <location filename="../src/gui/folder.cpp" line="1055"/>
+        <location filename="../src/gui/folder.cpp" line="1044"/>
         <source>Changes in synchronized folders could not be tracked reliably.
 
 This means that the synchronization client might not upload local changes immediately and will instead only scan for local changes and upload them occasionally (every two hours by default).
@@ -1038,97 +1038,97 @@ This means that the synchronization client might not upload local changes immedi
 <context>
     <name>OCC::FolderMan</name>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="238"/>
+        <location filename="../src/gui/folderman.cpp" line="227"/>
         <source>Could not reset folder state</source>
         <translation>تعذر إعادة تعيين حالة المجلد</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="239"/>
+        <location filename="../src/gui/folderman.cpp" line="228"/>
         <source>An old sync journal %1 was found, but could not be removed. Please make sure that no application is currently using it.</source>
         <translation>تم العثور على دفتر مزامنة قديم %1، لكنه لا يمكن إزالته. يرجى التأكد من عدم استخدام أي تطبيق له حاليًا.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="301"/>
+        <location filename="../src/gui/folderman.cpp" line="290"/>
         <source>Account disconnected or paused</source>
         <translation>الحساب منفصل أو متوقف مؤقتًا</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="445"/>
+        <location filename="../src/gui/folderman.cpp" line="434"/>
         <source>Folder is about to be removed</source>
         <translation>سيتم حذف الملف</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="468"/>
+        <location filename="../src/gui/folderman.cpp" line="457"/>
         <source> (backup)</source>
         <translation> (نسخة احتياطية)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="473"/>
+        <location filename="../src/gui/folderman.cpp" line="462"/>
         <source> (backup %1)</source>
         <translation> (نسخة احتياطية %1)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="514"/>
+        <location filename="../src/gui/folderman.cpp" line="503"/>
         <source>Sync was successful, unresolved conflicts.</source>
         <translation>المزامنة ناجحة، تعارضات غير محلولة.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="523"/>
+        <location filename="../src/gui/folderman.cpp" line="512"/>
         <source>%1 (Sync is paused)</source>
         <translation>%1 (المزامنة متوقفة مؤقتًا)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="534"/>
+        <location filename="../src/gui/folderman.cpp" line="523"/>
         <source>The folder »%1« is already in use by application %2!</source>
         <translation>المجلد »%1« قيد الاستخدام بالفعل بواسطة التطبيق %2!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="547"/>
+        <location filename="../src/gui/folderman.cpp" line="536"/>
         <source>The folder »%1« is already in use by another account.</source>
         <translation>المجلد »%1« قيد الاستخدام بالفعل بواسطة حساب آخر.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="623"/>
+        <location filename="../src/gui/folderman.cpp" line="612"/>
         <source>The local folder »%1« already contains a folder used in a folder sync connection. Please pick another local folder!</source>
         <translation>المجلد المحلي »%1« يحتوي بالفعل على مجلد مستخدم في اتصال مزامنة الملفات. يرجى اختيار مجلد محلي آخر!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="629"/>
+        <location filename="../src/gui/folderman.cpp" line="618"/>
         <source>The local folder »%1« is already contained in a folder used in a folder sync connection. Please pick another local folder!</source>
         <translation>المجلد المحلي »%1« موجود بالفعل داخل مجلد مستخدم في اتصال مزامنة الملفات. يرجى اختيار مجلد محلي آخر!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="637"/>
+        <location filename="../src/gui/folderman.cpp" line="626"/>
         <source>Please pick another local folder for »%1«.</source>
         <translation>يرجى اختيار مجلد محلي آخر لـ »%1«.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="562"/>
+        <location filename="../src/gui/folderman.cpp" line="551"/>
         <source>No valid folder selected!</source>
         <translation>لم يتم اختيار مجلد صالح!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="580"/>
+        <location filename="../src/gui/folderman.cpp" line="569"/>
         <source>The selected path does not exist!</source>
         <translation>المسار المحدد غير موجود!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="584"/>
+        <location filename="../src/gui/folderman.cpp" line="573"/>
         <source>The folder »%1« is used in a folder sync connection!</source>
         <translation>المجلد »%1« مستخدم في اتصال مزامنة الملفات!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="590"/>
+        <location filename="../src/gui/folderman.cpp" line="579"/>
         <source>The selected path is not a folder!</source>
         <translation>المسار المحدد ليس مجلدًا!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="594"/>
+        <location filename="../src/gui/folderman.cpp" line="583"/>
         <source>You have no permission to write to the selected folder!</source>
         <translation>ليس لديك إذن للكتابة في المجلد المحدد!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="620"/>
+        <location filename="../src/gui/folderman.cpp" line="609"/>
         <source>There is already a sync from the server to this local folder. Please pick another local folder!</source>
         <translation>توجد بالفعل مزامنة من الخادم إلى هذا المجلد المحلي. يرجى اختيار مجلد محلي آخر!</translation>
     </message>
@@ -1136,32 +1136,32 @@ This means that the synchronization client might not upload local changes immedi
 <context>
     <name>OCC::FolderStatusModel</name>
     <message>
-        <location filename="../src/gui/folderstatusmodel.cpp" line="254"/>
+        <location filename="../src/gui/folderstatusmodel.cpp" line="243"/>
         <source>There are unresolved conflicts.</source>
         <translation>توجد تعارضات غير محلولة.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderstatusmodel.cpp" line="299"/>
+        <location filename="../src/gui/folderstatusmodel.cpp" line="288"/>
         <source>%1 of %2 used</source>
         <translation>%1 من %2 مستخدم</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderstatusmodel.cpp" line="382"/>
+        <location filename="../src/gui/folderstatusmodel.cpp" line="371"/>
         <source>Checking for changes in remote »%1«</source>
         <translation>جارٍ التحقق من التغييرات في »%1« البعيد</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderstatusmodel.cpp" line="384"/>
+        <location filename="../src/gui/folderstatusmodel.cpp" line="373"/>
         <source>Checking for changes in local »%1«</source>
         <translation>جارٍ التحقق من التغييرات في »%1« المحلي</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderstatusmodel.cpp" line="388"/>
+        <location filename="../src/gui/folderstatusmodel.cpp" line="377"/>
         <source>Reconciling changes</source>
         <translation>توحيد التغييرات</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderstatusmodel.cpp" line="265"/>
+        <location filename="../src/gui/folderstatusmodel.cpp" line="254"/>
         <source>Local folder: %1</source>
         <translation>المجلد المحلي: %1</translation>
     </message>
@@ -1169,7 +1169,7 @@ This means that the synchronization client might not upload local changes immedi
 <context>
     <name>OCC::FolderWatcherPrivate</name>
     <message>
-        <location filename="../src/gui/folderwatcher_linux.cpp" line="96"/>
+        <location filename="../src/gui/folderwatcher_linux.cpp" line="85"/>
         <source>This problem usually happens when the inotify watches are exhausted. Check the FAQ for details.</source>
         <translation>تحدث هذه المشكلة عادةً عندما تستنفد مراقبات inotify. راجع الأسئلة الشائعة للحصول على التفاصيل.</translation>
     </message>
@@ -1177,8 +1177,8 @@ This means that the synchronization client might not upload local changes immedi
 <context>
     <name>OCC::FolderWizard</name>
     <message>
-        <location filename="../src/gui/folderwizard/folderwizard.cpp" line="131"/>
-        <location filename="../src/gui/folderwizard/folderwizard.cpp" line="133"/>
+        <location filename="../src/gui/folderwizard/folderwizard.cpp" line="120"/>
+        <location filename="../src/gui/folderwizard/folderwizard.cpp" line="122"/>
         <source>Add Space</source>
         <translation>إضافة مساحة</translation>
     </message>
@@ -1186,7 +1186,7 @@ This means that the synchronization client might not upload local changes immedi
 <context>
     <name>OCC::FolderWizardLocalPath</name>
     <message>
-        <location filename="../src/gui/folderwizard/folderwizardlocalpath.cpp" line="103"/>
+        <location filename="../src/gui/folderwizard/folderwizardlocalpath.cpp" line="89"/>
         <source>Select the Spaces root folder</source>
         <translation>اختر المجلد الجذر المساحات</translation>
     </message>
@@ -1287,27 +1287,27 @@ This means that the synchronization client might not upload local changes immedi
         <translation>متقدم</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.cpp" line="146"/>
+        <location filename="../src/gui/generalsettings.cpp" line="135"/>
         <source>You cannot disable autostart because system-wide autostart is enabled.</source>
         <translation>لا يمكنك تعطيل التشغيل التلقائي لأن التشغيل التلقائي على مستوى النظام ممكّن.</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.cpp" line="55"/>
+        <location filename="../src/gui/generalsettings.cpp" line="44"/>
         <source>Warning</source>
         <translation>تحذير</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.cpp" line="55"/>
+        <location filename="../src/gui/generalsettings.cpp" line="44"/>
         <source>Language changes require a restart of this application to take effect.</source>
         <translation>تتطلب تغييرات اللغة إعادة تشغيل هذا التطبيق لتصبح سارية.</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.cpp" line="179"/>
+        <location filename="../src/gui/generalsettings.cpp" line="168"/>
         <source>unknown (%1)</source>
         <translation>غير معروف (%1)</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.cpp" line="163"/>
+        <location filename="../src/gui/generalsettings.cpp" line="152"/>
         <source>(use default)</source>
         <translation>(استخدم الافتراضي)</translation>
     </message>
@@ -1315,12 +1315,12 @@ This means that the synchronization client might not upload local changes immedi
 <context>
     <name>OCC::GraphApi::Space</name>
     <message>
-        <location filename="../src/libsync/graphapi/space.cpp" line="112"/>
+        <location filename="../src/libsync/graphapi/space.cpp" line="101"/>
         <source>Personal</source>
         <translation>شخصي</translation>
     </message>
     <message>
-        <location filename="../src/libsync/graphapi/space.cpp" line="115"/>
+        <location filename="../src/libsync/graphapi/space.cpp" line="104"/>
         <source>Shares</source>
         <translation>المشاركات</translation>
     </message>
@@ -1328,7 +1328,7 @@ This means that the synchronization client might not upload local changes immedi
 <context>
     <name>OCC::HttpCredentialsGui</name>
     <message>
-        <location filename="../src/gui/creds/httpcredentialsgui.cpp" line="54"/>
+        <location filename="../src/gui/creds/httpcredentialsgui.cpp" line="43"/>
         <source>Login required</source>
         <translation>تسجيل الدخول مطلوب</translation>
     </message>
@@ -1398,27 +1398,27 @@ Items where deletion is allowed will be deleted if they prevent a directory from
 سيتم حذف العناصر التي يُسمح بحذفها إذا كانت تمنع إزالة دليل. هذا مفيد للبيانات الوصفية.</translation>
     </message>
     <message>
-        <location filename="../src/gui/ignorelisteditor.cpp" line="110"/>
+        <location filename="../src/gui/ignorelisteditor.cpp" line="99"/>
         <source>Could not open file</source>
         <translation>تعذر فتح الملف</translation>
     </message>
     <message>
-        <location filename="../src/gui/ignorelisteditor.cpp" line="41"/>
+        <location filename="../src/gui/ignorelisteditor.cpp" line="30"/>
         <source>This entry is provided by the system at %1 and cannot be modified in this view.</source>
         <translation>يتم توفير هذا الإدخال بواسطة النظام في %1 ولا يمكن تعديله في هذا العرض.</translation>
     </message>
     <message>
-        <location filename="../src/gui/ignorelisteditor.cpp" line="111"/>
+        <location filename="../src/gui/ignorelisteditor.cpp" line="100"/>
         <source>Cannot write changes to »%1«.</source>
         <translation>لا يمكن كتابة التغييرات إلى »%1«.</translation>
     </message>
     <message>
-        <location filename="../src/gui/ignorelisteditor.cpp" line="133"/>
+        <location filename="../src/gui/ignorelisteditor.cpp" line="122"/>
         <source>Add Ignore Pattern</source>
         <translation>إضافة نمط تجاهل</translation>
     </message>
     <message>
-        <location filename="../src/gui/ignorelisteditor.cpp" line="134"/>
+        <location filename="../src/gui/ignorelisteditor.cpp" line="123"/>
         <source>Add a new ignore pattern:</source>
         <translation>إضافة نمط تجاهل جديد:</translation>
     </message>
@@ -1426,7 +1426,7 @@ Items where deletion is allowed will be deleted if they prevent a directory from
 <context>
     <name>OCC::IssuesWidget</name>
     <message>
-        <location filename="../src/gui/issueswidget.cpp" line="360"/>
+        <location filename="../src/gui/issueswidget.cpp" line="349"/>
         <source>Filter</source>
         <translation>مرشح</translation>
     </message>
@@ -1441,17 +1441,17 @@ Items where deletion is allowed will be deleted if they prevent a directory from
         <translation>كان هناك الكثير من المشاكل. لن تكون جميعها مرئية هنا.</translation>
     </message>
     <message>
-        <location filename="../src/gui/issueswidget.cpp" line="236"/>
+        <location filename="../src/gui/issueswidget.cpp" line="225"/>
         <source>Reset column sizes</source>
         <translation>إعادة تعيين أحجام الأعمدة</translation>
     </message>
     <message>
-        <location filename="../src/gui/issueswidget.cpp" line="270"/>
+        <location filename="../src/gui/issueswidget.cpp" line="259"/>
         <source>Filter menu</source>
         <translation>قائمة المرشح</translation>
     </message>
     <message>
-        <location filename="../src/gui/issueswidget.cpp" line="272"/>
+        <location filename="../src/gui/issueswidget.cpp" line="261"/>
         <source>Account</source>
         <translation>الحساب</translation>
     </message>
@@ -1516,22 +1516,22 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::Models</name>
     <message>
-        <location filename="../src/gui/models/models.cpp" line="89"/>
+        <location filename="../src/gui/models/models.cpp" line="79"/>
         <source>%1 Filter:</source>
         <translation>%1 مرشح:</translation>
     </message>
     <message>
-        <location filename="../src/gui/models/models.cpp" line="108"/>
+        <location filename="../src/gui/models/models.cpp" line="98"/>
         <source>All</source>
         <translation>الكل</translation>
     </message>
     <message>
-        <location filename="../src/gui/issueswidget.cpp" line="290"/>
+        <location filename="../src/gui/issueswidget.cpp" line="279"/>
         <source>Reset Filters</source>
         <translation>إعادة تعيين المرشحات</translation>
     </message>
     <message>
-        <location filename="../src/gui/issueswidget.cpp" line="375"/>
+        <location filename="../src/gui/issueswidget.cpp" line="364"/>
         <source>Status Filter:</source>
         <translation>حالة المرشح:</translation>
     </message>
@@ -1602,17 +1602,17 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::NewVersionAvailableWidget</name>
     <message>
-        <location filename="../src/gui/updater/newversionavailablewidget.cpp" line="33"/>
+        <location filename="../src/gui/updater/newversionavailablewidget.cpp" line="22"/>
         <source>Skip this version</source>
         <translation>تخطي هذا الإصدار</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/newversionavailablewidget.cpp" line="34"/>
+        <location filename="../src/gui/updater/newversionavailablewidget.cpp" line="23"/>
         <source>Get update</source>
         <translation>الحصول على التحديث</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/newversionavailablewidget.cpp" line="35"/>
+        <location filename="../src/gui/updater/newversionavailablewidget.cpp" line="24"/>
         <source>Skip this time</source>
         <translation>تخطي هذه المرة</translation>
     </message>
@@ -1620,109 +1620,109 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::OAuth</name>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="352"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="341"/>
         <source>Error returned from the server: &lt;em&gt;%1&lt;/em&gt;</source>
         <translation>تم إرجاع خطأ من الخادم: &lt;em&gt;%1&lt;/em&gt;</translation>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="354"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="343"/>
         <source>There was an error accessing the &apos;token&apos; endpoint: &lt;br&gt;&lt;em&gt;%1&lt;/em&gt;</source>
         <translation>حدث خطأ أثناء الوصول إلى نقطة النهاية &apos;token&apos;: &lt;br&gt;&lt;em&gt;%1&lt;/em&gt;</translation>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="356"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="345"/>
         <source>Could not parse the JSON returned from the server: &lt;br&gt;&lt;em&gt;%1&lt;/em&gt;</source>
         <translation>تعذر تحليل JSON المرتجع من الخادم: &lt;br&gt;&lt;em&gt;%1&lt;/em&gt;</translation>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="358"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="347"/>
         <source>Unsupported token type: %1</source>
         <translation>نوع الرمز غير مدعوم: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="360"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="349"/>
         <source>The reply from the server did not contain all expected fields
 :%1</source>
         <translation>لم يحتوِ الرد من الخادم على جميع الحقول المتوقعة
 :%1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="362"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="351"/>
         <source>Unknown Error</source>
         <translation>خطأ غير معروف</translation>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="365"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="354"/>
         <source>The id_token could not be parsed</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="375"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="364"/>
         <source>&lt;h1&gt;Incorrect user&lt;/h1&gt;&lt;p&gt;You logged-in as user &lt;em&gt;%1&lt;/em&gt;, but must login with user &lt;em&gt;%2&lt;/em&gt;.&lt;br&gt;Please return to the %3 and restart the authentication.&lt;/p&gt;</source>
         <translation>&lt;h1&gt;مستخدم غير صحيح&lt;/h1&gt;&lt;p&gt;لقد قمت بتسجيل الدخول كمستخدم &lt;em&gt;%1&lt;/em&gt;، لكن يجب تسجيل الدخول باستخدام المستخدم &lt;em&gt;%2&lt;/em&gt;.&lt;br&gt;يرجى العودة إلى %3 وإعادة تشغيل المصادقة.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="380"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="369"/>
         <source>&lt;h1&gt;Incorrect user&lt;/h1&gt;&lt;p&gt;You logged-in as a different user than is associated with this account.&lt;br&gt;Please return to the %1 and restart the authentication.&lt;/p&gt;</source>
         <translation>&lt;h1&gt;مستخدم غير صحيح&lt;/h1&gt;&lt;p&gt;لقد قمت بتسجيل الدخول كمستخدم مختلف عن المرتبط بهذا الحساب.&lt;br&gt;يرجى العودة إلى %1 وإعادة تشغيل المصادقة.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="385"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="374"/>
         <source>Incorrect user</source>
         <translation>مستخدم غير صحيح</translation>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="399"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="388"/>
         <source>&lt;h1&gt;Login successful&lt;/h1&gt;&lt;p&gt;You can close this window.&lt;/p&gt;</source>
         <translation>&lt;h1&gt;تم تسجيل الدخول بنجاح&lt;/h1&gt;&lt;p&gt;يمكنك إغلاق هذه النافذة.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="400"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="389"/>
         <source>Login successful</source>
         <translation>تم تسجيل الدخول بنجاح</translation>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="567"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="556"/>
         <source>WebFinger response had unexpected content type: %1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="577"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="566"/>
         <source>Could not parse WebFinger response: %1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="586"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="575"/>
         <source>WebFinger response subject did not match the requested resource</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="598"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="587"/>
         <source>WebFinger response did not contain an OpenID Connect issuer</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="605"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="594"/>
         <source>WebFinger issuer link had no href</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="691"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="680"/>
         <source>Could not parse OIDC discovery response: %1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="339"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="328"/>
         <source>Login Error</source>
         <translation>خطأ في تسجيل الدخول</translation>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="367"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="356"/>
         <source>The audience of the id_token did not contain &quot;%1&quot;</source>
         <translation>لم يحتوي جمهور id_token على &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../src/libsync/creds/oauth.cpp" line="339"/>
+        <location filename="../src/libsync/creds/oauth.cpp" line="328"/>
         <source>&lt;h1&gt;Login Error&lt;/h1&gt;&lt;p&gt;%1&lt;/p&gt;</source>
         <translation>&lt;h1&gt;خطأ في تسجيل الدخول&lt;/h1&gt;&lt;p&gt;%1&lt;/p&gt;</translation>
     </message>
@@ -1730,52 +1730,52 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::OCUpdater</name>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="160"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="149"/>
         <source>Could not download update. Please click &lt;a href=&apos;%1&apos;&gt;here&lt;/a&gt; to download the update manually.</source>
         <translation>تعذر تنزيل التحديث. يرجى النقر &lt;a href=&apos;%1&apos;&gt;هنا&lt;/a&gt; لتنزيل التحديث يدويًا.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="162"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="151"/>
         <source>Could not check for new updates.</source>
         <translation>تعذر التحقق من وجود تحديثات جديدة.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="152"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="141"/>
         <source>Downloading %1. Please wait...</source>
         <translation>جارٍ تنزيل %1. يرجى الانتظار...</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="155"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="144"/>
         <source>%1 installed successfully. Restart the application to finish installing the update.</source>
         <translation>%1 تم تثبيته بنجاح. أعد تشغيل التطبيق لإكمال تثبيت التحديث.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="157"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="146"/>
         <source>%1 available. Restart application to start the update.</source>
         <translation>%1 متاح. أعد تشغيل التطبيق لبدء التحديث.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="168"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="157"/>
         <source>New %1 available. Please click &lt;a href=&apos;%2&apos;&gt;here&lt;/a&gt; to download the new AppImage manually.</source>
         <translation>%1 جديد متاح. يرجى النقر &lt;a href=&apos;%2&apos;&gt;هنا&lt;/a&gt; لتنزيل AppImage الجديد يدويًا.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="171"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="160"/>
         <source>New %1 available. Please use the system&apos;s update tool to install it.</source>
         <translation>%1 جديد متاح. يرجى استخدام أداة التحديث الخاصة بالنظام لتثبيته.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="173"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="162"/>
         <source>Checking update server...</source>
         <translation>جارٍ التحقق من خادم التحديث...</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="175"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="164"/>
         <source>Update status is unknown: Did not check for new updates.</source>
         <translation>حالة التحديث غير معروفة: لم يتم التحقق من وجود تحديثات جديدة.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="179"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="168"/>
         <source>No updates available. Your installation is at the latest version.</source>
         <translation>لا توجد تحديثات متاحة. تثبيتك هو أحدث إصدار.</translation>
     </message>
@@ -1834,7 +1834,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::OwncloudPropagator</name>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="731"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="720"/>
         <source>The file »%1« is currently in use</source>
         <translation>الملف »%1« قيد الاستخدام حاليًا</translation>
     </message>
@@ -1842,112 +1842,112 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::ProcessDirectoryJob</name>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="162"/>
+        <location filename="../src/libsync/discovery.cpp" line="151"/>
         <source>Symbolic links are not supported in syncing.</source>
         <translation>روابط الرموز غير مدعومة في المزامنة.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="164"/>
+        <location filename="../src/libsync/discovery.cpp" line="153"/>
         <source>Encrypted vault files are not synchronized because they are currently not supported by this application.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="176"/>
+        <location filename="../src/libsync/discovery.cpp" line="165"/>
         <source>File names ending with a period are not supported on this file system.</source>
         <translation>أسماء الملفات التي تنتهي بفترة غير مدعومة في نظام الملفات هذا.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="189"/>
+        <location filename="../src/libsync/discovery.cpp" line="178"/>
         <source>File names containing the character &apos;%1&apos; are not supported on this file system.</source>
         <translation>أسماء الملفات التي تحتوي على الحرف &apos;%1&apos; غير مدعومة في نظام الملفات هذا.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="192"/>
+        <location filename="../src/libsync/discovery.cpp" line="181"/>
         <source>File name contains at least one invalid character</source>
         <translation>اسم الملف يحتوي على حرف غير صالح واحد على الأقل</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="194"/>
+        <location filename="../src/libsync/discovery.cpp" line="183"/>
         <source>The file name is a reserved name on this file system.</source>
         <translation>اسم الملف هو اسم محجوز في نظام الملفات هذا.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="203"/>
+        <location filename="../src/libsync/discovery.cpp" line="192"/>
         <source>Filename contains trailing spaces.</source>
         <translation>اسم الملف يحتوي على مسافات في النهاية.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="206"/>
+        <location filename="../src/libsync/discovery.cpp" line="195"/>
         <source>Filename is too long.</source>
         <translation>اسم الملف طويل جدًا.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="209"/>
+        <location filename="../src/libsync/discovery.cpp" line="198"/>
         <source>File/Folder is ignored because it&apos;s hidden.</source>
         <translation>تم تجاهل الملف/المجلد لأنه مخفي.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="213"/>
+        <location filename="../src/libsync/discovery.cpp" line="202"/>
         <source>Conflict: Server version downloaded, local copy renamed and not uploaded.</source>
         <translation>تعارض: تم تنزيل إصدار الخادم، تم إعادة تسمية النسخة المحلية ولم يتم رفعها.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="217"/>
+        <location filename="../src/libsync/discovery.cpp" line="206"/>
         <source>The filename is blacklisted on the server.</source>
         <translation>اسم الملف مدرج في القائمة السوداء على الخادم.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1084"/>
+        <location filename="../src/libsync/discovery.cpp" line="1073"/>
         <source>Moved to invalid target, restoring</source>
         <translation>تم نقله إلى هدف غير صالح، جارٍ الاستعادة</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1097"/>
+        <location filename="../src/libsync/discovery.cpp" line="1086"/>
         <source>Not allowed to remove, restoring</source>
         <translation>غير مسموح بالإزالة، جارٍ الاستعادة</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1253"/>
+        <location filename="../src/libsync/discovery.cpp" line="1242"/>
         <source>Server replied with an error while reading directory »%1«: %2</source>
         <translation>رد الخادم بخطأ أثناء قراءة المجلد »%1«: %2</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1043"/>
+        <location filename="../src/libsync/discovery.cpp" line="1032"/>
         <source>Not allowed because you don&apos;t have permission to add subfolders to that folder</source>
         <translation>غير مسموح لأنك لا تملك الإذن لإضافة مجلدات فرعية إلى هذا المجلد</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="171"/>
+        <location filename="../src/libsync/discovery.cpp" line="160"/>
         <source>The file is listed on the ignore list.</source>
         <translation>الملف مدرج في قائمة التجاهل.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="520"/>
+        <location filename="../src/libsync/discovery.cpp" line="509"/>
         <source>Error while doing a rename, unhandled status code: %1</source>
         <translation>خطأ أثناء إعادة التسمية، رمز حالة غير معالج: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1011"/>
+        <location filename="../src/libsync/discovery.cpp" line="1000"/>
         <source>Selective sync: Ignored because its path is deselected</source>
         <translation>مزامنة انتقائية: تم تجاهلها لأن مسارها غير محدد</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1048"/>
+        <location filename="../src/libsync/discovery.cpp" line="1037"/>
         <source>Not allowed because you don&apos;t have permission to add files in that folder</source>
         <translation>غير مسموح لأنك لا تملك الإذن لإضافة ملفات في هذا المجلد</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1061"/>
+        <location filename="../src/libsync/discovery.cpp" line="1050"/>
         <source>Not allowed to upload this file because it is read-only on the server, restoring</source>
         <translation>غير مسموح برفع هذا الملف لأنه للقراءة فقط على الخادم، جارٍ الاستعادة</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1207"/>
+        <location filename="../src/libsync/discovery.cpp" line="1196"/>
         <source>Error while reading the database</source>
         <translation>خطأ أثناء قراءة قاعدة البيانات</translation>
     </message>
     <message>
-        <location filename="../src/libsync/discovery.cpp" line="1232"/>
+        <location filename="../src/libsync/discovery.cpp" line="1221"/>
         <source>This Space is currently unavailable</source>
         <translation>هذه المساحة غير متاحة حاليًا</translation>
     </message>
@@ -1955,12 +1955,12 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::PropagateDirectory</name>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1106"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="1095"/>
         <source>Error updating metadata: %1</source>
         <translation>خطأ في تحديث البيانات الوصفية: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1109"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="1098"/>
         <source>The folder »%1« is currently in use</source>
         <translation>المجلد »%1« قيد الاستخدام حاليًا</translation>
     </message>
@@ -1968,67 +1968,67 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::PropagateDownloadFile</name>
     <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="278"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="267"/>
         <source>The download would reduce free local disk space below the limit</source>
         <translation>سيقلل التنزيل مساحة القرص المحلية الحرة إلى ما دون الحد</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="282"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="271"/>
         <source>Free space on disk is less than %1</source>
         <translation>المساحة الحرة على القرص أقل من %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="105"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="604"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="94"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="593"/>
         <source>The file has changed since discovery</source>
         <translation>لقد تغير الملف منذ الاكتشاف</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="110"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="99"/>
         <source>Failed to free up space, the file »%1« is currently in use</source>
         <translation>فشل تحرير المساحة، الملف »%1« قيد الاستخدام حاليًا</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="136"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="219"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="125"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="208"/>
         <source>The file »%1« can not be downloaded because of a local file name clash with %2!</source>
         <translation>لا يمكن تنزيل الملف »%1« بسبب تعارض اسم ملف محلي مع %2!</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="228"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="582"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="612"/>
-        <location filename="../src/libsync/propagatedownload.cpp" line="647"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="217"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="571"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="601"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="636"/>
         <source>The file »%1« is currently in use</source>
         <translation>الملف »%1« قيد الاستخدام حاليًا</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="376"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="365"/>
         <source>The file was deleted from server</source>
         <translation>تم حذف الملف من الخادم</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="438"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="427"/>
         <source>Broken webserver returned empty content length for non-empty file on resume</source>
         <translation>خادم ويب معطّل أعاد طول محتوى فارغ لملف غير فارغ عند الاستئناف</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="445"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="434"/>
         <source>The file could not be downloaded completely.</source>
         <translation>تعذر تنزيل الملف بالكامل.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="452"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="441"/>
         <source>The downloaded file is empty despite the server announced it should have been %1.</source>
         <translation>الملف الذي تم تنزيله فارغ على الرغم من أن الخادم أعلن أنه يجب أن يكون %1.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="557"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="546"/>
         <source>The file »%1« cannot be saved because of a local file name clash with »%2«!</source>
         <translation>لا يمكن حفظ الملف »%1« بسبب تعارض اسم ملف محلي مع »%2«!</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatedownload.cpp" line="644"/>
+        <location filename="../src/libsync/propagatedownload.cpp" line="633"/>
         <source>Error updating metadata: %1</source>
         <translation>خطأ في تحديث البيانات الوصفية: %1</translation>
     </message>
@@ -2036,7 +2036,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::PropagateItemJob</name>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="212"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="201"/>
         <source>; Restoration Failed: %1</source>
         <translation>; فشل الاستعادة: %1</translation>
     </message>
@@ -2044,27 +2044,27 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::PropagateLocalMkdir</name>
     <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="163"/>
+        <location filename="../src/libsync/propagatorjobs.cpp" line="152"/>
         <source>could not delete file »%1«, error: %2</source>
         <translation>تعذر حذف الملف »%1«، خطأ: %2</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="178"/>
+        <location filename="../src/libsync/propagatorjobs.cpp" line="167"/>
         <source>Cannot create local folder »%1« because of a local file name clash with »%2«</source>
         <translation>لا يمكن إنشاء مجلد محلي »%1« بسبب تعارض اسم ملف محلي مع »%2«</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="183"/>
+        <location filename="../src/libsync/propagatorjobs.cpp" line="172"/>
         <source>Could not create folder »%1«</source>
         <translation>تعذر إنشاء المجلد »%1«</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="196"/>
+        <location filename="../src/libsync/propagatorjobs.cpp" line="185"/>
         <source>Error updating metadata: %1</source>
         <translation>خطأ في تحديث البيانات الوصفية: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="199"/>
+        <location filename="../src/libsync/propagatorjobs.cpp" line="188"/>
         <source>The file »%1« is currently in use</source>
         <translation>الملف »%1« قيد الاستخدام حاليًا</translation>
     </message>
@@ -2072,23 +2072,23 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::PropagateLocalRemove</name>
     <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="77"/>
+        <location filename="../src/libsync/propagatorjobs.cpp" line="66"/>
         <source>%1 failed with: %2</source>
         <translation>%1 فشل مع: %2</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="87"/>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="114"/>
+        <location filename="../src/libsync/propagatorjobs.cpp" line="76"/>
+        <location filename="../src/libsync/propagatorjobs.cpp" line="103"/>
         <source>The file »%1« is currently in use</source>
         <translation>الملف »%1« قيد الاستخدام حاليًا</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="107"/>
+        <location filename="../src/libsync/propagatorjobs.cpp" line="96"/>
         <source>Could not remove »%1« because of a local file name clash with »%2«!</source>
         <translation>تعذر إزالة »%1« بسبب تعارض اسم ملف محلي مع »%2«!</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="123"/>
+        <location filename="../src/libsync/propagatorjobs.cpp" line="112"/>
         <source>Could not move »%1« to the trash bin</source>
         <translation>تعذر نقل »%1« إلى سلة المهملات</translation>
     </message>
@@ -2096,27 +2096,27 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::PropagateLocalRename</name>
     <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="234"/>
+        <location filename="../src/libsync/propagatorjobs.cpp" line="223"/>
         <source>The file »%1« can not be renamed to »%2« because of a local file name clash</source>
         <translation>لا يمكن إعادة تسمية الملف »%1« إلى »%2« بسبب تعارض اسم ملف محلي</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="240"/>
+        <location filename="../src/libsync/propagatorjobs.cpp" line="229"/>
         <source>Could not rename »%1« to »%2«, the file is currently in use</source>
         <translation>تعذر إعادة تسمية »%1« إلى »%2«، الملف قيد الاستخدام حاليًا</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="262"/>
+        <location filename="../src/libsync/propagatorjobs.cpp" line="251"/>
         <source>Error updating metadata: %1</source>
         <translation>خطأ في تحديث البيانات الوصفية: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="265"/>
+        <location filename="../src/libsync/propagatorjobs.cpp" line="254"/>
         <source>The file »%1« is currently in use</source>
         <translation>الملف »%1« قيد الاستخدام حاليًا</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagatorjobs.cpp" line="271"/>
+        <location filename="../src/libsync/propagatorjobs.cpp" line="260"/>
         <source>Failed to rename file</source>
         <translation>فشل إعادة تسمية الملف</translation>
     </message>
@@ -2124,7 +2124,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::PropagateRemoteDelete</name>
     <message>
-        <location filename="../src/libsync/propagateremotedelete.cpp" line="94"/>
+        <location filename="../src/libsync/propagateremotedelete.cpp" line="83"/>
         <source>Wrong HTTP code returned by server. Expected 204, but received &quot;%1 %2&quot;.</source>
         <translation>تم إرجاع رمز HTTP خاطئ من الخادم. المتوقع 204، لكن المستلم &quot;%1 %2&quot;.</translation>
     </message>
@@ -2132,17 +2132,17 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::PropagateRemoteMkdir</name>
     <message>
-        <location filename="../src/libsync/propagateremotemkdir.cpp" line="104"/>
+        <location filename="../src/libsync/propagateremotemkdir.cpp" line="93"/>
         <source>Wrong HTTP code returned by server. Expected 201, but received &quot;%1 %2&quot;.</source>
         <translation>تم إرجاع رمز HTTP خاطئ من الخادم. المتوقع 201، لكن المستلم &quot;%1 %2&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateremotemkdir.cpp" line="146"/>
+        <location filename="../src/libsync/propagateremotemkdir.cpp" line="135"/>
         <source>Error writing metadata to the database: %1</source>
         <translation>خطأ في كتابة البيانات الوصفية إلى قاعدة البيانات: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateremotemkdir.cpp" line="188"/>
+        <location filename="../src/libsync/propagateremotemkdir.cpp" line="177"/>
         <source>Setting file status failed due to file lock</source>
         <translation>فشل تعيين حالة الملف بسبب قفل الملف</translation>
     </message>
@@ -2150,22 +2150,22 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::PropagateRemoteMove</name>
     <message>
-        <location filename="../src/libsync/propagateremotemove.cpp" line="113"/>
+        <location filename="../src/libsync/propagateremotemove.cpp" line="102"/>
         <source>Wrong HTTP code returned by server. Expected 201, but received &quot;%1 %2&quot;.</source>
         <translation>تم إرجاع رمز HTTP خاطئ من الخادم. المتوقع 201، لكن المستلم &quot;%1 %2&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateremotemove.cpp" line="147"/>
+        <location filename="../src/libsync/propagateremotemove.cpp" line="136"/>
         <source>Error updating metadata: %1</source>
         <translation>خطأ في تحديث البيانات الوصفية: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateremotemove.cpp" line="150"/>
+        <location filename="../src/libsync/propagateremotemove.cpp" line="139"/>
         <source>The file »%1« is currently in use</source>
         <translation>الملف »%1« قيد الاستخدام حاليًا</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateremotemove.cpp" line="157"/>
+        <location filename="../src/libsync/propagateremotemove.cpp" line="146"/>
         <source>Error writing metadata to the database</source>
         <translation>خطأ في كتابة البيانات الوصفية إلى قاعدة البيانات</translation>
     </message>
@@ -2173,12 +2173,12 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::PropagateUpdateMetaDataJob</name>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1288"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="1277"/>
         <source>Could not update file: %1</source>
         <translation>تعذر تحديث الملف: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1291"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="1280"/>
         <source>The file »%1« is currently in use</source>
         <translation>الملف »%1« قيد الاستخدام حاليًا</translation>
     </message>
@@ -2186,39 +2186,39 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::PropagateUploadFileCommon</name>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="243"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="232"/>
         <source>File Removed</source>
         <translation>تم حذف الملف</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="112"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="101"/>
         <source>Local file changed during sync. It will be resumed.</source>
         <translation>تغير الملف المحلي أثناء المزامنة. سيتم استئنافه.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="130"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="119"/>
         <source>The file »%1« cannot be uploaded because another file with the same name, differing only in case, exists</source>
         <translation>لا يمكن رفع الملف »%1« لأن ملفًا آخر بنفس الاسم، يختلف فقط في الحالة، موجود</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="181"/>
-        <location filename="../src/libsync/propagateupload.cpp" line="212"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="170"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="201"/>
         <source>The file »%1« is currently in use</source>
         <translation>الملف »%1« قيد الاستخدام حاليًا</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="551"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="540"/>
         <source>The server did not provide the file permissions</source>
         <translation>لم يوفر الخادم أذونات الملف</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="559"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="548"/>
         <source>Error updating metadata: %1</source>
         <translation>خطأ في تحديث البيانات الوصفية: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="141"/>
-        <location filename="../src/libsync/propagateupload.cpp" line="459"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="130"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="448"/>
         <source>Upload of %1 exceeds the quota for the folder</source>
         <translation>رفع %1 يتجاوز الحصة المسموحة للمجلد</translation>
     </message>
@@ -2226,23 +2226,23 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::PropagateUploadFileTUS</name>
     <message>
-        <location filename="../src/libsync/propagateuploadtus.cpp" line="60"/>
+        <location filename="../src/libsync/propagateuploadtus.cpp" line="49"/>
         <source>The file »%1« is currently in use</source>
         <translation>الملف »%1« قيد الاستخدام حاليًا</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateuploadtus.cpp" line="116"/>
+        <location filename="../src/libsync/propagateuploadtus.cpp" line="105"/>
         <source>Checksum computation failed</source>
         <translation>فشل حساب المجموع الاختباري</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateuploadtus.cpp" line="243"/>
+        <location filename="../src/libsync/propagateuploadtus.cpp" line="232"/>
         <source>Upload did not receive a Content-Location.</source>
         <extracomment>Content-Location is a technical term, don't translate.</extracomment>
         <translation>لم يتلق التحميل Content-Location.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateuploadtus.cpp" line="251"/>
+        <location filename="../src/libsync/propagateuploadtus.cpp" line="240"/>
         <source>The local file was removed during sync.</source>
         <translation>تمت إزالة الملف المحلي أثناء المزامنة.</translation>
     </message>
@@ -2250,22 +2250,22 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::PropagateUploadFileV1</name>
     <message>
-        <location filename="../src/libsync/propagateuploadv1.cpp" line="42"/>
+        <location filename="../src/libsync/propagateuploadv1.cpp" line="31"/>
         <source>The file »%1« is currently in use</source>
         <translation>الملف »%1« قيد الاستخدام حاليًا</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateuploadv1.cpp" line="100"/>
+        <location filename="../src/libsync/propagateuploadv1.cpp" line="89"/>
         <source>The server did ask for a removed legacy feature (polling)</source>
         <translation>طلب الخادم ميزة قديمة تم إزالتها (الاستطلاع)</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateuploadv1.cpp" line="120"/>
+        <location filename="../src/libsync/propagateuploadv1.cpp" line="109"/>
         <source>The local file was removed during sync.</source>
         <translation>تمت إزالة الملف المحلي أثناء المزامنة.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateuploadv1.cpp" line="137"/>
+        <location filename="../src/libsync/propagateuploadv1.cpp" line="126"/>
         <source>The server did not acknowledge the last chunk. (No e-tag was present)</source>
         <translation>لم يعترف الخادم بالجزء الأخير. (لم تكن هناك علامة e-tag)</translation>
     </message>
@@ -2273,42 +2273,42 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::ProtocolItemModel</name>
     <message>
-        <location filename="../src/gui/models/protocolitemmodel.cpp" line="143"/>
+        <location filename="../src/gui/models/protocolitemmodel.cpp" line="133"/>
         <source>Time</source>
         <translation>الوقت</translation>
     </message>
     <message>
-        <location filename="../src/gui/models/protocolitemmodel.cpp" line="145"/>
+        <location filename="../src/gui/models/protocolitemmodel.cpp" line="135"/>
         <source>File</source>
         <translation>الملف</translation>
     </message>
     <message>
-        <location filename="../src/gui/models/protocolitemmodel.cpp" line="147"/>
+        <location filename="../src/gui/models/protocolitemmodel.cpp" line="137"/>
         <source>Folder</source>
         <translation>المجلد</translation>
     </message>
     <message>
-        <location filename="../src/gui/models/protocolitemmodel.cpp" line="149"/>
+        <location filename="../src/gui/models/protocolitemmodel.cpp" line="139"/>
         <source>Issues</source>
         <translation>المشاكل</translation>
     </message>
     <message>
-        <location filename="../src/gui/models/protocolitemmodel.cpp" line="149"/>
+        <location filename="../src/gui/models/protocolitemmodel.cpp" line="139"/>
         <source>Action</source>
         <translation>الإجراء</translation>
     </message>
     <message>
-        <location filename="../src/gui/models/protocolitemmodel.cpp" line="151"/>
+        <location filename="../src/gui/models/protocolitemmodel.cpp" line="141"/>
         <source>Size</source>
         <translation>الحجم</translation>
     </message>
     <message>
-        <location filename="../src/gui/models/protocolitemmodel.cpp" line="153"/>
+        <location filename="../src/gui/models/protocolitemmodel.cpp" line="143"/>
         <source>Account</source>
         <translation>الحساب</translation>
     </message>
     <message>
-        <location filename="../src/gui/models/protocolitemmodel.cpp" line="155"/>
+        <location filename="../src/gui/models/protocolitemmodel.cpp" line="145"/>
         <source>Status</source>
         <translation>الحالة</translation>
     </message>
@@ -2326,33 +2326,33 @@ Note that using any logging command line options will override the settings.</so
         <translation>جدول النشاط المحلي</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="63"/>
-        <location filename="../src/gui/protocolwidget.cpp" line="69"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="52"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="58"/>
         <source>Account</source>
         <translation>الحساب</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="97"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="86"/>
         <source>Filter menu</source>
         <translation>قائمة المرشح</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="112"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="101"/>
         <source>Actions menu</source>
         <translation>قائمة الإجراءات</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="171"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="160"/>
         <source>Sort ascending by %1</source>
         <translation>فرز تصاعدي حسب %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="175"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="164"/>
         <source>Sort descending by %1</source>
         <translation>فرز تنازلي حسب %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="197"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="186"/>
         <source>Retry sync</source>
         <translation>إعادة محاولة المزامنة</translation>
     </message>
@@ -2360,33 +2360,33 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::SelectiveSyncWidget</name>
     <message>
-        <location filename="../src/gui/selectivesyncwidget.cpp" line="70"/>
+        <location filename="../src/gui/selectivesyncwidget.cpp" line="60"/>
         <source>Loading...</source>
         <translation>جارٍ التحميل...</translation>
     </message>
     <message>
-        <location filename="../src/gui/selectivesyncwidget.cpp" line="76"/>
+        <location filename="../src/gui/selectivesyncwidget.cpp" line="66"/>
         <source>Deselect remote folders you do not wish to synchronize.</source>
         <translation>قم بإلغاء تحديد المجلدات البعيدة التي لا ترغب في مزامنتها.</translation>
     </message>
     <message>
-        <location filename="../src/gui/selectivesyncwidget.cpp" line="90"/>
+        <location filename="../src/gui/selectivesyncwidget.cpp" line="80"/>
         <source>Name</source>
         <translation>الاسم</translation>
     </message>
     <message>
-        <location filename="../src/gui/selectivesyncwidget.cpp" line="91"/>
+        <location filename="../src/gui/selectivesyncwidget.cpp" line="81"/>
         <source>Size</source>
         <translation>الحجم</translation>
     </message>
     <message>
-        <location filename="../src/gui/selectivesyncwidget.cpp" line="113"/>
-        <location filename="../src/gui/selectivesyncwidget.cpp" line="248"/>
+        <location filename="../src/gui/selectivesyncwidget.cpp" line="103"/>
+        <location filename="../src/gui/selectivesyncwidget.cpp" line="238"/>
         <source>Currently there are no subfolders on the server.</source>
         <translation>حاليًا لا توجد مجلدات فرعية على الخادم.</translation>
     </message>
     <message>
-        <location filename="../src/gui/selectivesyncwidget.cpp" line="115"/>
+        <location filename="../src/gui/selectivesyncwidget.cpp" line="105"/>
         <source>An error occurred while loading the list of subfolders.</source>
         <translation>حدث خطأ أثناء تحميل قائمة المجلدات الفرعية.</translation>
     </message>
@@ -2394,22 +2394,22 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::SettingsDialog</name>
     <message>
-        <location filename="../src/gui/settingsdialog.cpp" line="115"/>
+        <location filename="../src/gui/settingsdialog.cpp" line="104"/>
         <source>Hide</source>
         <translation>إخفاء</translation>
     </message>
     <message>
-        <location filename="../src/gui/settingsdialog.cpp" line="125"/>
+        <location filename="../src/gui/settingsdialog.cpp" line="114"/>
         <source>Quit %1</source>
         <translation>الخروج من %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/settingsdialog.cpp" line="126"/>
+        <location filename="../src/gui/settingsdialog.cpp" line="115"/>
         <source>Are you sure you want to quit %1?</source>
         <translation>هل أنت متأكد أنك تريد الخروج من %1؟</translation>
     </message>
     <message>
-        <location filename="../src/gui/settingsdialog.cpp" line="152"/>
+        <location filename="../src/gui/settingsdialog.cpp" line="141"/>
         <source>%1 - %2</source>
         <translation>%1 - %2</translation>
     </message>
@@ -2422,38 +2422,38 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::SocketApi</name>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="507"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="496"/>
         <source>Share with %1</source>
         <comment>parameter is OpenCloud</comment>
         <translation>مشاركة مع %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="605"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="594"/>
         <source>Confirm deletion</source>
         <translation>تأكيد الحذف</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="607"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="596"/>
         <source>Do you want to delete the directory »%1« and all its contents permanently?</source>
         <translation>هل تريد حذف المجلد »%1« وجميع محتوياته بشكل دائم؟</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="608"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="597"/>
         <source>Do you want to delete the file »%1« permanently?</source>
         <translation>هل تريد حذف الملف »%1« بشكل دائم؟</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="650"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="639"/>
         <source>Select new location...</source>
         <translation>اختر موقعًا جديدًا...</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="660"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="649"/>
         <source>Error</source>
         <translation>خطأ</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="661"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="650"/>
         <source>Moving file failed:
 
 %1</source>
@@ -2462,80 +2462,80 @@ Note that using any logging command line options will override the settings.</so
 %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="763"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="752"/>
         <source>I shared something with you</source>
         <translation>لقد شاركت شيئًا معك</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="776"/>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="810"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="765"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="799"/>
         <source>Share...</source>
         <translation>مشاركة...</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="778"/>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="814"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="767"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="803"/>
         <source>Copy private link to clipboard</source>
         <translation>نسخ الرابط الخاص إلى الحافظة</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="779"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="768"/>
         <source>Send private link by email...</source>
         <translation>إرسال رابط خاص عبر البريد الإلكتروني...</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="808"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="797"/>
         <source>Resharing this file is not allowed</source>
         <translation>إعادة مشاركة هذا الملف غير مسموح بها</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="808"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="797"/>
         <source>Resharing this folder is not allowed</source>
         <translation>إعادة مشاركة هذا المجلد غير مسموح بها</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="879"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="868"/>
         <source>Open in %1</source>
         <translation>فتح في %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="890"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="879"/>
         <source>Show file versions in web browser</source>
         <translation>إظهار إصدارات الملف في متصفح الويب</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="912"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="901"/>
         <source>Rename...</source>
         <translation>إعادة التسمية...</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="915"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="904"/>
         <source>Rename and upload...</source>
         <translation>إعادة التسمية والرفع...</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="920"/>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="924"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="909"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="913"/>
         <source>Move and rename...</source>
         <translation>النقل وإعادة التسمية...</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="927"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="916"/>
         <source>Move, rename and upload...</source>
         <translation>النقل، إعادة التسمية والرفع...</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="930"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="919"/>
         <source>Delete local changes</source>
         <translation>حذف التغييرات المحلية</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="935"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="924"/>
         <source>Move and upload...</source>
         <translation>النقل والرفع...</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="936"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="925"/>
         <source>Delete</source>
         <translation>حذف</translation>
     </message>
@@ -2543,53 +2543,53 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::SyncEngine</name>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="154"/>
+        <location filename="../src/libsync/syncengine.cpp" line="143"/>
         <source>%1 (skipped due to earlier error, trying again in %2)</source>
         <translation>%1 (تم تخطيه بسبب خطأ سابق، المحاولة مرة أخرى في %2)</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="326"/>
+        <location filename="../src/libsync/syncengine.cpp" line="315"/>
         <source>Only %1 are available, need at least %2 to start</source>
         <comment>Placeholders are postfixed with file sizes using Utility::octetsToString()</comment>
         <translation>فقط %1 متاح، يحتاج إلى %2 على الأقل لبدء</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="354"/>
+        <location filename="../src/libsync/syncengine.cpp" line="343"/>
         <source>Unable to open or create the local sync database. Make sure you have write access in the sync folder.</source>
         <translation>تعذر فتح أو إنشاء قاعدة بيانات المزامنة المحلية. تأكد من أن لديك حق الكتابة في مجلد المزامنة.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="768"/>
+        <location filename="../src/libsync/syncengine.cpp" line="757"/>
         <source>Disk space is low: Downloads that would reduce free space below %1 were skipped.</source>
         <translation>مساحة القرص منخفضة: تم تخطي التنزيلات التي من شأنها تقليل المساحة الحرة إلى أقل من %1.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="775"/>
+        <location filename="../src/libsync/syncengine.cpp" line="764"/>
         <source>Space quota exceeded. Please contact the Administrator of this space.</source>
         <translation>تم تجاوز حصة المساحة. يرجى الاتصال بمشرف هذه المساحة.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="266"/>
+        <location filename="../src/libsync/syncengine.cpp" line="255"/>
         <source>Unresolved conflict.</source>
         <translation>تعارض غير محلول.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="376"/>
+        <location filename="../src/libsync/syncengine.cpp" line="365"/>
         <source>Unable to read the blacklist from the local database</source>
         <translation>تعذر قراءة القائمة السوداء من قاعدة البيانات المحلية</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="402"/>
+        <location filename="../src/libsync/syncengine.cpp" line="391"/>
         <source>Unable to read from the sync journal.</source>
         <translation>تعذر القراءة من دفتر المزامنة.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="471"/>
+        <location filename="../src/libsync/syncengine.cpp" line="460"/>
         <source>Cannot open the sync journal</source>
         <translation>لا يمكن فتح دفتر المزامنة</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="751"/>
+        <location filename="../src/libsync/syncengine.cpp" line="740"/>
         <source>Aborted due to: %1</source>
         <translation>تم الإلغاء بسبب: %1</translation>
     </message>
@@ -2597,7 +2597,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::SyncJournalDb</name>
     <message>
-        <location filename="../src/libsync/common/syncjournaldb.cpp" line="835"/>
+        <location filename="../src/libsync/common/syncjournaldb.cpp" line="820"/>
         <source>Failed to connect database.</source>
         <translation>فشل الاتصال بقاعدة البيانات.</translation>
     </message>
@@ -2605,77 +2605,77 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::Systray</name>
     <message>
-        <location filename="../src/gui/systray.cpp" line="109"/>
+        <location filename="../src/gui/systray.cpp" line="98"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
     </message>
     <message>
-        <location filename="../src/gui/systray.cpp" line="146"/>
+        <location filename="../src/gui/systray.cpp" line="135"/>
         <source>Disconnected from %1</source>
         <translation>منفصل من %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/systray.cpp" line="149"/>
+        <location filename="../src/gui/systray.cpp" line="138"/>
         <source>Disconnected from accounts:</source>
         <translation>منفصل من الحسابات:</translation>
     </message>
     <message>
-        <location filename="../src/gui/systray.cpp" line="151"/>
+        <location filename="../src/gui/systray.cpp" line="140"/>
         <source>Account %1</source>
         <translation>الحساب %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/systray.cpp" line="164"/>
+        <location filename="../src/gui/systray.cpp" line="153"/>
         <source>Please sign in</source>
         <translation>يرجى تسجيل الدخول</translation>
     </message>
     <message>
-        <location filename="../src/gui/systray.cpp" line="168"/>
+        <location filename="../src/gui/systray.cpp" line="157"/>
         <source>Account synchronization is disabled</source>
         <translation>مزامنة الحساب معطلة</translation>
     </message>
     <message>
-        <location filename="../src/gui/systray.cpp" line="187"/>
+        <location filename="../src/gui/systray.cpp" line="176"/>
         <source>Space »%1«: %2</source>
         <translation>المساحة »%1«: %2</translation>
     </message>
     <message>
-        <location filename="../src/gui/systray.cpp" line="199"/>
+        <location filename="../src/gui/systray.cpp" line="188"/>
         <source>Show %1</source>
         <translation>إظهار %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/systray.cpp" line="203"/>
+        <location filename="../src/gui/systray.cpp" line="192"/>
         <source>Pause synchronizations</source>
         <translation>إيقاف المزامنات مؤقتًا</translation>
     </message>
     <message>
-        <location filename="../src/gui/systray.cpp" line="203"/>
+        <location filename="../src/gui/systray.cpp" line="192"/>
         <source>Resume synchronizations</source>
         <translation>استئناف المزامنات</translation>
     </message>
     <message>
-        <location filename="../src/gui/systray.cpp" line="208"/>
+        <location filename="../src/gui/systray.cpp" line="197"/>
         <source>Synchronization paused</source>
         <translation>المزامنة متوقفة مؤقتًا</translation>
     </message>
     <message>
-        <location filename="../src/gui/systray.cpp" line="242"/>
+        <location filename="../src/gui/systray.cpp" line="231"/>
         <source>Help</source>
         <translation>المساعدة</translation>
     </message>
     <message>
-        <location filename="../src/gui/systray.cpp" line="245"/>
+        <location filename="../src/gui/systray.cpp" line="234"/>
         <source>About</source>
         <translation>حول</translation>
     </message>
     <message>
-        <location filename="../src/gui/systray.cpp" line="248"/>
+        <location filename="../src/gui/systray.cpp" line="237"/>
         <source>About Qt</source>
         <translation>حول Qt</translation>
     </message>
     <message>
-        <location filename="../src/gui/systray.cpp" line="250"/>
+        <location filename="../src/gui/systray.cpp" line="239"/>
         <source>Quit</source>
         <translation>الخروج</translation>
     </message>
@@ -2683,7 +2683,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::Theme</name>
     <message>
-        <location filename="../src/libsync/theme.cpp" line="144"/>
+        <location filename="../src/libsync/theme.cpp" line="133"/>
         <source>&lt;p&gt;Version %1. For more information visit &lt;a href=&quot;https://opencloud.eu/&quot;&gt;https://opencloud.eu/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;For known issues and help, please visit: &lt;a href=&quot;https://github.com/opencloud-eu/desktop&quot;&gt;GitHub&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Copyright OpenCloud GmbH&lt;br/&gt;Copyright ownCloud GmbH&lt;/p&gt;&lt;p&gt;Distributed by OpenCloud GmbH and licensed under the GNU General Public License (GPL) Version 2.0.&lt;br/&gt;&lt;p&gt;&lt;small&gt;%2&lt;/small&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;الإصدار %1. لمزيد من المعلومات قم بزيارة &lt;a href=&quot;https://opencloud.eu/&quot;&gt;https://opencloud.eu/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;للمشاكل المعروفة والمساعدة، يرجى زيارة: &lt;a href=&quot;https://github.com/opencloud-eu/desktop&quot;&gt;GitHub&lt;/a&gt;&lt;/p&gt;&lt;p&gt;حقوق النشر OpenCloud GmbH&lt;br/&gt;حقوق النشر ownCloud GmbH&lt;/p&gt;&lt;p&gt;موزع بواسطة OpenCloud GmbH ومرخص بموجب ترخيص GNU العام العام (GPL) الإصدار 2.0.&lt;br/&gt;&lt;p&gt;&lt;small&gt;%2&lt;/small&gt;&lt;/p&gt;</translation>
     </message>
@@ -2701,17 +2701,17 @@ Note that using any logging command line options will override the settings.</so
         <translation>هل تريد الوثوق بهذه الشهادة على أي حال؟</translation>
     </message>
     <message>
-        <location filename="../src/gui/tlserrordialog.cpp" line="28"/>
+        <location filename="../src/gui/tlserrordialog.cpp" line="17"/>
         <source>Cannot connect securely to %1</source>
         <translation>لا يمكن الاتصال بشكل آمن بـ %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/tlserrordialog.cpp" line="66"/>
+        <location filename="../src/gui/tlserrordialog.cpp" line="55"/>
         <source>&amp;lt;not specified&amp;gt;</source>
         <translation>&amp;lt;غير محدد&amp;gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/tlserrordialog.cpp" line="72"/>
+        <location filename="../src/gui/tlserrordialog.cpp" line="61"/>
         <source>&lt;div id=&quot;cert&quot;&gt;&lt;h3&gt;with Certificate %1&lt;/h3&gt;&lt;div id=&quot;ccert&quot;&gt;&lt;p&gt;Organization: %2&lt;br/&gt;Unit: %3&lt;br/&gt;Country: %4&lt;/p&gt;&lt;p&gt;Fingerprint (MD5): &lt;tt&gt;%5&lt;/tt&gt;&lt;br/&gt;Fingerprint (SHA1): &lt;tt&gt;%6&lt;/tt&gt;&lt;br/&gt;Fingerprint (SHA256): &lt;tt&gt;%7&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;Effective Date: %8&lt;br/&gt;Expiration Date: %9&lt;/div&gt;&lt;h3&gt;Issuer: %10&lt;/h3&gt;&lt;div id=&quot;issuer&quot;&gt;&lt;p&gt;Organization: %11&lt;br/&gt;Unit: %12&lt;br/&gt;Country: %13&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</source>
         <translation>&lt;div id=&quot;cert&quot;&gt;&lt;h3&gt;مع شهادة %1&lt;/h3&gt;&lt;div id=&quot;ccert&quot;&gt;&lt;p&gt;المنظمة: %2&lt;br/&gt;الوحدة: %3&lt;br/&gt;البلد: %4&lt;/p&gt;&lt;p&gt;بصمة الإصبع (MD5): &lt;tt&gt;%5&lt;/tt&gt;&lt;br/&gt;بصمة الإصبع (SHA1): &lt;tt&gt;%6&lt;/tt&gt;&lt;br/&gt;بصمة الإصبع (SHA256): &lt;tt&gt;%7&lt;/tt&gt;&lt;br/&gt;&lt;br/&gt;تاريخ السريان: %8&lt;br/&gt;تاريخ الانتهاء: %9&lt;/div&gt;&lt;h3&gt;الجهة المصدرة: %10&lt;/h3&gt;&lt;div id=&quot;issuer&quot;&gt;&lt;p&gt;المنظمة: %11&lt;br/&gt;الوحدة: %12&lt;br/&gt;البلد: %13&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</translation>
     </message>
@@ -2719,12 +2719,12 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::UpdateDownloadedWidget</name>
     <message>
-        <location filename="../src/gui/updater/updatedownloadedwidget.cpp" line="41"/>
+        <location filename="../src/gui/updater/updatedownloadedwidget.cpp" line="30"/>
         <source>Restart later</source>
         <translation>إعادة التشغيل لاحقًا</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/updatedownloadedwidget.cpp" line="43"/>
+        <location filename="../src/gui/updater/updatedownloadedwidget.cpp" line="32"/>
         <source>Restart now</source>
         <translation>إعادة التشغيل الآن</translation>
     </message>
@@ -2751,12 +2751,12 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::UpdateUrlDialog</name>
     <message>
-        <location filename="../src/gui/updateurldialog.cpp" line="32"/>
+        <location filename="../src/gui/updateurldialog.cpp" line="21"/>
         <source>Url update requested for %1</source>
         <translation>تم طلب تحديث الرابط لـ %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/updateurldialog.cpp" line="33"/>
+        <location filename="../src/gui/updateurldialog.cpp" line="22"/>
         <source>The URL for &lt;b&gt;%1&lt;/b&gt; changed from:&lt;br&gt;&lt;b&gt;%2&lt;/b&gt; to:&lt;br&gt; &lt;b&gt;%3&lt;/b&gt;.&lt;br&gt;&lt;br&gt;Do you want to accept the new URL permanently?&lt;br&gt;This will cause an application restart.</source>
         <translation>تم تغيير الرابط لـ &lt;b&gt;%1&lt;/b&gt; من:&lt;br&gt;&lt;b&gt;%2&lt;/b&gt; إلى:&lt;br&gt; &lt;b&gt;%3&lt;/b&gt;.&lt;br&gt;&lt;br&gt;هل تريد قبول الرابط الجديد بشكل دائم؟&lt;br&gt;سيؤدي هذا إلى إعادة تشغيل التطبيق.</translation>
     </message>
@@ -2764,7 +2764,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::UpdaterScheduler</name>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="56"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="45"/>
         <source>Update available</source>
         <translation>التحديث متاح</translation>
     </message>
@@ -2772,7 +2772,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::ValidateChecksumHeader</name>
     <message>
-        <location filename="../src/libsync/common/checksums.cpp" line="376"/>
+        <location filename="../src/libsync/common/checksums.cpp" line="362"/>
         <source>The downloaded file does not match the checksum, it will be resumed. &apos;%1&apos; != &apos;%2&apos;</source>
         <translation>الملف الذي تم تنزيله لا يتطابق مع المجموع الاختباري، سيتم استئنافه. &apos;%1&apos; != &apos;%2&apos;</translation>
     </message>
@@ -2780,37 +2780,37 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::WindowsUpdater</name>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="428"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="417"/>
         <source>Skip this version</source>
         <translation>تخطي هذا الإصدار</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="409"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="398"/>
         <source>Update Failed</source>
         <translation>فشل التحديث</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="382"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="371"/>
         <source>&lt;p&gt;A new version of the %1 Desktop App is available.&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; is available for download. The installed version is %3.&lt;/p&gt;</source>
         <translation>&lt;p&gt;إصدار جديد من تطبيق سطح المكتب %1 متاح.&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; متاح للتنزيل. الإصدار المثبت هو %3.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="415"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="404"/>
         <source>&lt;p&gt;A new version of the %1 Desktop App is available but the updating process failed.&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; has been downloaded. The installed version is %3.&lt;/p&gt;</source>
         <translation>&lt;p&gt;إصدار جديد من تطبيق سطح المكتب %1 متاح لكن عملية التحديث فشلت.&lt;/p&gt;&lt;p&gt;&lt;b&gt;%2&lt;/b&gt; تم تنزيله. الإصدار المثبت هو %3.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="429"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="418"/>
         <source>Ask again later</source>
         <translation>اسأل مرة أخرى لاحقًا</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="430"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="419"/>
         <source>Restart and update</source>
         <translation>إعادة التشغيل والتحديث</translation>
     </message>
     <message>
-        <location filename="../src/gui/updater/ocupdater.cpp" line="431"/>
+        <location filename="../src/gui/updater/ocupdater.cpp" line="420"/>
         <source>Update manually</source>
         <translation>التحديث يدويًا</translation>
     </message>
@@ -2818,12 +2818,12 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::Wizard::AccountConfiguredSetupWizardState</name>
     <message>
-        <location filename="../src/gui/newwizard/states/accountconfiguredsetupwizardstate.cpp" line="54"/>
+        <location filename="../src/gui/newwizard/states/accountconfiguredsetupwizardstate.cpp" line="43"/>
         <source>Invalid local download directory: %1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/gui/newwizard/states/accountconfiguredsetupwizardstate.cpp" line="57"/>
+        <location filename="../src/gui/newwizard/states/accountconfiguredsetupwizardstate.cpp" line="46"/>
         <source>path must be absolute</source>
         <translation type="unfinished"/>
     </message>
@@ -2844,22 +2844,22 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::Wizard::OAuthCredentialsSetupWizardState</name>
     <message>
-        <location filename="../src/gui/newwizard/states/oauthcredentialssetupwizardstate.cpp" line="45"/>
+        <location filename="../src/gui/newwizard/states/oauthcredentialssetupwizardstate.cpp" line="34"/>
         <source>Oauth2 authentication requires a secured connection.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/gui/newwizard/states/oauthcredentialssetupwizardstate.cpp" line="49"/>
+        <location filename="../src/gui/newwizard/states/oauthcredentialssetupwizardstate.cpp" line="38"/>
         <source>Error while trying to log in to OAuth2-enabled server.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/gui/newwizard/states/oauthcredentialssetupwizardstate.cpp" line="64"/>
+        <location filename="../src/gui/newwizard/states/oauthcredentialssetupwizardstate.cpp" line="53"/>
         <source>Failed to look up instances: %1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/gui/newwizard/states/oauthcredentialssetupwizardstate.cpp" line="68"/>
+        <location filename="../src/gui/newwizard/states/oauthcredentialssetupwizardstate.cpp" line="57"/>
         <source>Server returned empty list of instances</source>
         <translation type="unfinished"/>
     </message>
@@ -2876,7 +2876,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::Wizard::ServerUrlSetupWizardState</name>
     <message>
-        <location filename="../src/gui/newwizard/states/serverurlsetupwizardstate.cpp" line="52"/>
+        <location filename="../src/gui/newwizard/states/serverurlsetupwizardstate.cpp" line="41"/>
         <source>Invalid server URL</source>
         <translation type="unfinished"/>
     </message>
@@ -2953,7 +2953,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OpenCloudTheme::aboutVersions()</name>
     <message>
-        <location filename="../src/libsync/theme.cpp" line="131"/>
+        <location filename="../src/libsync/theme.cpp" line="120"/>
         <source>%1 %2%7%8Libraries Qt %3, %4%7Using virtual files plugin: %5%7%6</source>
         <translation>%1 %2%7%8مكتبات Qt %3، %4%7باستخدام ملحق الملفات الافتراضية: %5%7%6</translation>
     </message>
@@ -2961,7 +2961,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OpenCloudTheme::qtVer</name>
     <message>
-        <location filename="../src/libsync/theme.cpp" line="114"/>
+        <location filename="../src/libsync/theme.cpp" line="103"/>
         <source>%1 (Built against Qt %2)</source>
         <translation>%1 (مُبنى ضد Qt %2)</translation>
     </message>
@@ -2969,7 +2969,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OpenCloudTheme::versionWithSha</name>
     <message>
-        <location filename="../src/libsync/theme.cpp" line="119"/>
+        <location filename="../src/libsync/theme.cpp" line="108"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>
@@ -2977,37 +2977,37 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/libsync/common/utility.cpp" line="315"/>
+        <location filename="../src/libsync/common/utility.cpp" line="300"/>
         <source>in the future</source>
         <translation>في المستقبل</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/libsync/common/utility.cpp" line="310"/>
+        <location filename="../src/libsync/common/utility.cpp" line="295"/>
         <source>%n day(s) ago</source>
         <translation><numerusform>قبل %n يوم</numerusform><numerusform>قبل %n يوم</numerusform><numerusform>قبل %n يومين</numerusform><numerusform>قبل %n أيام</numerusform><numerusform>قبل %n أيام</numerusform><numerusform>قبل %n أيام</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/libsync/common/utility.cpp" line="320"/>
+        <location filename="../src/libsync/common/utility.cpp" line="305"/>
         <source>%n hour(s) ago</source>
         <translation><numerusform>قبل %n ساعة</numerusform><numerusform>قبل %n ساعة</numerusform><numerusform>قبل %n ساعات</numerusform><numerusform>قبل %n ساعات</numerusform><numerusform>قبل %n ساعات</numerusform><numerusform>قبل %n ساعات</numerusform></translation>
     </message>
     <message>
-        <location filename="../src/libsync/common/utility.cpp" line="326"/>
+        <location filename="../src/libsync/common/utility.cpp" line="311"/>
         <source>now</source>
         <translation>الآن</translation>
     </message>
     <message>
-        <location filename="../src/libsync/common/utility.cpp" line="328"/>
+        <location filename="../src/libsync/common/utility.cpp" line="313"/>
         <source>less than a minute ago</source>
         <translation>قبل أقل من دقيقة</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/libsync/common/utility.cpp" line="332"/>
+        <location filename="../src/libsync/common/utility.cpp" line="317"/>
         <source>%n minute(s) ago</source>
         <translation><numerusform>قبل %n دقيقة</numerusform><numerusform>قبل %n دقيقة</numerusform><numerusform>قبل %n دقائق</numerusform><numerusform>قبل %n دقائق</numerusform><numerusform>قبل %n دقائق</numerusform><numerusform>قبل %n دقائق</numerusform></translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncresult.cpp" line="112"/>
+        <location filename="../src/libsync/syncresult.cpp" line="101"/>
         <source>%1: %2</source>
         <extracomment>this displays an error string (%2) for a file %1</extracomment>
         <translation>%1: %2</translation>
@@ -3024,22 +3024,22 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>ResolveUrlJobFactory</name>
     <message>
-        <location filename="../src/gui/newwizard/jobs/resolveurljobfactory.cpp" line="57"/>
+        <location filename="../src/gui/newwizard/jobs/resolveurljobfactory.cpp" line="46"/>
         <source>Could not detect compatible server at %1</source>
         <translation>تعذر اكتشاف خادم متوافق في %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/newwizard/jobs/resolveurljobfactory.cpp" line="95"/>
+        <location filename="../src/gui/newwizard/jobs/resolveurljobfactory.cpp" line="84"/>
         <source>User rejected redirect from %1 to %2</source>
         <translation>رفض المستخدم إعادة التوجيه من %1 إلى %2</translation>
     </message>
     <message>
-        <location filename="../src/gui/newwizard/jobs/resolveurljobfactory.cpp" line="119"/>
+        <location filename="../src/gui/newwizard/jobs/resolveurljobfactory.cpp" line="108"/>
         <source>SSL Error: %1</source>
         <translation>خطأ SSL: %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/newwizard/jobs/resolveurljobfactory.cpp" line="135"/>
+        <location filename="../src/gui/newwizard/jobs/resolveurljobfactory.cpp" line="124"/>
         <source>User rejected invalid SSL certificate</source>
         <translation>رفض المستخدم شهادة SSL غير صالحة</translation>
     </message>
@@ -3065,22 +3065,22 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>SetupWizardState</name>
     <message>
-        <location filename="../src/gui/newwizard/enums.cpp" line="30"/>
+        <location filename="../src/gui/newwizard/enums.cpp" line="19"/>
         <source>Server URL</source>
         <translation>عنوان خادم</translation>
     </message>
     <message>
-        <location filename="../src/gui/newwizard/enums.cpp" line="32"/>
+        <location filename="../src/gui/newwizard/enums.cpp" line="21"/>
         <source>Welcome</source>
         <translation>مرحبًا</translation>
     </message>
     <message>
-        <location filename="../src/gui/newwizard/enums.cpp" line="35"/>
+        <location filename="../src/gui/newwizard/enums.cpp" line="24"/>
         <source>Login</source>
         <translation>تسجيل الدخول</translation>
     </message>
     <message>
-        <location filename="../src/gui/newwizard/enums.cpp" line="37"/>
+        <location filename="../src/gui/newwizard/enums.cpp" line="26"/>
         <source>Sync Options</source>
         <translation>خيارات المزامنة</translation>
     </message>
@@ -3132,7 +3132,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>SpacesView</name>
     <message>
-        <location filename="../src/gui/spaces/qml/SpacesView.qml" line="31"/>
+        <location filename="../src/gui/spaces/qml/SpacesView.qml" line="20"/>
         <source>Spaces</source>
         <translation>المساحات</translation>
     </message>
@@ -3140,63 +3140,63 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>SyncFileItem::Status</name>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="63"/>
+        <location filename="../src/libsync/syncfileitem.cpp" line="52"/>
         <source>Undefined</source>
         <translation>غير معرف</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="65"/>
+        <location filename="../src/libsync/syncfileitem.cpp" line="54"/>
         <source>Fatal Error</source>
         <translation>خطأ فادح</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="67"/>
-        <location filename="../src/libsync/syncfileitem.cpp" line="79"/>
+        <location filename="../src/libsync/syncfileitem.cpp" line="56"/>
+        <location filename="../src/libsync/syncfileitem.cpp" line="68"/>
         <source>Error</source>
         <translation>خطأ</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="69"/>
+        <location filename="../src/libsync/syncfileitem.cpp" line="58"/>
         <source>Info</source>
         <translation>معلومات</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="71"/>
+        <location filename="../src/libsync/syncfileitem.cpp" line="60"/>
         <source>Success</source>
         <translation>نجاح</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="73"/>
+        <location filename="../src/libsync/syncfileitem.cpp" line="62"/>
         <source>Conflict</source>
         <translation>تعارض</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="75"/>
+        <location filename="../src/libsync/syncfileitem.cpp" line="64"/>
         <source>File Ignored</source>
         <translation>تم تجاهل الملف</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="77"/>
+        <location filename="../src/libsync/syncfileitem.cpp" line="66"/>
         <source>Restored</source>
         <translation>تمت الاستعادة</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="81"/>
+        <location filename="../src/libsync/syncfileitem.cpp" line="70"/>
         <source>Blacklisted</source>
         <translation>مدرجة في القائمة السوداء</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="83"/>
+        <location filename="../src/libsync/syncfileitem.cpp" line="72"/>
         <source>Excluded</source>
         <translation>مستبعد</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="85"/>
+        <location filename="../src/libsync/syncfileitem.cpp" line="74"/>
         <source>Message</source>
         <translation>رسالة</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncfileitem.cpp" line="87"/>
+        <location filename="../src/libsync/syncfileitem.cpp" line="76"/>
         <source>Filename Reserved</source>
         <translation>اسم الملف محجوز</translation>
     </message>
@@ -3204,47 +3204,47 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>SyncResult::Status</name>
     <message>
-        <location filename="../src/libsync/syncresult.cpp" line="43"/>
+        <location filename="../src/libsync/syncresult.cpp" line="32"/>
         <source>Undefined</source>
         <translation>غير معرف</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncresult.cpp" line="45"/>
+        <location filename="../src/libsync/syncresult.cpp" line="34"/>
         <source>Queued</source>
         <translation>في قائمة الانتظار</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncresult.cpp" line="47"/>
+        <location filename="../src/libsync/syncresult.cpp" line="36"/>
         <source>Sync running</source>
         <translation>المزامنة قيد التشغيل</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncresult.cpp" line="49"/>
+        <location filename="../src/libsync/syncresult.cpp" line="38"/>
         <source>Success</source>
         <translation>نجاح</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncresult.cpp" line="51"/>
+        <location filename="../src/libsync/syncresult.cpp" line="40"/>
         <source>Error</source>
         <translation>خطأ</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncresult.cpp" line="53"/>
+        <location filename="../src/libsync/syncresult.cpp" line="42"/>
         <source>Setup error</source>
         <translation>خطأ في الإعداد</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncresult.cpp" line="55"/>
+        <location filename="../src/libsync/syncresult.cpp" line="44"/>
         <source>Success, some files were ignored.</source>
         <translation>نجاح، تم تجاهل بعض الملفات.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncresult.cpp" line="57"/>
+        <location filename="../src/libsync/syncresult.cpp" line="46"/>
         <source>Sync paused</source>
         <translation>المزامنة متوقفة مؤقتًا</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncresult.cpp" line="59"/>
+        <location filename="../src/libsync/syncresult.cpp" line="48"/>
         <source>Offline</source>
         <translation>غير متصل</translation>
     </message>
@@ -3278,42 +3278,42 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>Utility</name>
     <message numerus="yes">
-        <location filename="../src/libsync/common/utility.cpp" line="214"/>
+        <location filename="../src/libsync/common/utility.cpp" line="199"/>
         <source>%n year(s)</source>
         <translation><numerusform>%n سنة</numerusform><numerusform>%n سنة</numerusform><numerusform>%n سنتين</numerusform><numerusform>%n سنوات</numerusform><numerusform>%n سنوات</numerusform><numerusform>%n سنوات</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/libsync/common/utility.cpp" line="215"/>
+        <location filename="../src/libsync/common/utility.cpp" line="200"/>
         <source>%n month(s)</source>
         <translation><numerusform>%n شهر</numerusform><numerusform>%n شهر</numerusform><numerusform>%n شهرين</numerusform><numerusform>%n أشهر</numerusform><numerusform>%n أشهر</numerusform><numerusform>%n أشهر</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/libsync/common/utility.cpp" line="216"/>
+        <location filename="../src/libsync/common/utility.cpp" line="201"/>
         <source>%n day(s)</source>
         <translation><numerusform>%n يوم</numerusform><numerusform>%n يوم</numerusform><numerusform>%n يومين</numerusform><numerusform>%n أيام</numerusform><numerusform>%n أيام</numerusform><numerusform>%n أيام</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/libsync/common/utility.cpp" line="217"/>
+        <location filename="../src/libsync/common/utility.cpp" line="202"/>
         <source>%n hour(s)</source>
         <translation><numerusform>%n ساعة</numerusform><numerusform>%n ساعة</numerusform><numerusform>%n ساعات</numerusform><numerusform>%n ساعات</numerusform><numerusform>%n ساعات</numerusform><numerusform>%n ساعات</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/libsync/common/utility.cpp" line="218"/>
+        <location filename="../src/libsync/common/utility.cpp" line="203"/>
         <source>%n minute(s)</source>
         <translation><numerusform>%n دقيقة</numerusform><numerusform>%n دقيقة</numerusform><numerusform>%n دقائق</numerusform><numerusform>%n دقائق</numerusform><numerusform>%n دقائق</numerusform><numerusform>%n دقائق</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/libsync/common/utility.cpp" line="219"/>
+        <location filename="../src/libsync/common/utility.cpp" line="204"/>
         <source>%n second(s)</source>
         <translation><numerusform>%n ثانية</numerusform><numerusform>%n ثانية</numerusform><numerusform>%n ثواني</numerusform><numerusform>%n ثواني</numerusform><numerusform>%n ثواني</numerusform><numerusform>%n ثواني</numerusform></translation>
     </message>
     <message>
-        <location filename="../src/libsync/common/utility.cpp" line="243"/>
+        <location filename="../src/libsync/common/utility.cpp" line="228"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>
     <message>
-        <location filename="../src/libsync/platform_win.cpp" line="114"/>
+        <location filename="../src/libsync/platform_win.cpp" line="103"/>
         <source>Shutting down %1</source>
         <translation>جارٍ إيقاف %1</translation>
     </message>
@@ -3321,12 +3321,12 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>VfsPluginManager</name>
     <message>
-        <location filename="../src/libsync/vfs/vfs.cpp" line="247"/>
+        <location filename="../src/libsync/vfs/vfs.cpp" line="232"/>
         <source>ReFS is currently not supported.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/vfs/vfs.cpp" line="255"/>
+        <location filename="../src/libsync/vfs/vfs.cpp" line="240"/>
         <source>The Virtual filesystem %1 is not supported on this platform</source>
         <translation type="unfinished"/>
     </message>
@@ -3334,7 +3334,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>WebFingerUserInfoJobFactory</name>
     <message>
-        <location filename="../src/gui/newwizard/jobs/webfingeruserinfojobfactory.cpp" line="59"/>
+        <location filename="../src/gui/newwizard/jobs/webfingeruserinfojobfactory.cpp" line="48"/>
         <source>Failed to retrieve user info</source>
         <translation>فشل استرداد معلومات المستخدم</translation>
     </message>
@@ -3342,12 +3342,12 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>account loading</name>
     <message>
-        <location filename="../src/gui/main.cpp" line="470"/>
+        <location filename="../src/gui/main.cpp" line="476"/>
         <source>Error accessing the configuration file</source>
         <translation>خطأ في الوصول إلى ملف التكوين</translation>
     </message>
     <message>
-        <location filename="../src/gui/main.cpp" line="471"/>
+        <location filename="../src/gui/main.cpp" line="477"/>
         <source>There was an error while accessing the configuration file at %1.</source>
         <translation>حدث خطأ أثناء الوصول إلى ملف التكوين في %1.</translation>
     </message>
@@ -3355,22 +3355,22 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>pinstate</name>
     <message>
-        <location filename="../src/libsync/common/pinstate.cpp" line="27"/>
+        <location filename="../src/libsync/common/pinstate.cpp" line="16"/>
         <source>Always available locally</source>
         <translation>متاح دائمًا محليًا</translation>
     </message>
     <message>
-        <location filename="../src/libsync/common/pinstate.cpp" line="29"/>
+        <location filename="../src/libsync/common/pinstate.cpp" line="18"/>
         <source>Currently available locally</source>
         <translation>متاح حاليًا محليًا</translation>
     </message>
     <message>
-        <location filename="../src/libsync/common/pinstate.cpp" line="31"/>
+        <location filename="../src/libsync/common/pinstate.cpp" line="20"/>
         <source>Some available online only</source>
         <translation>بعضها متاح عبر الإنترنت فقط</translation>
     </message>
     <message>
-        <location filename="../src/libsync/common/pinstate.cpp" line="35"/>
+        <location filename="../src/libsync/common/pinstate.cpp" line="24"/>
         <source>Available online only</source>
         <translation>متاح عبر الإنترنت فقط</translation>
     </message>
@@ -3378,93 +3378,93 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>progress</name>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="33"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="22"/>
         <source>Virtual file created</source>
         <translation>تم إنشاء ملف افتراضي</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="35"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="24"/>
         <source>Replaced by virtual file</source>
         <translation>تم الاستبدال بملف افتراضي</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="37"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="26"/>
         <source>Downloaded</source>
         <translation>تم التنزيل</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="40"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="29"/>
         <source>Uploaded</source>
         <translation>تم الرفع</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="45"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="34"/>
         <source>Deleted</source>
         <translation>تم الحذف</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="49"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="38"/>
         <source>Ignored</source>
         <translation>تم التجاهل</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="43"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="32"/>
         <source>Server version downloaded, local copy was backed up as conflict file</source>
         <translation>تم تنزيل إصدار الخادم، تم نسخ النسخة المحلية احتياطيًا كملف تعارض</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="47"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="36"/>
         <source>»%1« moved to »%2«</source>
         <translation>تم نقل »%1« إلى »%2«</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="51"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="40"/>
         <source>Error</source>
         <translation>خطأ</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="53"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="42"/>
         <source>Updated local metadata</source>
         <translation>تم تحديث البيانات الوصفية المحلية</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="55"/>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="57"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="44"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="46"/>
         <source>Unknown</source>
         <translation>غير معروف</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="68"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="57"/>
         <source>downloading</source>
         <translation>جارٍ التنزيل</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="70"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="59"/>
         <source>uploading</source>
         <translation>جارٍ الرفع</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="72"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="61"/>
         <source>deleting</source>
         <translation>جارٍ الحذف</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="74"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="63"/>
         <source>moving</source>
         <translation>جارٍ النقل</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="76"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="65"/>
         <source>ignoring</source>
         <translation>جارٍ التجاهل</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="78"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="67"/>
         <source>error</source>
         <translation>خطأ</translation>
     </message>
     <message>
-        <location filename="../src/libsync/progressdispatcher.cpp" line="80"/>
+        <location filename="../src/libsync/progressdispatcher.cpp" line="69"/>
         <source>updating local metadata</source>
         <translation>جارٍ تحديث البيانات الوصفية المحلية</translation>
     </message>
@@ -3472,32 +3472,32 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>utility</name>
     <message>
-        <location filename="../src/gui/guiutility.cpp" line="39"/>
+        <location filename="../src/gui/guiutility.cpp" line="28"/>
         <source>Could not open browser</source>
         <translation>تعذر فتح المتصفح</translation>
     </message>
     <message>
-        <location filename="../src/gui/guiutility.cpp" line="40"/>
+        <location filename="../src/gui/guiutility.cpp" line="29"/>
         <source>There was an error when launching the browser to go to URL %1. Maybe no default browser is configured?</source>
         <translation>حدث خطأ عند تشغيل المتصفح للانتقال إلى الرابط %1. ربما لم يتم تكوين متصفح افتراضي؟</translation>
     </message>
     <message>
-        <location filename="../src/gui/guiutility.cpp" line="63"/>
+        <location filename="../src/gui/guiutility.cpp" line="52"/>
         <source>Could not open email client</source>
         <translation>تعذر فتح عميل البريد الإلكتروني</translation>
     </message>
     <message>
-        <location filename="../src/gui/guiutility.cpp" line="64"/>
+        <location filename="../src/gui/guiutility.cpp" line="53"/>
         <source>There was an error when launching the email client to create a new message. Maybe no default email client is configured?</source>
         <translation>حدث خطأ عند تشغيل عميل البريد الإلكتروني لإنشاء رسالة جديدة. ربما لم يتم تكوين عميل بريد إلكتروني افتراضي؟</translation>
     </message>
     <message>
-        <location filename="../src/gui/guiutility.cpp" line="77"/>
+        <location filename="../src/gui/guiutility.cpp" line="66"/>
         <source>Make always available locally</source>
         <translation>اجعله متاحًا دائمًا محليًا</translation>
     </message>
     <message>
-        <location filename="../src/gui/guiutility.cpp" line="82"/>
+        <location filename="../src/gui/guiutility.cpp" line="71"/>
         <source>Free up local space</source>
         <translation>حرر مساحة محلية</translation>
     </message>
@@ -3505,7 +3505,7 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>version check</name>
     <message>
-        <location filename="../src/gui/main.cpp" line="172"/>
+        <location filename="../src/gui/main.cpp" line="165"/>
         <source>Some settings were configured in newer versions of this client and use features that are not available in this version</source>
         <translation>تم تكوين بعض الإعدادات في إصدارات أحدث من هذا العميل وتستخدم ميزات غير متوفرة في هذا الإصدار</translation>
     </message>
