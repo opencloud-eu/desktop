@@ -203,10 +203,6 @@ private Q_SLOTS:
             QVERIFY(fakeFolder.applyLocalModificationsAndSync());
         }
 
-        QStringList seenLockedFiles;
-        connect(&fakeFolder.syncEngine(), &SyncEngine::seenLockedFile, &fakeFolder.syncEngine(),
-            [&](const QString &file) { seenLockedFiles.append(file); });
-
         fakeFolder.remoteModifier().rename(QStringLiteral("A"), QStringLiteral("A_renamed"));
         auto handle = makeHandle(fakeFolder.localPath() + QStringLiteral("A/a1"), 0);
         QVERIFY(handle);
@@ -218,17 +214,16 @@ private Q_SLOTS:
             QVERIFY(item);
             // a soft error is retried without being blacklisted
             QCOMPARE(item->_status, SyncFileItem::SoftError);
-            QVERIFY2(item->_errorString.contains(QStringLiteral("currently in use")), qPrintable(item->_errorString));
-            QVERIFY2(item->_errorString.contains(QStringLiteral("a1")), qPrintable(item->_errorString));
+            QVERIFY2(item->_errorString.contains(QStringLiteral("may be in use")), qPrintable(item->_errorString));
         }
-        QVERIFY(seenLockedFiles.contains(fakeFolder.localPath() + QStringLiteral("A/a1")));
-        // only this category is wiped when the lock watcher reports the file as unlocked
+        // only this category is wiped when the client starts again
         QCOMPARE(fakeFolder.syncJournal().errorBlacklistEntry(QStringLiteral("A"))._errorCategory, SyncJournalErrorBlacklistRecord::Category::LocalSoftError);
 
         handle.close();
 
-        // what Folder::slotWatchedPathsChanged does for the parent of an unlocked file
-        fakeFolder.syncJournal().wipeErrorBlacklistEntry(QStringLiteral("A"), SyncJournalErrorBlacklistRecord::Category::LocalSoftError);
+        // what the Folder constructor does when the client starts again,
+        // otherwise the rename is retried once the blacklist entry has expired
+        fakeFolder.syncJournal().wipeErrorBlacklistCategory(SyncJournalErrorBlacklistRecord::Category::LocalSoftError);
         QVERIFY(fakeFolder.applyLocalModificationsAndSync());
         QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
     }

@@ -12,7 +12,6 @@
 #include <QCoreApplication>
 #include <QDateTime>
 #include <qdir.h>
-#include <qdiriterator.h>
 #include <qfile.h>
 #include <qsavefile.h>
 #include <qstack.h>
@@ -233,18 +232,12 @@ void PropagateLocalRename::start()
         QString renameError;
         if (!FileSystem::rename(existingFile, targetFile, &renameError)) {
 #ifdef Q_OS_WIN
-            // Windows refuses to rename a directory while a file inside it is open
+            // Windows refuses to rename a directory while a file inside it is open.
+            // Finding that file would mean checking every file in the tree, so only hint at it.
+            // A soft error is retried and is cleared on the next start of the client.
             if (_item->isDirectory()) {
-                QDirIterator it(existingFile, QDir::Files | QDir::Hidden | QDir::System, QDirIterator::Subdirectories);
-                while (it.hasNext()) {
-                    const QString file = it.next();
-                    if (FileSystem::isFileLocked(file, FileSystem::LockMode::Exclusive)) {
-                        Q_EMIT propagator()->seenLockedFile(file, FileSystem::LockMode::Exclusive);
-                        done(SyncFileItem::SoftError,
-                            tr("Could not rename »%1« to »%2«, the file »%3« is currently in use").arg(existingFile, targetFile, file));
-                        return;
-                    }
-                }
+                done(SyncFileItem::SoftError, tr("Could not rename »%1« to »%2«, a file inside the folder may be in use").arg(existingFile, targetFile));
+                return;
             }
 #endif
             done(SyncFileItem::NormalError, renameError);
