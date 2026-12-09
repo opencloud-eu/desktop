@@ -4,7 +4,7 @@
 
 ### ❤️ Thanks to all contributors! ❤️
 
-@Bardan2, @Scafir, @TheOneRing, @fracturehill, @treee111
+@Bardan2, @Scafir, @TheOneRing, @fracturehill, @prashant-gurung899, @treee111
 
 ### 🐛 Bug Fixes
 
