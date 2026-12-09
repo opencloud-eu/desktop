@@ -85,6 +85,7 @@ Systray::Systray(QObject *parent)
     connect(AccountManager::instance(), &AccountManager::accountAdded, this,
         [this](AccountStatePtr accountState) { connect(accountState.data(), &AccountState::stateChanged, this, &Systray::slotComputeOverallSyncStatus); });
     connect(FolderMan::instance(), &FolderMan::folderSyncStateChange, this, &Systray::slotComputeOverallSyncStatus);
+    connect(FolderMan::instance(), &FolderMan::fileProviderWarningChanged, this, &Systray::slotComputeOverallSyncStatus);
 
     // init systray
     slotComputeOverallSyncStatus();
@@ -151,6 +152,10 @@ void Systray::slotComputeOverallSyncStatus()
     if (allSignedOut) {
         setIcon(getIconFromStatus(SyncResult::Status::Offline));
         setToolTip(tr("Please sign in"));
+        return;
+    } else if (const QString warning = FolderMan::instance()->fileProviderWarning(); !warning.isEmpty()) {
+        setIcon(getIconFromStatus(SyncResult::Problem));
+        setToolTip(warning);
         return;
     } else if (allPaused) {
         setIcon(getIconFromStatus(SyncResult::Paused));

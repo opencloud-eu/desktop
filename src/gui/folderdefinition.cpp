@@ -95,11 +95,13 @@ FolderDefinition FolderDefinition::load(Settings &settings)
 
     QString vfsModeString = settings.value("virtualFilesMode").toString();
 
-    const auto vfs = Utility::isWindows() ? Vfs::Mode::WindowsCfApi : Vfs::Mode::OpenVFS;
-    if (auto result = VfsPluginManager::instance().prepare(folder.localPath(), folder.accountUUID(), vfs); result) {
-        vfsModeString = Utility::enumToString(vfs);
-    } else {
-        qCWarning(lcFolder) << u"Failed to upgrade" << folder.localPath() << u"to" << vfs << result.error();
+    if (!Utility::isMac()) {
+        const auto vfs = Utility::isWindows() ? Vfs::Mode::WindowsCfApi : Vfs::Mode::OpenVFS;
+        if (auto result = VfsPluginManager::instance().prepare(folder.localPath(), folder.accountUUID(), vfs); result) {
+            vfsModeString = Utility::enumToString(vfs);
+        } else {
+            qCWarning(lcFolder) << u"Failed to upgrade" << folder.localPath() << u"to" << vfs << result.error();
+        }
     }
     if (!vfsModeString.isEmpty()) {
         if (auto mode = Vfs::modeFromString(vfsModeString)) {

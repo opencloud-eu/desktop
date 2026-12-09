@@ -30,8 +30,9 @@ QString HydrationJob::targetFileName() const
 void HydrationJob::start()
 {
     _vfs->params().journal->getFileRecordsByFileId(_fileId, [this](const SyncJournalFileRecord &record) {
-        Q_ASSERT(!_record.isValid());
-        _record = record;
+        if (!_record.isValid()) {
+            _record = record;
+        }
     });
     if (!_record.isValid()) {
         Q_EMIT error(tr("Failed to find fileId: %1 in db").arg(QString::fromUtf8(_fileId)));
@@ -70,6 +71,11 @@ void HydrationJob::start()
             Q_EMIT _vfs->needSync();
         } else if (_job->aborted()) {
             errorMsg = tr("Aborted.");
+        }
+
+        if (errorMsg.isEmpty() && _vfs->appliesLocalChangesExternally() && !_job->etag().isEmpty() && _job->etag() != _record.etag()) {
+            errorMsg = tr("The file changed on the server");
+            Q_EMIT _vfs->needSync();
         }
 
         if (errorMsg.isEmpty()) {

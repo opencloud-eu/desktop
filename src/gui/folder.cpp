@@ -125,10 +125,29 @@ Folder::Folder(const FolderDefinition &definition, const AccountStatePtr &accoun
 
         connect(_accountState->account()->spacesManager(), &GraphApi::SpacesManager::spaceChanged, this, [this](GraphApi::Space *changedSpace) {
             if (_definition.spaceId() == changedSpace->id()) {
+                const QString spaceBlockedReason = appliesLocalChangesExternally() && changedSpace->disabled() ? tr("The Space was disabled") : QString();
+                if (spaceBlockedReason != _spaceBlockedReason) {
+                    _spaceBlockedReason = spaceBlockedReason;
+                    updateVfsBlockedReason();
+                }
 #ifdef Q_OS_WIN
                 Utility::setupDesktopIni(path(), displayName(), changedSpace->drive().getDescription(), true);
 #endif
                 Q_EMIT spaceChanged();
+            }
+        });
+
+        connect(_accountState->account()->spacesManager(), &GraphApi::SpacesManager::spaceRemoved, this, [this](const QString &removedSpaceId) {
+            if (removedSpaceId == spaceId() && appliesLocalChangesExternally()) {
+                qCInfo(lcFolder) << u"The Space" << displayName() << u"is no longer available";
+                QMetaObject::invokeMethod(
+                    FolderMan::instance(),
+                    [folder = QPointer<Folder>(this)] {
+                        if (folder) {
+                            FolderMan::instance()->removeFolder(folder);
+                        }
+                    },
+                    Qt::QueuedConnection);
             }
         });
 
@@ -328,7 +347,34 @@ bool Folder::isSyncPaused() const
 
 bool Folder::canSync() const
 {
-    return _engine && !isSyncPaused() && accountState()->readyForSync() && isReady() && _accountState->account()->hasCapabilities() && _folderWatcher;
+    return _engine && !isSyncPaused() && accountState()->readyForSync() && isReady() && _accountState->account()->hasCapabilities()
+        && (_folderWatcher || appliesLocalChangesExternally()) && vfsBlockedReason().isEmpty();
+}
+
+bool Folder::appliesLocalChangesExternally() const
+{
+    return _vfs && _vfs->appliesLocalChangesExternally();
+}
+
+QString Folder::vfsBlockedReason() const
+{
+    return _providerBlockedReason.isEmpty() ? _spaceBlockedReason : _providerBlockedReason;
+}
+
+void Folder::setProviderBlockedReason(const QString &reason)
+{
+    if (_providerBlockedReason != reason) {
+        _providerBlockedReason = reason;
+        updateVfsBlockedReason();
+    }
+}
+
+void Folder::updateVfsBlockedReason()
+{
+    if (_vfsSpace) {
+        _vfsSpace->setBlockedReason(vfsBlockedReason());
+    }
+    Q_EMIT canSyncChanged();
 }
 
 bool Folder::isReady() const
@@ -747,7 +793,9 @@ void Folder::wipeForRemoval()
     const QString stateDbFile = _engine->journal()->databaseFilePath();
 
     QFile file(stateDbFile);
-    if (file.exists()) {
+    if (appliesLocalChangesExternally()) {
+        qCInfo(lcFolder) << u"wipe: Keeping the StateDB of the files on demand folder" << stateDbFile;
+    } else if (file.exists()) {
         if (!file.remove()) {
             qCCritical(lcFolder) << u"Failed to remove existing csync StateDB " << stateDbFile;
         } else {
@@ -757,11 +805,12 @@ void Folder::wipeForRemoval()
         qCWarning(lcFolder) << u"statedb is empty, can not remove.";
     }
 
-    // Also remove other db related files
-    QFile::remove(stateDbFile + QStringLiteral(".ctmp"));
-    QFile::remove(stateDbFile + QStringLiteral("-shm"));
-    QFile::remove(stateDbFile + QStringLiteral("-wal"));
-    QFile::remove(stateDbFile + QStringLiteral("-journal"));
+    if (!appliesLocalChangesExternally()) {
+        QFile::remove(stateDbFile + QStringLiteral(".ctmp"));
+        QFile::remove(stateDbFile + QStringLiteral("-shm"));
+        QFile::remove(stateDbFile + QStringLiteral("-wal"));
+        QFile::remove(stateDbFile + QStringLiteral("-journal"));
+    }
 
 #ifdef Q_OS_WIN
     // remove the desktop ini
@@ -795,6 +844,9 @@ void Folder::reloadExcludes()
                 _folderWatcher->restart();
             }
         }
+        if (appliesLocalChangesExternally()) {
+            FolderMan::instance()->reimportFileProviderSpace(this);
+        }
         if (startSheduler) {
             FolderMan::instance()->scheduler()->start();
         }
@@ -819,7 +871,7 @@ void Folder::reloadExcludes()
 void Folder::startSync()
 {
     Q_ASSERT(isReady());
-    Q_ASSERT(_folderWatcher);
+    Q_ASSERT(_folderWatcher || appliesLocalChangesExternally());
 
     if (!OC_ENSURE(!isSyncRunning())) {
         qCCritical(lcFolder) << u"ERROR sync is still running and new sync requested.";
@@ -841,16 +893,19 @@ void Folder::startSync()
 
     // get the latest touched files
     // this will enque this folder again, it doesn't matter
-    slotWatchedPathsChanged(_folderWatcher->popChangeSet(), Folder::ChangeReason::Other);
+    if (_folderWatcher) {
+        slotWatchedPathsChanged(_folderWatcher->popChangeSet(), Folder::ChangeReason::Other);
+    }
 
     const std::chrono::milliseconds fullLocalDiscoveryInterval = ConfigFile().fullLocalDiscoveryInterval();
     const bool hasDoneFullLocalDiscovery = _timeSinceLastFullLocalDiscovery.isValid();
     // negative fullLocalDiscoveryInterval means we don't require periodic full runs
     const bool periodicFullLocalDiscoveryNow =
         fullLocalDiscoveryInterval.count() >= 0 && _timeSinceLastFullLocalDiscovery.hasExpired(fullLocalDiscoveryInterval.count());
-    if (_folderWatcher && _folderWatcher->isReliable()
-        && hasDoneFullLocalDiscovery
-        && !periodicFullLocalDiscoveryNow) {
+    if (appliesLocalChangesExternally()) {
+        _engine->setLocalDiscoveryOptions(LocalDiscoveryStyle::DatabaseAndFilesystem, _localDiscoveryTracker->localDiscoveryPaths());
+        _localDiscoveryTracker->startSyncPartialDiscovery();
+    } else if (_folderWatcher && _folderWatcher->isReliable() && hasDoneFullLocalDiscovery && !periodicFullLocalDiscoveryNow) {
         qCInfo(lcFolder) << u"Allowing local discovery to read from the database";
         _engine->setLocalDiscoveryOptions(
             LocalDiscoveryStyle::DatabaseAndFilesystem,
@@ -1082,7 +1137,7 @@ void Folder::slotWatcherUnreliable(const QString &message)
 
 void Folder::registerFolderWatcher()
 {
-    if (!_folderWatcher.isNull()) {
+    if (!_folderWatcher.isNull() || appliesLocalChangesExternally()) {
         return;
     }
 

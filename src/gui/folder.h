@@ -90,6 +90,7 @@ public:
      * The full remote WebDAV URL
      */
     QUrl webDavUrl() const;
+    QString spaceId() const { return _definition.spaceId(); }
 
     /**
      * switch sync on or off
@@ -102,6 +103,10 @@ public:
      * Returns true when the folder may sync.
      */
     bool canSync() const;
+
+    bool appliesLocalChangesExternally() const;
+    QString vfsBlockedReason() const;
+    void setProviderBlockedReason(const QString &reason);
 
     /**
      * Whether the folder is ready
@@ -311,6 +316,7 @@ private:
      * May be called several times.
      */
     void registerFolderWatcher();
+    void updateVfsBlockedReason();
 
     enum LogStatus {
         LogStatusRemove,
@@ -359,6 +365,8 @@ private:
      * Created by registerFolderWatcher(), triggers slotWatchedPathsChanged()
      */
     QScopedPointer<FolderWatcher> _folderWatcher;
+    QString _providerBlockedReason;
+    QString _spaceBlockedReason;
 
     /**
      * Keeps track of locally dirty files so we can skip local discovery sometimes.

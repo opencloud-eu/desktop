@@ -396,6 +396,8 @@ public:
 
     const SyncOptions &syncOptions() const;
 
+    bool localChangesAppliedExternally() const;
+
     QPointer<BandwidthManager> _bandwidthManager;
 
     bool _abortRequested = false;

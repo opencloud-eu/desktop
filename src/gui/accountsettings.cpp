@@ -32,6 +32,12 @@
 #include "scheduling/syncscheduler.h"
 #include "settingsdialog.h"
 
+#ifdef Q_OS_MACOS
+#include "gui/macOS/fileproviderdomainmanager.h"
+#endif
+
+#include <QDesktopServices>
+#include <QDir>
 #include <QGroupBox>
 #include <QPushButton>
 #include <QSortFilterProxyModel>
@@ -68,6 +74,7 @@ AccountSettings::AccountSettings(const AccountStatePtr &accountState, QWidget *p
     ui->quickWidget->setOCContext(QUrl(QStringLiteral("qrc:/qt/qml/eu/OpenCloud/gui/qml/FolderDelegate.qml")), this);
 
     connect(FolderMan::instance(), &FolderMan::folderListChanged, _model, &FolderStatusModel::resetFolders);
+    connect(FolderMan::instance(), &FolderMan::fileProviderWarningChanged, this, &AccountSettings::slotAccountStateChanged);
 
 
     connect(_accountState->account().data(), &Account::requestUrlUpdate, this, [this](const QUrl &newUrl) {
@@ -176,11 +183,15 @@ void AccountSettings::slotRemoveCurrentFolder(Folder *folder)
 {
     // TODO: move to qml
     qCInfo(lcAccountSettings) << u"Remove Folder " << folder->path();
-    auto messageBox = new FontIconMessageBox({Resources::FontIcon::DefaultGlyphes::Question}, tr("Confirm removal of Space"),
-        tr("<p>Do you really want to stop syncing the Space »%1«?</p>"
-           "<p><b>Note:</b> This will <b>not</b> delete any files.</p>")
-            .arg(folder->displayName()),
-        QMessageBox::NoButton, ocApp()->settingsDialog());
+    const QString text = folder->appliesLocalChangesExternally()
+        ? tr("<p>Do you really want to stop syncing the Space »%1«?</p>"
+             "<p><b>Note:</b> The files you downloaded stay available in »%2« until you delete that folder.</p>")
+              .arg(folder->displayName(), QDir::toNativeSeparators(folder->path()))
+        : tr("<p>Do you really want to stop syncing the Space »%1«?</p>"
+             "<p><b>Note:</b> This will <b>not</b> delete any files.</p>")
+              .arg(folder->displayName());
+    auto messageBox = new FontIconMessageBox(
+        {Resources::FontIcon::DefaultGlyphes::Question}, tr("Confirm removal of Space"), text, QMessageBox::NoButton, ocApp()->settingsDialog());
     messageBox->setAttribute(Qt::WA_DeleteOnClose);
     QPushButton *yesButton = messageBox->addButton(tr("Remove Space"), QMessageBox::YesRole);
     messageBox->addButton(tr("Cancel"), QMessageBox::NoRole);
@@ -295,6 +306,18 @@ void AccountSettings::updateNotifications()
     }
 }
 
+bool AccountSettings::fileProviderDisabled() const
+{
+    return !FolderMan::instance()->fileProviderWarning().isEmpty();
+}
+
+void AccountSettings::openFileProviderSettings()
+{
+#ifdef Q_OS_MACOS
+    QDesktopServices::openUrl(QUrl(FileProviderDomainManager::systemSettingsUrl()));
+#endif
+}
+
 void AccountSettings::slotAccountStateChanged()
 {
     const AccountState::State state = _accountState->state();
@@ -312,6 +335,10 @@ void AccountSettings::slotAccountStateChanged()
         auto icon = SyncResult::Success;
         if (account->serverSupportLevel() != Account::ServerSupportLevel::Supported) {
             errors << tr("The server version %1 is unsupported! Proceed at your own risk.").arg(account->capabilities().status().versionString());
+            icon = SyncResult::Problem;
+        }
+        if (const QString warning = folderMan->fileProviderWarning(); !warning.isEmpty()) {
+            errors << warning;
             icon = SyncResult::Problem;
         }
         showConnectionLabel(tr("Connected"), icon, errors);
@@ -450,11 +477,16 @@ void AccountSettings::slotDeleteAccount()
 {
     // Deleting the account potentially deletes 'this', so
     // the QMessageBox should be destroyed before that happens.
-    auto messageBox = new FontIconMessageBox({Resources::FontIcon::DefaultGlyphes::Question}, tr("Confirm Account Removal"),
-        tr("<p>Do you really want to remove the connection to the account %1«?</p>"
-           "<p><b>Note:</b> This will <b>not</b> delete any files.</p>")
-            .arg(_accountState->account()->displayNameWithHost()),
-        QMessageBox::NoButton, this);
+    const auto &folders = FolderMan::instance()->folders();
+    const bool filesOnDemand =
+        std::any_of(folders.cbegin(), folders.cend(), [this](Folder *f) { return f->accountState() == _accountState && f->appliesLocalChangesExternally(); });
+    const QString text = filesOnDemand ? tr("<p>Do you really want to remove the connection to the account %1«?</p>"
+                                            "<p><b>Note:</b> The files you downloaded are kept in a folder that is shown after the removal.</p>")
+                                             .arg(_accountState->account()->displayNameWithHost())
+                                       : tr("<p>Do you really want to remove the connection to the account %1«?</p>"
+                                            "<p><b>Note:</b> This will <b>not</b> delete any files.</p>")
+                                             .arg(_accountState->account()->displayNameWithHost());
+    auto messageBox = new FontIconMessageBox({Resources::FontIcon::DefaultGlyphes::Question}, tr("Confirm Account Removal"), text, QMessageBox::NoButton, this);
     auto yesButton = messageBox->addButton(tr("Remove connection"), QMessageBox::YesRole);
     messageBox->addButton(tr("Cancel"), QMessageBox::NoRole);
     messageBox->setAttribute(Qt::WA_DeleteOnClose);

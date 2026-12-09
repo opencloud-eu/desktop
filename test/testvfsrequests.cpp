@@ -187,6 +187,11 @@ private Q_SLOTS:
         QCOMPARE(a1Item.value("type"_L1).toString(), u"file"_s);
         QCOMPARE(a1Item.value("actions"_L1).toArray(), QJsonArray({u"SHARE"_s}));
         QVERIFY(f.account.item(u"s1"_s, f.fileId(u"S"_s))->value("item"_L1).toObject().value("isShared"_L1).toBool());
+        QVERIFY(!a1Item.value("sharedWithMe"_L1).toBool());
+
+        const QString sharesId = u"a0ca6a90-a365-4782-871e-d44447bbc668$a0ca6a90-a365-4782-871e-d44447bbc668"_s;
+        VfsSpace shares(sharesId, u"Shares"_s, &f.folder.syncEngine(), &f.folder.syncJournal(), &f.host);
+        QVERIFY(shares.item(f.fileId(u"A/a1"_s))->value("sharedWithMe"_L1).toBool());
 
         QCOMPARE(f.account.item(u"s1"_s, "unknown").error().code, VfsErrorCode::NotFound);
         QCOMPARE(f.account.item(u"other"_s, "unknown").error().code, VfsErrorCode::NotFound);
@@ -430,6 +435,35 @@ private Q_SLOTS:
         QVERIFY(!content.value->get().value("refetch"_L1).toBool());
         QCOMPARE(f.folder.currentRemoteState().find(u"A/a1"_s)->fileSize, quint64{5});
         QCOMPARE(content.item().value("etag"_L1).toString(), f.folder.syncJournal().getFileRecord(u"A/a1"_s).etag());
+    }
+
+    void testModifiedInShareJailKeepsFileIdWhenUploadReturnsAnother()
+    {
+        Fixture f;
+        f.folder.switchToVfs(QSharedPointer<Vfs>(VfsPluginManager::instance().createVfsFromPlugin(Vfs::Mode::Off).release()),
+            u"a0ca6a90-a365-4782-871e-d44447bbc668$a0ca6a90-a365-4782-871e-d44447bbc668!a0ca6a90-a365-4782-871e-d44447bbc668"_s);
+        const QByteArray id = f.fileId(u"A/a1"_s);
+        f.folder.setServerOverride([&f](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *device) -> QNetworkReply * {
+            if (op != QNetworkAccessManager::PutOperation) {
+                return nullptr;
+            }
+            auto *reply = new FakePutReply(f.folder.remoteModifier(), op, request, device->readAll(), &f.folder);
+            auto *remote = f.folder.remoteModifier().find(u"A/a1"_s);
+            const QByteArray listedId = remote->fileId;
+            remote->fileId = "uploadId";
+            QObject::connect(reply, &QNetworkReply::finished, reply, [remote, listedId] { remote->fileId = listedId; });
+            return reply;
+        });
+
+        f.folder.localModifier().appendByte(u"A/a1"_s);
+        QVERIFY(f.folder.applyLocalModificationsWithoutSync());
+        Reply reply;
+        f.account.localChange(change(u"modified"_s, u"s1"_s, id, {{u"baseEtag"_s, f.folder.syncJournal().getFileRecord(u"A/a1"_s).etag()}}), reply.callback());
+        QVERIFY(f.folder.syncOnce());
+
+        QVERIFY(reply.value && *reply.value);
+        QCOMPARE(reply.item().value("fileId"_L1).toString(), QString::fromUtf8(id));
+        QCOMPARE(f.fileId(u"A/a1"_s), id);
     }
 
     void testModifiedWithStaleBaseEtag()

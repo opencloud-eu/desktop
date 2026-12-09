@@ -205,6 +205,10 @@ void DiscoverySingleLocalDirectoryJob::run() {
             return;
         } else if (ec.value() == ENOENT) {
             errorString = tr("Directory not found: »%1«").arg(_localPath);
+        } else if (ec.value() == EDEADLK && _vfs->appliesLocalChangesExternally()) {
+            qCInfo(lcDiscovery) << u"Skipping the dataless directory" << _localPath;
+            Q_EMIT finished(results);
+            return;
         } else if (ec.value() == ENOTDIR) {
             // Not a directory..
             // Just consider it is empty

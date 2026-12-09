@@ -89,6 +89,7 @@ private Q_SLOTS:
     /// Called when ComputeChecksum on the local file finishes,
     /// maybe the local and remote checksums are identical?
     void conflictChecksumComputed(OCC::CheckSums::Algorithm checksumType, const QByteArray &checksum);
+    void applyExternally();
     /// Called to start downloading the remote file
     void startDownload();
     void startFullDownload();

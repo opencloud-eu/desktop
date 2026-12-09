@@ -41,6 +41,10 @@
 #include <QDesktopServices>
 #include <QMenuBar>
 
+#ifdef Q_OS_MACOS
+#include "gui/macOS/fileproviderfolders.h"
+#endif
+
 using namespace Qt::Literals::StringLiterals;
 using namespace OCC;
 
@@ -70,6 +74,16 @@ void setUpInitialSyncFolder(AccountStatePtr accountStatePtr, bool useVfs)
             // we do not want to set up folder sync connections for disabled spaces (#10173)
             spaces.erase(std::remove_if(spaces.begin(), spaces.end(), [](auto *space) { return space->disabled(); }), spaces.end());
 
+#ifdef Q_OS_MACOS
+            if (FolderMan::usesFileProvider()) {
+                QList<FileProviderFolders::SpaceRequest> requests;
+                for (const auto *space : std::as_const(spaces)) {
+                    requests.append({QUrl(space->drive().getRoot().getWebDavUrl()), space->drive().getRoot().getId(), space->displayName(), space->priority()});
+                }
+                FolderMan::instance()->fileProvider()->setUpAccount(accountStatePtr, requests, finalize);
+                return;
+            }
+#endif
             if (!spaces.isEmpty()) {
                 const QString localDir(accountStatePtr->account()->defaultSyncRoot());
                 FileSystem::setFolderMinimumPermissions(localDir);
@@ -192,6 +206,11 @@ void Application::slotCleanup()
     // don't start async credentials jobs during shutdown
     AccountManager::instance()->save();
 
+#ifdef Q_OS_MACOS
+    if (FolderMan::usesFileProvider()) {
+        FolderMan::instance()->fileProvider()->disconnectDomains();
+    }
+#endif
     FolderMan::instance()->scheduler()->stop();
     FolderMan::instance()->scheduler()->terminateCurrentSync(tr("Application is shutting down"));
     FolderMan::instance()->unloadAndDeleteAllFolders();

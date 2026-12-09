@@ -43,6 +43,7 @@ class OPENCLOUD_GUI_EXPORT AccountSettings : public QWidget
     Q_PROPERTY(uint64_t syncedSpaces READ syncedSpaces NOTIFY syncedSpacesChanged)
     Q_PROPERTY(QString connectionLabel READ connectionLabel NOTIFY connectionLabelChanged)
     Q_PROPERTY(QChar accountStateIconGlype READ accountStateIconGlype NOTIFY connectionLabelChanged)
+    Q_PROPERTY(bool fileProviderDisabled READ fileProviderDisabled NOTIFY connectionLabelChanged)
     OC_DECLARE_WIDGET_FOCUS
     QML_ELEMENT
     QML_UNCREATABLE("C++ only")
@@ -66,6 +67,9 @@ public:
 
     QString connectionLabel();
     QChar accountStateIconGlype();
+
+    bool fileProviderDisabled() const;
+    Q_INVOKABLE void openFileProviderSettings();
 
 Q_SIGNALS:
     void showIssuesList();

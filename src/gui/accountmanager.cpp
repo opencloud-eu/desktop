@@ -214,6 +214,7 @@ void AccountManager::deleteAccount(AccountStatePtr account)
     account->account()->credentialManager()->clear();
 
     Q_EMIT accountRemoved(account);
+    Q_EMIT accountDeleted(account->account()->uuid());
     Q_EMIT accountsChanged();
     account->deleteLater();
     save();

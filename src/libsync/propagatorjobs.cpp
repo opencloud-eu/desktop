@@ -92,6 +92,14 @@ void PropagateLocalRemove::start()
     const QString filename = propagator()->fullLocalPath(_item->localName());
     qCDebug(lcPropagateLocalRemove) << filename;
 
+    if (propagator()->localChangesAppliedExternally()) {
+        propagator()->reportProgress(*_item, 0);
+        propagator()->_journal->deleteFileRecord(_item->_originalFile, _item->isDirectory());
+        propagator()->_journal->commit(QStringLiteral("Local remove"));
+        done(SyncFileItem::Success);
+        return;
+    }
+
     if (auto clash = propagator()->localFileNameClash(_item->localName())) {
         done(SyncFileItem::NormalError, tr("Could not remove »%1« because of a local file name clash with »%2«!").arg(QDir::toNativeSeparators(filename), QDir::toNativeSeparators(clash.get())));
         return;
@@ -140,37 +148,43 @@ void PropagateLocalMkdir::start()
     QDir newDir(propagator()->fullLocalPath(_item->localName()));
     QString newDirStr = QDir::toNativeSeparators(newDir.path());
 
-    // When turning something that used to be a file into a directory
-    // we need to delete the file first.
-    QFileInfo fi(newDirStr);
-    if (fi.exists() && fi.isFile()) {
-        if (_deleteExistingFile) {
-            qDebug(lcPropagateLocalMkdir) << u"deleting existing file" << newDirStr << u"to replace it with a dir";
-            QString removeError;
-            if (!FileSystem::remove(newDirStr, &removeError)) {
-                done(SyncFileItem::NormalError,
-                    tr("could not delete file »%1«, error: %2")
-                        .arg(newDirStr, removeError));
-                return;
-            }
-        } else if (_item->instruction() == CSYNC_INSTRUCTION_CONFLICT) {
-            QString error;
-            if (!propagator()->createConflict(_item, _associatedComposite, &error)) {
-                done(SyncFileItem::SoftError, error);
-                return;
+    if (propagator()->localChangesAppliedExternally()) {
+        if (auto r = propagator()->syncOptions()._vfs->createPlaceholder(*_item); !r) {
+            done(SyncFileItem::NormalError, r.error());
+            return;
+        }
+    } else {
+        // When turning something that used to be a file into a directory
+        // we need to delete the file first.
+        QFileInfo fi(newDirStr);
+        if (fi.exists() && fi.isFile()) {
+            if (_deleteExistingFile) {
+                qDebug(lcPropagateLocalMkdir) << u"deleting existing file" << newDirStr << u"to replace it with a dir";
+                QString removeError;
+                if (!FileSystem::remove(newDirStr, &removeError)) {
+                    done(SyncFileItem::NormalError, tr("could not delete file »%1«, error: %2").arg(newDirStr, removeError));
+                    return;
+                }
+            } else if (_item->instruction() == CSYNC_INSTRUCTION_CONFLICT) {
+                QString error;
+                if (!propagator()->createConflict(_item, _associatedComposite, &error)) {
+                    done(SyncFileItem::SoftError, error);
+                    return;
+                }
             }
         }
-    }
 
-    if (auto clash = propagator()->localFileNameClash(_item->localName())) {
-        qCWarning(lcPropagateLocalMkdir) << u"New folder to create locally already exists with different case:" << _item->localName();
-        done(SyncFileItem::NormalError, tr("Cannot create local folder »%1« because of a local file name clash with »%2«").arg(newDirStr, QDir::toNativeSeparators(clash.get())));
-        return;
-    }
-    QDir localDir(propagator()->localPath());
-    if (!localDir.mkpath(_item->localName())) {
-        done(SyncFileItem::NormalError, tr("Could not create folder »%1«").arg(newDirStr));
-        return;
+        if (auto clash = propagator()->localFileNameClash(_item->localName())) {
+            qCWarning(lcPropagateLocalMkdir) << u"New folder to create locally already exists with different case:" << _item->localName();
+            done(SyncFileItem::NormalError,
+                tr("Cannot create local folder »%1« because of a local file name clash with »%2«").arg(newDirStr, QDir::toNativeSeparators(clash.get())));
+            return;
+        }
+        QDir localDir(propagator()->localPath());
+        if (!localDir.mkpath(_item->localName())) {
+            done(SyncFileItem::NormalError, tr("Could not create folder »%1«").arg(newDirStr));
+            return;
+        }
     }
 
     // Insert the directory into the database. The correct etag will be set later,
@@ -209,7 +223,9 @@ void PropagateLocalRename::start()
 
     // if the file is a file underneath a moved dir, the _item->file is equal
     // to _item->renameTarget and the file is not moved as a result.
-    if (_item->localName() != _item->_renameTarget) {
+    if (_item->localName() != _item->_renameTarget && propagator()->localChangesAppliedExternally()) {
+        propagator()->reportProgress(*_item, 0);
+    } else if (_item->localName() != _item->_renameTarget) {
         propagator()->reportProgress(*_item, 0);
         qCDebug(lcPropagateLocalRename) << u"MOVE " << existingFile << u" => " << targetFile;
 
