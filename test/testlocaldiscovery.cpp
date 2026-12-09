@@ -35,6 +35,10 @@ private Q_SLOTS:
         } else if (Utility::isWindows()) {
             qWarning("Skipping Vfs::Mode::WindowsCfApi");
         }
+        if (VfsPluginManager::instance().isVfsPluginAvailable(Vfs::Mode::MacFileProvider)) {
+            QTest::newRow("Vfs::Mode::MacFileProvider dehydrated") << Vfs::Mode::MacFileProvider << true;
+            QTest::newRow("Vfs::Mode::MacFileProvider hydrated") << Vfs::Mode::MacFileProvider << false;
+        }
     }
 
     /// Check correct behavior when local discovery is partially drawn from the db
@@ -42,6 +46,9 @@ private Q_SLOTS:
     {
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider) {
+            QSKIP("The local discovery paths come from the changes fileproviderd reports");
+        }
 
         FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12(), vfsMode, filesAreDehydrated);
 
@@ -89,10 +96,43 @@ private Q_SLOTS:
         QVERIFY(tracker.localDiscoveryPaths().empty());
     }
 
+    void testDiscoveryPathsOfSyncStartedFromFinished()
+    {
+        QFETCH_GLOBAL(Vfs::Mode, vfsMode);
+        QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider) {
+            QSKIP("The local discovery paths come from the changes fileproviderd reports");
+        }
+
+        FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12(), vfsMode, filesAreDehydrated);
+        auto &engine = fakeFolder.syncEngine();
+
+        fakeFolder.localModifier().insert("A/a3"_L1);
+        QVERIFY(fakeFolder.applyLocalModificationsWithoutSync());
+        connect(
+            &engine, &SyncEngine::finished, &engine,
+            [&engine] {
+                engine.setLocalDiscoveryOptions(LocalDiscoveryStyle::DatabaseAndFilesystem, {u"A/a3"_s});
+                engine.startSync();
+            },
+            Qt::SingleShotConnection);
+
+        engine.setLocalDiscoveryOptions(LocalDiscoveryStyle::DatabaseAndFilesystem, {});
+        QVERIFY(fakeFolder.syncOnce());
+        QVERIFY(!fakeFolder.currentRemoteState().find("A/a3"_L1));
+        QVERIFY(engine.shouldDiscoverLocally(u"A/a3"_s));
+        QVERIFY(!engine.shouldDiscoverLocally(u"B"_s));
+        QVERIFY(fakeFolder.execUntilFinished());
+        QVERIFY(fakeFolder.currentRemoteState().find("A/a3"_L1));
+    }
+
     void testLocalDiscoveryDecision()
     {
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider) {
+            QSKIP("The local discovery paths come from the changes fileproviderd reports");
+        }
 
         FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12(), vfsMode, filesAreDehydrated);
         auto &engine = fakeFolder.syncEngine();
@@ -255,6 +295,9 @@ private Q_SLOTS:
     {
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider) {
+            QSKIP("The local discovery paths come from the changes fileproviderd reports");
+        }
 
         FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12(), vfsMode, filesAreDehydrated);
         fakeFolder.syncEngine().setIgnoreHiddenFiles(true);

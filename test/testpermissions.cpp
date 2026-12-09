@@ -83,12 +83,19 @@ private Q_SLOTS:
         } else if (Utility::isWindows()) {
             qWarning("Skipping Vfs::Mode::WindowsCfApi");
         }
+        if (VfsPluginManager::instance().isVfsPluginAvailable(Vfs::Mode::MacFileProvider)) {
+            QTest::newRow("Vfs::Mode::MacFileProvider dehydrated") << Vfs::Mode::MacFileProvider << true;
+            QTest::newRow("Vfs::Mode::MacFileProvider hydrated") << Vfs::Mode::MacFileProvider << false;
+        }
     }
 
     void t7pl()
     {
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider) {
+            QSKIP("Permission bits on disk are managed by fileproviderd");
+        }
 
         if (vfsMode == Vfs::Mode::WindowsCfApi) {
             QSKIP("Known issue: the winvfs plug-in fails to set file permissions");
@@ -379,6 +386,9 @@ private Q_SLOTS:
     {
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider) {
+            QSKIP("fileproviderd reverts a forbidden move from the reply, the sync neither restores nor uploads");
+        }
 
         if (vfsMode == Vfs::Mode::WindowsCfApi) {
             QSKIP("Known issue: the winvfs plug-in fails to set file permissions");

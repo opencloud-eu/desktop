@@ -9,6 +9,9 @@
 
 #include "libsync/filesystem.h"
 #include "testutils/syncenginetestutils.h"
+#ifdef Q_OS_MACOS
+#include "testutils/fakefileproviderd.h"
+#endif
 #include "testutils/testutils.h"
 
 #include <QTest>
@@ -65,6 +68,10 @@ private Q_SLOTS:
             QTest::newRow("Vfs::Mode::WindowsCfApi hydrated") << Vfs::Mode::WindowsCfApi << false;
         } else if (Utility::isWindows()) {
             qWarning("Skipping Vfs::Mode::WindowsCfApi");
+        }
+        if (VfsPluginManager::instance().isVfsPluginAvailable(Vfs::Mode::MacFileProvider)) {
+            QTest::newRow("Vfs::Mode::MacFileProvider dehydrated") << Vfs::Mode::MacFileProvider << true;
+            QTest::newRow("Vfs::Mode::MacFileProvider hydrated") << Vfs::Mode::MacFileProvider << false;
         }
     }
 
@@ -328,6 +335,9 @@ private Q_SLOTS:
     {
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider && !filesAreDehydrated) {
+            QSKIP("Content is fetched by fileproviderd, not during the sync");
+        }
 
         FakeFolder fakeFolder(FileInfo {}, vfsMode, filesAreDehydrated);
         QSignalSpy finishedSpy(&fakeFolder.syncEngine(), &SyncEngine::finished);
@@ -356,6 +366,9 @@ private Q_SLOTS:
     void testDirDownloadWithError() {
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider && !filesAreDehydrated) {
+            QSKIP("Content is fetched by fileproviderd, not during the sync");
+        }
 
         if (filesAreDehydrated) {
             QSKIP("Nothing gets downloaded, so no error, so skip this test");
@@ -442,6 +455,9 @@ private Q_SLOTS:
     {
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider) {
+            QSKIP("fileproviderd refetches content whose version changed, so the GET counts differ");
+        }
         QFETCH(bool, sameMtime);
         QFETCH(QByteArray, checksums);
         QFETCH(int, expectedGEThydrated);
@@ -628,6 +644,9 @@ private Q_SLOTS:
     {
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider && !filesAreDehydrated) {
+            QSKIP("Content is fetched by fileproviderd, not during the sync");
+        }
 
         FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12(), vfsMode, filesAreDehydrated);
         QObject parent;
@@ -745,6 +764,11 @@ private Q_SLOTS:
         QVERIFY(!fakeFolder.currentRemoteState().find("B/.hidden"_L1));
 
         fakeFolder.syncEngine().setIgnoreHiddenFiles(false);
+#ifdef Q_OS_MACOS
+        if (auto *fileProvider = fakeFolder.fileProvider()) {
+            fileProvider->reimport();
+        }
+#endif
         fakeFolder.syncJournal().forceRemoteDiscoveryNextSync();
         QVERIFY(fakeFolder.applyLocalModificationsAndSync());
         QVERIFY(localFileExists("A/.hidden"_L1));
@@ -813,6 +837,9 @@ private Q_SLOTS:
     {
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider) {
+            QSKIP("Permission bits on disk are managed by fileproviderd");
+        }
 
         FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12(), vfsMode, filesAreDehydrated);
         auto perm = QFileDevice::Permission(0x7704); // user/owner: rwx, group: r, other: -
@@ -995,7 +1022,7 @@ private Q_SLOTS:
         }
         QVERIFY(fakeFolder.syncOnce());
 
-        if (vfsMode != Vfs::Mode::Off) {
+        if (vfsMode != Vfs::Mode::Off && vfsMode != Vfs::Mode::MacFileProvider) {
             QVERIFY(fakeFolder.vfs()->setPinState(fileName, PinState::AlwaysLocal));
             QVERIFY(fakeFolder.syncOnce());
             QVERIFY(!fakeFolder.isDehydratedPlaceholder(localFile));
