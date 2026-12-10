@@ -73,216 +73,272 @@ Pane {
         onToggled: generalSettings.notificationChannels[channel] = checked
     }
 
-    ColumnLayout {
+    ScrollView {
+        id: scrollView
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
+        anchors.bottom: aboutButton.top
+        anchors.bottomMargin: 10
 
-        OCGroupBox {
-            title: qsTranslate("OCC::GeneralSettings", "General Settings")
+        clip: true
+        leftPadding: LayoutMirroring.enabled ? effectiveScrollBarWidth * 2 : 0
+        rightPadding: LayoutMirroring.enabled ? 0 : effectiveScrollBarWidth * 2
+        ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+        // Only show the scroll bar when there's something to scroll, depending on the style the content might fit
+        ScrollBar.vertical.policy: flickable.contentHeight > flickable.height ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
 
-            CheckBox {
-                id: startOnLoginCheckBox
-                text: qsTranslate("OCC::GeneralSettings", "Start on Login")
-                leftPadding: 0
-                rightPadding: 0
-
-                // Hide the option completely when installed from the Windows store
-                visible: !(Qt.platform.os == "windows" && OCUtils.isInstalledByStore)
-
-                checked: OCUtils.hasSystemLaunchOnStartup || OCUtils.hasLaunchOnStartup
-                onToggled: {
-                    if (visible && enabled)
-                        OCUtils.hasLaunchOnStartup = checked;
-                }
-
-                // When the system launch on startup is enabled, grey out the checkbox and show an info tooltip
-                enabled: !OCUtils.hasSystemLaunchOnStartup
-                ToolTip.text: qsTranslate("OCC::GeneralSettings", "You cannot disable autostart because system-wide autostart is enabled.")
-                ToolTip.visible: OCUtils.hasSystemLaunchOnStartup && hovered
+        // Keep the section containing the keyboard focus visible when tabbing through the settings. Not on clicks,
+        // that would move the clicked control away from the pointer.
+        readonly property Item focusItem: Window.activeFocusItem
+        onFocusItemChanged: {
+            // Not available in older Qt versions
+            if (typeof flickable.positionViewAtChild !== "function") {
+                return;
             }
 
-            RowLayout {
-                Label {
-                    text: qsTranslate("OCC::GeneralSettings", "Language")
-                }
+            // Only Controls know why they got the focus, e.g. ask the SpinBox about its text field
+            let control = focusItem;
+            while (control && control.focusReason === undefined) {
+                control = control.parent;
+            }
+            if (!control || (control.focusReason !== Qt.TabFocusReason && control.focusReason !== Qt.BacktabFocusReason)) {
+                return;
+            }
 
-                ComboBox {
-                    id: languageComboBox
-                    Layout.fillWidth: true
+            let section = focusItem;
+            while (section && section.parent !== sections) {
+                section = section.parent;
+            }
+            if (!section) {
+                return;
+            }
 
-                    Accessible.name: qsTranslate("OCC::GeneralSettings", "Language selector")
+            // Flickable.Contain should prefer the top of a child taller than the view, but when scrolling down
+            // it aligns the bottom (as of Qt 6.12), so request the top explicitly
+            flickable.positionViewAtChild(section, section.height > flickable.height ? Flickable.AlignTop : Flickable.Contain);
+            // The focused item might still be out of view in a section taller than the view
+            flickable.positionViewAtChild(focusItem, Flickable.Contain);
+        }
 
-                    Dialog {
-                        id: languageChangeRestartDialog
-                        parent: generalSettingsPanel
+        Flickable {
+            id: flickable
 
-                        anchors.centerIn: parent
+            boundsBehavior: Flickable.StopAtBounds
+            contentWidth: width
+            contentHeight: sections.implicitHeight
 
-                        contentItem: Label {
-                            text: qsTranslate("OCC::GeneralSettings", "Language changes require a restart of this application to take effect.")
+            ColumnLayout {
+                id: sections
+                width: flickable.width
+
+                OCGroupBox {
+                    title: qsTranslate("OCC::GeneralSettings", "General Settings")
+
+                    CheckBox {
+                        id: startOnLoginCheckBox
+                        text: qsTranslate("OCC::GeneralSettings", "Start on Login")
+                        leftPadding: 0
+                        rightPadding: 0
+
+                        // Hide the option completely when installed from the Windows store
+                        visible: !(Qt.platform.os == "windows" && OCUtils.isInstalledByStore)
+
+                        checked: OCUtils.hasSystemLaunchOnStartup || OCUtils.hasLaunchOnStartup
+                        onToggled: {
+                            if (visible && enabled)
+                                OCUtils.hasLaunchOnStartup = checked;
                         }
 
-                        standardButtons: Dialog.Ok
-                        modal: true
-                        closePolicy: Popup.CloseOnEscape
-                        popupType: Popup.Window
-                        visible: false
-
-                        // Hack: without this, on Plasma/X11 the window will shrink vertically (and the Ok button will disappear)
-                        // while the window closing animation is playing
-                        onAboutToHide: {
-                            width = width;
-                            height = height;
-                        }
-                        onClosed: {
-                            width = undefined;
-                            height = undefined;
-                        }
+                        // When the system launch on startup is enabled, grey out the checkbox and show an info tooltip
+                        enabled: !OCUtils.hasSystemLaunchOnStartup
+                        ToolTip.text: qsTranslate("OCC::GeneralSettings", "You cannot disable autostart because system-wide autostart is enabled.")
+                        ToolTip.visible: OCUtils.hasSystemLaunchOnStartup && hovered
                     }
 
-                    textRole: "displayName"
-                    valueRole: "languageId"
-                    model: generalSettings.allLanguages
-                    currentIndex: {
-                        let id = generalSettings.language;
-                        for (let i = 0; i < generalSettings.allLanguages.length; ++i) {
-                            if (generalSettings.allLanguages[i].languageId == id) {
-                                return i;
+                    RowLayout {
+                        Label {
+                            text: qsTranslate("OCC::GeneralSettings", "Language")
+                        }
+
+                        ComboBox {
+                            id: languageComboBox
+                            Layout.fillWidth: true
+
+                            Accessible.name: qsTranslate("OCC::GeneralSettings", "Language selector")
+
+                            Dialog {
+                                id: languageChangeRestartDialog
+                                parent: generalSettingsPanel
+
+                                anchors.centerIn: parent
+
+                                contentItem: Label {
+                                    text: qsTranslate("OCC::GeneralSettings", "Language changes require a restart of this application to take effect.")
+                                }
+
+                                standardButtons: Dialog.Ok
+                                modal: true
+                                closePolicy: Popup.CloseOnEscape
+                                popupType: Popup.Window
+                                visible: false
+
+                                // Hack: without this, on Plasma/X11 the window will shrink vertically (and the Ok button will disappear)
+                                // while the window closing animation is playing
+                                onAboutToHide: {
+                                    width = width;
+                                    height = height;
+                                }
+                                onClosed: {
+                                    width = undefined;
+                                    height = undefined;
+                                }
+                            }
+
+                            textRole: "displayName"
+                            valueRole: "languageId"
+                            model: generalSettings.allLanguages
+                            currentIndex: {
+                                let id = generalSettings.language;
+                                for (let i = 0; i < generalSettings.allLanguages.length; ++i) {
+                                    if (generalSettings.allLanguages[i].languageId == id) {
+                                        return i;
+                                    }
+                                }
+                                return 0;
+                            }
+                            onCurrentValueChanged: {
+                                if (currentValue == generalSettings.language) // Triggered on instantiation
+                                    return;
+
+                                generalSettings.language = currentValue;
+                                languageChangeRestartDialog.visible = true;
                             }
                         }
-                        return 0;
-                    }
-                    onCurrentValueChanged: {
-                        if (currentValue == generalSettings.language) // Triggered on instantiation
-                            return;
-
-                        generalSettings.language = currentValue;
-                        languageChangeRestartDialog.visible = true;
                     }
                 }
-            }
-        }
 
-        OCGroupBox {
-            title: qsTranslate("OCC::GeneralSettings", "Advanced")
+                OCGroupBox {
+                    title: qsTranslate("OCC::GeneralSettings", "Advanced")
 
-            CheckBox {
-                text: qsTranslate("OCC::GeneralSettings", "Sync hidden files")
-                leftPadding: 0
-                rightPadding: 0
+                    CheckBox {
+                        text: qsTranslate("OCC::GeneralSettings", "Sync hidden files")
+                        leftPadding: 0
+                        rightPadding: 0
 
-                enabled: FolderMan.folders.length != 0
-                checked: !FolderMan.ignoreHiddenFiles
-                onToggled: FolderMan.ignoreHiddenFiles = !checked
-            }
-
-            CheckBox {
-                text: qsTranslate("OCC::GeneralSettings", "Show crash reporter")
-                leftPadding: 0
-                rightPadding: 0
-
-                checked: generalSettings.crashReporter
-                onToggled: generalSettings.crashReporter = checked
-                visible: generalSettings.themeHasCrashReporter
-            }
-
-            CheckBox {
-                text: qsTranslate("OCC::GeneralSettings", "Move remotely deleted files to the local trash bin instead of deleting them")
-                leftPadding: 0
-                rightPadding: 0
-
-                checked: generalSettings.moveToTrash
-                onToggled: generalSettings.moveToTrash = checked
-            }
-
-            RowLayout {
-                Button {
-                    text: qsTranslate("OCC::GeneralSettings", "Edit Ignored Files")
-                    onClicked: generalSettings.slotIgnoreFilesEditor()
-                }
-
-                Button {
-                    text: qsTranslate("OCC::GeneralSettings", "Log Settings")
-                    onClicked: generalSettings.slotLogBrowser()
-                }
-            }
-        }
-
-        OCGroupBox {
-            title: qsTr("Notification Channels")
-
-            NotificationChannelCheckBox {
-                text: qsTr("Sync activity")
-                channel: NotificationChannel.SyncActivity
-            }
-
-            NotificationChannelCheckBox {
-                text: qsTr("Application updates")
-                channel: NotificationChannel.AppUpdates
-            }
-
-            NotificationChannelCheckBox {
-                text: qsTr("Server connection issues")
-                channel: NotificationChannel.Server
-            }
-
-            NotificationChannelCheckBox {
-                text: qsTr("Other")
-                channel: NotificationChannel.Other
-            }
-        }
-
-        OCGroupBox {
-            title: qsTranslate("OCC::GeneralSettings", "Network")
-
-            CheckBox {
-                text: qsTranslate("OCC::NetworkSettings", "Pause synchronization when the Internet connection is metered")
-                leftPadding: 0
-                rightPadding: 0
-
-                checked: generalSettings.pauseSyncWhenMetered
-                onToggled: {
-                    if (visible)
-                        generalSettings.pauseSyncWhenMetered = checked;
-                }
-
-                visible: generalSettings.supportsMetered
-            }
-
-            RowLayout {
-                NetworkSettingGroup {
-                    title: qsTranslate("OCC::NetworkSettings", "Download Bandwidth")
-
-                    useLimit: generalSettings.useDownloadLimit
-                    onUseLimitChanged: {
-                        if (generalSettings.useDownloadLimit != useLimit)
-                            generalSettings.useDownloadLimit = useLimit;
-                    }
-                    limit: generalSettings.downloadLimit
-                    onLimitChanged: {
-                        if (generalSettings.downloadLimit != limit)
-                            generalSettings.downloadLimit = limit;
+                        enabled: FolderMan.folders.length != 0
+                        checked: !FolderMan.ignoreHiddenFiles
+                        onToggled: FolderMan.ignoreHiddenFiles = !checked
                     }
 
-                    spinBoxAccessibleName: qsTranslate("OCC::NetworkSettings", "Download bandwidth in kilobytes per second")
+                    CheckBox {
+                        text: qsTranslate("OCC::GeneralSettings", "Show crash reporter")
+                        leftPadding: 0
+                        rightPadding: 0
+
+                        checked: generalSettings.crashReporter
+                        onToggled: generalSettings.crashReporter = checked
+                        visible: generalSettings.themeHasCrashReporter
+                    }
+
+                    CheckBox {
+                        text: qsTranslate("OCC::GeneralSettings", "Move remotely deleted files to the local trash bin instead of deleting them")
+                        leftPadding: 0
+                        rightPadding: 0
+
+                        checked: generalSettings.moveToTrash
+                        onToggled: generalSettings.moveToTrash = checked
+                    }
+
+                    RowLayout {
+                        Button {
+                            text: qsTranslate("OCC::GeneralSettings", "Edit Ignored Files")
+                            onClicked: generalSettings.slotIgnoreFilesEditor()
+                        }
+
+                        Button {
+                            text: qsTranslate("OCC::GeneralSettings", "Log Settings")
+                            onClicked: generalSettings.slotLogBrowser()
+                        }
+                    }
                 }
 
-                NetworkSettingGroup {
-                    title: qsTranslate("OCC::NetworkSettings", "Upload Bandwidth")
+                OCGroupBox {
+                    title: qsTr("Notification Channels")
 
-                    useLimit: generalSettings.useUploadLimit
-                    onUseLimitChanged: {
-                        if (generalSettings.useUploadLimit != useLimit)
-                            generalSettings.useUploadLimit = useLimit;
-                    }
-                    limit: generalSettings.uploadLimit
-                    onLimitChanged: {
-                        if (generalSettings.uploadLimit != limit)
-                            generalSettings.uploadLimit = limit;
+                    NotificationChannelCheckBox {
+                        text: qsTr("Sync activity")
+                        channel: NotificationChannel.SyncActivity
                     }
 
-                    spinBoxAccessibleName: qsTranslate("OCC::NetworkSettings", "Upload bandwidth in kilobytes per second")
+                    NotificationChannelCheckBox {
+                        text: qsTr("Application updates")
+                        channel: NotificationChannel.AppUpdates
+                    }
+
+                    NotificationChannelCheckBox {
+                        text: qsTr("Server connection issues")
+                        channel: NotificationChannel.Server
+                    }
+
+                    NotificationChannelCheckBox {
+                        text: qsTr("Other")
+                        channel: NotificationChannel.Other
+                    }
+                }
+
+                OCGroupBox {
+                    title: qsTranslate("OCC::GeneralSettings", "Network")
+
+                    CheckBox {
+                        text: qsTranslate("OCC::NetworkSettings", "Pause synchronization when the Internet connection is metered")
+                        leftPadding: 0
+                        rightPadding: 0
+
+                        checked: generalSettings.pauseSyncWhenMetered
+                        onToggled: {
+                            if (visible)
+                                generalSettings.pauseSyncWhenMetered = checked;
+                        }
+
+                        visible: generalSettings.supportsMetered
+                    }
+
+                    RowLayout {
+                        NetworkSettingGroup {
+                            title: qsTranslate("OCC::NetworkSettings", "Download Bandwidth")
+
+                            useLimit: generalSettings.useDownloadLimit
+                            onUseLimitChanged: {
+                                if (generalSettings.useDownloadLimit != useLimit)
+                                    generalSettings.useDownloadLimit = useLimit;
+                            }
+                            limit: generalSettings.downloadLimit
+                            onLimitChanged: {
+                                if (generalSettings.downloadLimit != limit)
+                                    generalSettings.downloadLimit = limit;
+                            }
+
+                            spinBoxAccessibleName: qsTranslate("OCC::NetworkSettings", "Download bandwidth in kilobytes per second")
+                        }
+
+                        NetworkSettingGroup {
+                            title: qsTranslate("OCC::NetworkSettings", "Upload Bandwidth")
+
+                            useLimit: generalSettings.useUploadLimit
+                            onUseLimitChanged: {
+                                if (generalSettings.useUploadLimit != useLimit)
+                                    generalSettings.useUploadLimit = useLimit;
+                            }
+                            limit: generalSettings.uploadLimit
+                            onLimitChanged: {
+                                if (generalSettings.uploadLimit != limit)
+                                    generalSettings.uploadLimit = limit;
+                            }
+
+                            spinBoxAccessibleName: qsTranslate("OCC::NetworkSettings", "Upload bandwidth in kilobytes per second")
+                        }
+                    }
                 }
             }
         }
