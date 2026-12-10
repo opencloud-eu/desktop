@@ -4,7 +4,7 @@ from selenium.webdriver.common.keys import Keys
 
 from helpers.SetupClientHelper import get_current_user_sync_path
 from helpers.AppHelper import app
-from helpers.ConfigHelper import get_config
+from helpers.ConfigHelper import get_config, is_windows
 
 
 class SyncConnectionWizard:
@@ -192,7 +192,11 @@ class SyncConnectionWizard:
     @staticmethod
     def sync_space(space_name):
         SyncConnectionWizard.select_space(space_name)
-        SyncConnectionWizard.next_step()
+        # The selective sync page is only part of the wizard when virtual files
+        # are not available (Linux). With VFS (Windows) the spaces page is the
+        # last page, so its finish button "Add Space" is shown instead of "Next".
+        if not is_windows():
+            SyncConnectionWizard.next_step()
         SyncConnectionWizard.add_sync_connection()
 
     @staticmethod
