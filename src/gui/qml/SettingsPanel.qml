@@ -6,6 +6,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import eu.OpenCloud.gui 1.0
+import eu.OpenCloud.libsync 1.0
 
 Pane {
     id: generalSettingsPanel
@@ -59,6 +60,17 @@ Pane {
                 Layout.alignment: Qt.AlignHCenter
             }
         }
+    }
+
+    // CheckBox toggling whether notifications of a NotificationChannel are shown
+    component NotificationChannelCheckBox: CheckBox {
+        required property int channel
+
+        leftPadding: 0
+        rightPadding: 0
+
+        checked: generalSettings.notificationChannels[channel]
+        onToggled: generalSettings.notificationChannels[channel] = checked
     }
 
     ColumnLayout {
@@ -194,6 +206,30 @@ Pane {
                     text: qsTranslate("OCC::GeneralSettings", "Log Settings")
                     onClicked: generalSettings.slotLogBrowser()
                 }
+            }
+        }
+
+        OCGroupBox {
+            title: qsTr("Notification Channels")
+
+            NotificationChannelCheckBox {
+                text: qsTr("Sync activity")
+                channel: NotificationChannel.SyncActivity
+            }
+
+            NotificationChannelCheckBox {
+                text: qsTr("Application updates")
+                channel: NotificationChannel.AppUpdates
+            }
+
+            NotificationChannelCheckBox {
+                text: qsTr("Server connection issues")
+                channel: NotificationChannel.Server
+            }
+
+            NotificationChannelCheckBox {
+                text: qsTr("Other")
+                channel: NotificationChannel.Other
             }
         }
 

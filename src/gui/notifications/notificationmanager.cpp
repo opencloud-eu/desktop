@@ -8,6 +8,7 @@
 #include "gui/notifications/systemnotification.h"
 #include "gui/notifications/systemnotificationmanager.h"
 #include "libsync/account.h"
+#include "libsync/configfile.h"
 #include "libsync/networkjobs/jsonjob.h"
 #include "resources/fonticon.h"
 
@@ -38,6 +39,12 @@ void NotificationManager::pushNotification(Notification *notification)
 {
     Q_ASSERT(notification);
     notification->setParent(this);
+
+    if (!ConfigFile().notificationChannelEnabled(notification->channel())) {
+        qCDebug(lcNotificationManager) << "Dropping notification" << notification->title() << "of disabled channel" << notification->channel();
+        notification->deleteLater();
+        return;
+    }
 
     SystemNotificationRequest request(notification->title(), notification->message(), notification->icon());
     if (!notification->buttonText().isEmpty()) {
@@ -81,8 +88,8 @@ void NotificationManager::fetchServerNotifications(const AccountPtr &account)
                 continue;
             }
 
-            auto *notification =
-                new Notification(serverNotification["subject"_L1].toString(), serverNotification["message"_L1].toString(), Resources::FontIcon(u''));
+            auto *notification = new Notification(serverNotification["subject"_L1].toString(), serverNotification["message"_L1].toString(),
+                Resources::FontIcon(u''), NotificationChannel::Other);
             notification->setButtonText(QCoreApplication::translate("OCC::AccountSettings", "Mark as read"));
             connect(notification, &Notification::clicked, account, [account, id, this] { dismissNotifications(account->sharedFromThis(), {id}); });
             pushNotification(notification);

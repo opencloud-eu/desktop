@@ -469,7 +469,8 @@ void Folder::createGuiLog(const QString &filename, LogStatus status, int count,
         }
 
         if (!text.isEmpty()) {
-            ocApp()->notificationManager()->pushNotification(new Notification(tr("Sync Activity"), text, Resources::FontIcon(u'')));
+            ocApp()->notificationManager()->pushNotification(
+                new Notification(tr("Sync Activity"), text, Resources::FontIcon(u''), NotificationChannel::SyncActivity));
         }
     }
 }
@@ -1033,7 +1034,8 @@ void Folder::warnOnNewExcludedItem(const SyncJournalFileRecord &record, QStringV
                                             "It will not be synchronized.")
                                              .arg(fi.filePath());
 
-    ocApp()->notificationManager()->pushNotification(new Notification(tr("»%1« is not synchronized").arg(fi.fileName()), message, Resources::FontIcon(u'')));
+    ocApp()->notificationManager()->pushNotification(
+        new Notification(tr("»%1« is not synchronized").arg(fi.fileName()), message, Resources::FontIcon(u''), NotificationChannel::Other));
 }
 
 void Folder::slotWatcherUnreliable(const QString &message)
