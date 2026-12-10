@@ -751,17 +751,17 @@ A atualização será realizada em segundo plano e substituirá o ficheiro AppIm
         <translation>Sair</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="177"/>
+        <location filename="../src/gui/application.cpp" line="178"/>
         <source>Unsupported Server Version</source>
         <translation>Versão do servidor não suportada</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="178"/>
+        <location filename="../src/gui/application.cpp" line="179"/>
         <source>The server on account »%1« runs an unsupported version %2. Using this client with unsupported server versions is untested and potentially dangerous. Proceed at your own risk.</source>
         <translation>O servidor da conta «%1» utiliza uma versão não suportada %2. Utilizar este cliente com versões de servidor não suportadas não foi testado e pode ser perigoso. Continue por sua conta e risco.</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="203"/>
+        <location filename="../src/gui/application.cpp" line="204"/>
         <source>Application is shutting down</source>
         <translation>A aplicação está a encerrar</translation>
     </message>
@@ -1038,97 +1038,97 @@ Isto significa que o cliente de sincronização pode não enviar imediatamente a
 <context>
     <name>OCC::FolderMan</name>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="227"/>
+        <location filename="../src/gui/folderman.cpp" line="234"/>
         <source>Could not reset folder state</source>
         <translation>Não foi possível repor o estado da pasta</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="228"/>
+        <location filename="../src/gui/folderman.cpp" line="235"/>
         <source>An old sync journal %1 was found, but could not be removed. Please make sure that no application is currently using it.</source>
         <translation>Foi encontrado um diário de sincronização antigo %1, mas não foi possível removê-lo. Certifique-se de que nenhuma aplicação o está a utilizar atualmente.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="290"/>
+        <location filename="../src/gui/folderman.cpp" line="297"/>
         <source>Account disconnected or paused</source>
         <translation>Conta desligada ou pausada</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="434"/>
+        <location filename="../src/gui/folderman.cpp" line="441"/>
         <source>Folder is about to be removed</source>
         <translation>A pasta será removida</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="457"/>
+        <location filename="../src/gui/folderman.cpp" line="464"/>
         <source> (backup)</source>
         <translation> (cópia de segurança)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="462"/>
+        <location filename="../src/gui/folderman.cpp" line="469"/>
         <source> (backup %1)</source>
         <translation> (cópia de segurança %1)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="503"/>
+        <location filename="../src/gui/folderman.cpp" line="510"/>
         <source>Sync was successful, unresolved conflicts.</source>
         <translation>Sincronização concluída com sucesso, mas existem conflitos por resolver.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="512"/>
+        <location filename="../src/gui/folderman.cpp" line="519"/>
         <source>%1 (Sync is paused)</source>
         <translation>%1 (Sincronização pausada)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="523"/>
+        <location filename="../src/gui/folderman.cpp" line="530"/>
         <source>The folder »%1« is already in use by application %2!</source>
         <translation>A pasta «%1» já está a ser utilizada pela aplicação %2!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="536"/>
+        <location filename="../src/gui/folderman.cpp" line="543"/>
         <source>The folder »%1« is already in use by another account.</source>
         <translation>A pasta «%1» já está a ser utilizada por outra conta.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="612"/>
+        <location filename="../src/gui/folderman.cpp" line="619"/>
         <source>The local folder »%1« already contains a folder used in a folder sync connection. Please pick another local folder!</source>
         <translation>A pasta local «%1» já contém uma pasta utilizada numa ligação de sincronização. Escolha outra pasta local!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="618"/>
+        <location filename="../src/gui/folderman.cpp" line="625"/>
         <source>The local folder »%1« is already contained in a folder used in a folder sync connection. Please pick another local folder!</source>
         <translation>A pasta local «%1» já está dentro de uma pasta utilizada numa ligação de sincronização. Escolha outra pasta local!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="626"/>
+        <location filename="../src/gui/folderman.cpp" line="633"/>
         <source>Please pick another local folder for »%1«.</source>
         <translation>Escolha outra pasta local para «%1».</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="551"/>
+        <location filename="../src/gui/folderman.cpp" line="558"/>
         <source>No valid folder selected!</source>
         <translation>Nenhuma pasta válida selecionada!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="569"/>
+        <location filename="../src/gui/folderman.cpp" line="576"/>
         <source>The selected path does not exist!</source>
         <translation>O caminho selecionado não existe!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="573"/>
+        <location filename="../src/gui/folderman.cpp" line="580"/>
         <source>The folder »%1« is used in a folder sync connection!</source>
         <translation>A pasta «%1» está a ser utilizada numa ligação de sincronização!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="579"/>
+        <location filename="../src/gui/folderman.cpp" line="586"/>
         <source>The selected path is not a folder!</source>
         <translation>O caminho selecionado não é uma pasta!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="583"/>
+        <location filename="../src/gui/folderman.cpp" line="590"/>
         <source>You have no permission to write to the selected folder!</source>
         <translation>Não tem permissão para escrever na pasta selecionada!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="609"/>
+        <location filename="../src/gui/folderman.cpp" line="616"/>
         <source>There is already a sync from the server to this local folder. Please pick another local folder!</source>
         <translation>Já existe uma sincronização do servidor para esta pasta local. Escolha outra pasta local!</translation>
     </message>
@@ -1227,87 +1227,82 @@ Isto significa que o cliente de sincronização pode não enviar imediatamente a
         <translation>Formulário</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="35"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="70"/>
         <source>General Settings</source>
         <translation>Definições gerais</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="80"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="74"/>
         <source>Start on Login</source>
         <translation>Iniciar ao ligar a sessão</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="52"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="95"/>
         <source>Language</source>
         <translation>Idioma</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="68"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="102"/>
         <source>Language selector</source>
         <translation>Seletor de idioma</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="98"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="159"/>
         <source>Sync hidden files</source>
         <translation>Sincronizar ficheiros ocultos</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="111"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="169"/>
         <source>Show crash reporter</source>
         <translation>Mostrar relatório de falhas</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="118"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="179"/>
         <source>Move remotely deleted files to the local trash bin instead of deleting them</source>
         <translation>Mover ficheiros eliminados remotamente para o lixo local em vez de os eliminar</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="127"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="189"/>
         <source>Edit Ignored Files</source>
         <translation>Editar ficheiros ignorados</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="134"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="194"/>
         <source>Log Settings</source>
         <translation>Definições de registo</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="161"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="201"/>
         <source>Network</source>
         <translation>Rede</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="222"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="325"/>
         <source>About</source>
         <translation>Sobre</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="90"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="156"/>
         <source>Advanced</source>
         <translation>Avançado</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.cpp" line="135"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="89"/>
         <source>You cannot disable autostart because system-wide autostart is enabled.</source>
         <translation>Não pode desativar o início automático porque o início automático a nível do sistema está ativo.</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.cpp" line="44"/>
-        <source>Warning</source>
-        <translation>Aviso</translation>
-    </message>
-    <message>
-        <location filename="../src/gui/generalsettings.cpp" line="44"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="111"/>
         <source>Language changes require a restart of this application to take effect.</source>
         <translation>As alterações de idioma requerem reinício da aplicação para fazerem efeito.</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.cpp" line="168"/>
+        <location filename="../src/gui/generalsettings.cpp" line="47"/>
         <source>unknown (%1)</source>
         <translation>desconhecido (%1)</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.cpp" line="152"/>
+        <location filename="../src/gui/generalsettings.cpp" line="31"/>
         <source>(use default)</source>
         <translation>(usar predefinido)</translation>
     </message>
@@ -1539,62 +1534,52 @@ Note que usar opções de registo na linha de comandos substituirá estas defini
 <context>
     <name>OCC::NetworkSettings</name>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="14"/>
-        <source>Form</source>
-        <translation>Formulário</translation>
-    </message>
-    <message>
-        <location filename="../src/gui/networksettings.ui" line="20"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="204"/>
         <source>Pause synchronization when the Internet connection is metered</source>
         <translation>Pausar sincronização quando a ligação à Internet é tarifada</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="35"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="219"/>
         <source>Download Bandwidth</source>
         <translation>Largura de banda de descarregamento</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="155"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="249"/>
         <source>Upload bandwidth in kilobytes per second</source>
         <translation>Largura de banda de envio em kilobytes por segundo</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="86"/>
-        <location filename="../src/gui/networksettings.ui" line="171"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="315"/>
         <source>KBytes/s</source>
         <translation>KB/s</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="41"/>
-        <location filename="../src/gui/networksettings.ui" line="123"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="271"/>
         <source>No limit</source>
         <translation>Sem limite</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="51"/>
-        <location filename="../src/gui/networksettings.ui" line="133"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="282"/>
         <source>Limit to 3/4 of estimated bandwidth</source>
         <translation>Limite a 3/4 da largura de banda estimada</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="63"/>
-        <location filename="../src/gui/networksettings.ui" line="145"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="289"/>
         <source>Manual limit</source>
         <translation>Limite manual</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="73"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="232"/>
         <source>Download bandwidth in kilobytes per second</source>
         <translation>Largura de banda de descarregamento em kilobytes por segundo</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="117"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="236"/>
         <source>Upload Bandwidth</source>
         <translation>Largura de banda de envio</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="54"/>
-        <location filename="../src/gui/networksettings.ui" line="136"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="278"/>
         <source>Limit automatically</source>
         <translation>Limite automático</translation>
     </message>

@@ -751,17 +751,17 @@ Oppdateringa vert køyrd i bakgrunnen og skriv over den gjeldande AppImage-fila.
         <translation>Avslutt</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="177"/>
+        <location filename="../src/gui/application.cpp" line="178"/>
         <source>Unsupported Server Version</source>
         <translation>Tenarversjonen er ikkje støtta</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="178"/>
+        <location filename="../src/gui/application.cpp" line="179"/>
         <source>The server on account »%1« runs an unsupported version %2. Using this client with unsupported server versions is untested and potentially dangerous. Proceed at your own risk.</source>
         <translation>Tenaren på kontoen «%1» køyrer versjon %2, som ikkje er støtta. Bruk av denne klienten med tenarversjonar som ikkje er støtta, er ikkje testa og kan vere farleg. Hald fram på eigen risiko.</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="203"/>
+        <location filename="../src/gui/application.cpp" line="204"/>
         <source>Application is shutting down</source>
         <translation>Programmet vert avslutta</translation>
     </message>
@@ -1038,97 +1038,97 @@ Det tyder at synkroniseringsklienten kanskje ikkje lastar opp lokale endringar m
 <context>
     <name>OCC::FolderMan</name>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="227"/>
+        <location filename="../src/gui/folderman.cpp" line="234"/>
         <source>Could not reset folder state</source>
         <translation>Klarte ikkje tilbakestille mappetilstanden</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="228"/>
+        <location filename="../src/gui/folderman.cpp" line="235"/>
         <source>An old sync journal %1 was found, but could not be removed. Please make sure that no application is currently using it.</source>
         <translation>Ein gammal synkroniseringsjournal %1 vart funnen, men kunne ikkje fjernast. Sjå til at ingen program brukar han no.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="290"/>
+        <location filename="../src/gui/folderman.cpp" line="297"/>
         <source>Account disconnected or paused</source>
         <translation>Kontoen er fråkopla eller sett på pause</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="434"/>
+        <location filename="../src/gui/folderman.cpp" line="441"/>
         <source>Folder is about to be removed</source>
         <translation>Mappa skal fjernast</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="457"/>
+        <location filename="../src/gui/folderman.cpp" line="464"/>
         <source> (backup)</source>
         <translation> (tryggleikskopi)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="462"/>
+        <location filename="../src/gui/folderman.cpp" line="469"/>
         <source> (backup %1)</source>
         <translation> (tryggleikskopi %1)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="503"/>
+        <location filename="../src/gui/folderman.cpp" line="510"/>
         <source>Sync was successful, unresolved conflicts.</source>
         <translation>Synkroniseringa er fullført, men det finst uløyste konfliktar.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="512"/>
+        <location filename="../src/gui/folderman.cpp" line="519"/>
         <source>%1 (Sync is paused)</source>
         <translation>%1 (Synkronisering er sett på pause)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="523"/>
+        <location filename="../src/gui/folderman.cpp" line="530"/>
         <source>The folder »%1« is already in use by application %2!</source>
         <translation>Mappa «%1» er alt i bruk av programmet %2!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="536"/>
+        <location filename="../src/gui/folderman.cpp" line="543"/>
         <source>The folder »%1« is already in use by another account.</source>
         <translation>Mappa «%1» er alt i bruk av ein annan konto.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="612"/>
+        <location filename="../src/gui/folderman.cpp" line="619"/>
         <source>The local folder »%1« already contains a folder used in a folder sync connection. Please pick another local folder!</source>
         <translation>Den lokale mappa «%1» inneheld alt ei mappe som vert brukt i ei mappesynkronisering. Vel ei anna lokal mappe!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="618"/>
+        <location filename="../src/gui/folderman.cpp" line="625"/>
         <source>The local folder »%1« is already contained in a folder used in a folder sync connection. Please pick another local folder!</source>
         <translation>Den lokale mappa «%1» er alt ein del av ei mappe som vert brukt i ei mappesynkronisering. Vel ei anna lokal mappe!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="626"/>
+        <location filename="../src/gui/folderman.cpp" line="633"/>
         <source>Please pick another local folder for »%1«.</source>
         <translation>Vel ei anna lokal mappe for «%1».</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="551"/>
+        <location filename="../src/gui/folderman.cpp" line="558"/>
         <source>No valid folder selected!</source>
         <translation>Inga gyldig mappe vald!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="569"/>
+        <location filename="../src/gui/folderman.cpp" line="576"/>
         <source>The selected path does not exist!</source>
         <translation>Den valde stien finst ikkje!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="573"/>
+        <location filename="../src/gui/folderman.cpp" line="580"/>
         <source>The folder »%1« is used in a folder sync connection!</source>
         <translation>Mappa «%1» vert brukt i ei mappesynkronisering!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="579"/>
+        <location filename="../src/gui/folderman.cpp" line="586"/>
         <source>The selected path is not a folder!</source>
         <translation>Den valde stien er ikkje ei mappe!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="583"/>
+        <location filename="../src/gui/folderman.cpp" line="590"/>
         <source>You have no permission to write to the selected folder!</source>
         <translation>Du har ikkje løyve til å skrive til den valde mappa!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="609"/>
+        <location filename="../src/gui/folderman.cpp" line="616"/>
         <source>There is already a sync from the server to this local folder. Please pick another local folder!</source>
         <translation>Det finst alt ei synkronisering frå tenaren til denne lokale mappa. Vel ei anna lokal mappe!</translation>
     </message>
@@ -1227,87 +1227,82 @@ Det tyder at synkroniseringsklienten kanskje ikkje lastar opp lokale endringar m
         <translation>Skjema</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="35"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="70"/>
         <source>General Settings</source>
         <translation>Generelle innstillingar</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="80"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="74"/>
         <source>Start on Login</source>
         <translation>Start ved innlogging</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="52"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="95"/>
         <source>Language</source>
         <translation>Språk</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="68"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="102"/>
         <source>Language selector</source>
         <translation>Språkveljar</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="98"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="159"/>
         <source>Sync hidden files</source>
         <translation>Synkroniser gøymde filer</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="111"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="169"/>
         <source>Show crash reporter</source>
         <translation>Vis krasjrapporteringa</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="118"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="179"/>
         <source>Move remotely deleted files to the local trash bin instead of deleting them</source>
         <translation>Flytt filer som er sletta eksternt, til den lokale papirkorga i staden for å slette dei</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="127"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="189"/>
         <source>Edit Ignored Files</source>
         <translation>Rediger ignorerte filer</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="134"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="194"/>
         <source>Log Settings</source>
         <translation>Logginnstillingar</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="161"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="201"/>
         <source>Network</source>
         <translation>Nettverk</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="222"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="325"/>
         <source>About</source>
         <translation>Om</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="90"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="156"/>
         <source>Advanced</source>
         <translation>Avansert</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.cpp" line="135"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="89"/>
         <source>You cannot disable autostart because system-wide autostart is enabled.</source>
         <translation>Du kan ikkje slå av autostart fordi systemomfattande autostart er slått på.</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.cpp" line="44"/>
-        <source>Warning</source>
-        <translation>Åtvaring</translation>
-    </message>
-    <message>
-        <location filename="../src/gui/generalsettings.cpp" line="44"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="111"/>
         <source>Language changes require a restart of this application to take effect.</source>
         <translation>Språkendringar krev at du startar programmet på nytt.</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.cpp" line="168"/>
+        <location filename="../src/gui/generalsettings.cpp" line="47"/>
         <source>unknown (%1)</source>
         <translation>ukjend (%1)</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.cpp" line="152"/>
+        <location filename="../src/gui/generalsettings.cpp" line="31"/>
         <source>(use default)</source>
         <translation>(bruk standard)</translation>
     </message>
@@ -1539,62 +1534,52 @@ Merk at kommandolinjeval for logging overstyrer innstillingane.</translation>
 <context>
     <name>OCC::NetworkSettings</name>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="14"/>
-        <source>Form</source>
-        <translation>Skjema</translation>
-    </message>
-    <message>
-        <location filename="../src/gui/networksettings.ui" line="20"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="204"/>
         <source>Pause synchronization when the Internet connection is metered</source>
         <translation>Set synkroniseringa på pause når internettilkoplinga har datamåling</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="35"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="219"/>
         <source>Download Bandwidth</source>
         <translation>Nedlastingsbandbreidd</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="155"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="249"/>
         <source>Upload bandwidth in kilobytes per second</source>
         <translation>Opplastingsbandbreidd i kilobyte per sekund</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="86"/>
-        <location filename="../src/gui/networksettings.ui" line="171"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="315"/>
         <source>KBytes/s</source>
         <translation>KByte/s</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="41"/>
-        <location filename="../src/gui/networksettings.ui" line="123"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="271"/>
         <source>No limit</source>
         <translation>Inga grense</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="51"/>
-        <location filename="../src/gui/networksettings.ui" line="133"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="282"/>
         <source>Limit to 3/4 of estimated bandwidth</source>
         <translation>Avgrens til 3/4 av estimert bandbreidd</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="63"/>
-        <location filename="../src/gui/networksettings.ui" line="145"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="289"/>
         <source>Manual limit</source>
         <translation>Manuell grense</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="73"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="232"/>
         <source>Download bandwidth in kilobytes per second</source>
         <translation>Nedlastingsbandbreidd i kilobyte per sekund</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="117"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="236"/>
         <source>Upload Bandwidth</source>
         <translation>Opplastingsbandbreidd</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="54"/>
-        <location filename="../src/gui/networksettings.ui" line="136"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="278"/>
         <source>Limit automatically</source>
         <translation>Avgrens automatisk</translation>
     </message>
