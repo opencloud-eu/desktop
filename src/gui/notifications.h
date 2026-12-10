@@ -3,40 +3,38 @@
 
 #pragma once
 
-#include "libsync/accountfwd.h"
-
+#include <QIcon>
+#include <QObject>
 #include <QQmlEngine>
 
 namespace OCC {
-class JsonApiJob;
 
-class Notification
+class Notification : public QObject
 {
-    Q_GADGET
-    Q_PROPERTY(QString title MEMBER title CONSTANT)
-    Q_PROPERTY(QString message MEMBER message CONSTANT)
-    Q_PROPERTY(QString id MEMBER id CONSTANT)
-    QML_VALUE_TYPE(notification)
+    Q_OBJECT
+    Q_PROPERTY(QString title READ title CONSTANT)
+    Q_PROPERTY(QString message READ message CONSTANT)
+    Q_PROPERTY(QString buttonText READ buttonText CONSTANT)
+    QML_ELEMENT
+    QML_UNCREATABLE("")
 
 public:
-    Notification();
-    Notification(const QString &title, const QString &message, const QString &id);
+    Notification(const QString &title, const QString &message, const QIcon &icon, QObject *parent = nullptr);
 
-    bool operator==(const Notification &other) const;
+    QString title() const;
+    QString message() const;
+    QIcon icon() const;
 
-    QString title;
-    QString message;
-    QString id;
+    QString buttonText() const;
+    void setButtonText(const QString &buttonText);
 
-    static JsonApiJob *createNotificationsJob(const AccountPtr &account, QObject *parent);
+Q_SIGNALS:
+    void clicked();
 
-    static QSet<Notification> getNotifications(JsonApiJob *job);
-
-    static JsonApiJob *dismissAllNotifications(const AccountPtr &account, const QSet<Notification> &notifications, QObject *parent);
+private:
+    QString _title;
+    QString _message;
+    QIcon _icon;
+    QString _buttonText;
 };
-
-inline size_t qHash(const Notification &notification, size_t seed = 0)
-{
-    return qHash(notification.id, seed);
-}
 }

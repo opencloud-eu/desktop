@@ -21,7 +21,7 @@ namespace OCC {
 class SettingsDialog;
 class AboutDialog;
 class Systray;
-class SystemNotificationManager;
+class NotificationManager;
 
 class OPENCLOUD_GUI_EXPORT Application : public QObject
 {
@@ -42,7 +42,7 @@ public:
 
     void showAbout();
 
-    SystemNotificationManager *systemNotificationManager() const;
+    NotificationManager *notificationManager() const;
 
     void runNewAccountWizard();
 
@@ -65,7 +65,7 @@ private:
 
     UpdateNotifier *_updateNotifier;
 
-    SystemNotificationManager *_systemNotificationManager = nullptr;
+    NotificationManager *_notificationManager = nullptr;
 
     // keeping a pointer on those dialogs allows us to make sure they will be shown only once
     QPointer<AboutDialog> _aboutDialog;

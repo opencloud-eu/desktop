@@ -20,7 +20,7 @@
 #include "gui/fonticonmessagebox.h"
 #include "gui/models/models.h"
 #include "gui/networkinformation.h"
-#include "gui/notifications/systemnotificationmanager.h"
+#include "gui/notifications/notificationmanager.h"
 #include "gui/qmlutils.h"
 #include "gui/selectivesyncwidget.h"
 #include "gui/spaces/spaceimageprovider.h"
@@ -114,15 +114,6 @@ void AccountSettings::slotToggleSignInState()
         _accountState->signIn();
     } else {
         _accountState->signOutByUi();
-    }
-}
-
-void AccountSettings::markNotificationsRead()
-{
-    if (!_notifications.isEmpty()) {
-        auto *job = Notification::dismissAllNotifications(_accountState->account(), _notifications, this);
-        connect(job, &JsonApiJob::finishedSignal, this, &AccountSettings::updateNotifications);
-        job->start();
     }
 }
 
@@ -299,27 +290,7 @@ void AccountSettings::doForceSyncCurrentFolder(Folder *selectedFolder)
 void AccountSettings::updateNotifications()
 {
     if (_accountState->isConnected()) {
-        auto *job = Notification::createNotificationsJob(_accountState->account(), this);
-        connect(job, &JsonApiJob::finishedSignal, this, [job, this] {
-            const auto oldNotifications = _notifications;
-            _notifications = Notification::getNotifications(job);
-            auto newNotifications = _notifications;
-            newNotifications.subtract(oldNotifications);
-            for (const auto &notification : newNotifications) {
-                SystemNotificationRequest notificationRequest(notification.title, notification.message, Resources::FontIcon(u''));
-                notificationRequest.setButtons({tr("Mark as read")});
-                if (auto *n = ocApp()->systemNotificationManager()->notify(std::move(notificationRequest))) {
-                    connect(n, &SystemNotification::buttonClicked, this, [notification, this](const QString &) {
-                        // we only have one button so we don't need to check which was clicked
-                        auto *job = Notification::dismissAllNotifications(_accountState->account(), {notification}, this);
-                        connect(job, &JsonApiJob::finishedSignal, this, &AccountSettings::updateNotifications);
-                        job->start();
-                    });
-                }
-            }
-            Q_EMIT notificationsChanged();
-        });
-        job->start();
+        ocApp()->notificationManager()->fetchServerNotifications(_accountState->account());
     }
 }
 
@@ -472,11 +443,6 @@ QString AccountSettings::connectionLabel()
 QChar AccountSettings::accountStateIconGlype()
 {
     return _accountStateIconGlype;
-}
-
-const QSet<Notification> &AccountSettings::notifications() const
-{
-    return _notifications;
 }
 
 void AccountSettings::slotDeleteAccount()
