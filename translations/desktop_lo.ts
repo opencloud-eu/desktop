@@ -751,17 +751,17 @@ The update will be performed in the background, and overwrite the current AppIma
         <translation>ອອກຈາກໂປຣແກຣມ</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="177"/>
+        <location filename="../src/gui/application.cpp" line="178"/>
         <source>Unsupported Server Version</source>
         <translation>ເວີຊັນຂອງເຊີບເວີບໍ່ໄດ້ຮັບການຮອງຮັບ</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="178"/>
+        <location filename="../src/gui/application.cpp" line="179"/>
         <source>The server on account »%1« runs an unsupported version %2. Using this client with unsupported server versions is untested and potentially dangerous. Proceed at your own risk.</source>
         <translation>ເຊີບເວີໃນບັນຊີ »%1« ໃຊ້ເວີຊັນ %2 ທີ່ບໍ່ໄດ້ຮັບການຮອງຮັບ. ການໃຊ້ໂປຣແກຣມນີ້ກັບເຊີບເວີເວີຊັນທີ່ບໍ່ຮອງຮັບອາດຈະເປັນອັນຕະລາຍ ແລະ ຍັງບໍ່ໄດ້ຮັບການທົດສອບ. ການດຳເນີນການຕໍ່ແມ່ນຄວາມສ່ຽງຂອງທ່ານເອງ.</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="203"/>
+        <location filename="../src/gui/application.cpp" line="204"/>
         <source>Application is shutting down</source>
         <translation>ໂປຣແກຣມກຳລັງປິດການເຮັດວຽກ</translation>
     </message>
@@ -1038,97 +1038,97 @@ This means that the synchronization client might not upload local changes immedi
 <context>
     <name>OCC::FolderMan</name>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="227"/>
+        <location filename="../src/gui/folderman.cpp" line="234"/>
         <source>Could not reset folder state</source>
         <translation>ບໍ່ສາມາດຄືນຄ່າສະຖານະໂຟນເດີໄດ້</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="228"/>
+        <location filename="../src/gui/folderman.cpp" line="235"/>
         <source>An old sync journal %1 was found, but could not be removed. Please make sure that no application is currently using it.</source>
         <translation>ພົບໄຟລ໌ບັນທຶກການຊິງໂຄຣໄນເກົ່າ %1, ແຕ່ບໍ່ສາມາດລຶບອອກໄດ້. ກະລຸນາກວດສອບໃຫ້ແນ່ໃຈວ່າບໍ່ມີໂປຣແກຣມອື່ນກຳລັງນຳໃຊ້ຢູ່.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="290"/>
+        <location filename="../src/gui/folderman.cpp" line="297"/>
         <source>Account disconnected or paused</source>
         <translation>ບັນຊີຖືກຕັດການເຊື່ອມຕໍ່ ຫຼື ຢຸດການເຮັດວຽກຊົ່ວຄາວ</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="434"/>
+        <location filename="../src/gui/folderman.cpp" line="441"/>
         <source>Folder is about to be removed</source>
         <translation>ໂຟນເດີກຳລັງຈະຖືກລຶບອອກ</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="457"/>
+        <location filename="../src/gui/folderman.cpp" line="464"/>
         <source> (backup)</source>
         <translation> (ສຳຮອງ)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="462"/>
+        <location filename="../src/gui/folderman.cpp" line="469"/>
         <source> (backup %1)</source>
         <translation> (ສຳຮອງ %1)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="503"/>
+        <location filename="../src/gui/folderman.cpp" line="510"/>
         <source>Sync was successful, unresolved conflicts.</source>
         <translation>ຊິງໂຄຣໄນສຳເລັດແລ້ວ, ແຕ່ຍັງມີບາງໄຟລ໌ທີ່ຂັດແຍ່ງກັນ.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="512"/>
+        <location filename="../src/gui/folderman.cpp" line="519"/>
         <source>%1 (Sync is paused)</source>
         <translation>%1 (ການຊິງໂຄຣໄນຖືກຢຸດຊົ່ວຄາວ)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="523"/>
+        <location filename="../src/gui/folderman.cpp" line="530"/>
         <source>The folder »%1« is already in use by application %2!</source>
         <translation>ໂຟນເດີ »%1« ກຳລັງຖືກນຳໃຊ້ໂດຍໂປຣແກຣມ %2 ຢູ່!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="536"/>
+        <location filename="../src/gui/folderman.cpp" line="543"/>
         <source>The folder »%1« is already in use by another account.</source>
         <translation>ໂຟນເດີ »%1« ຖືກນຳໃຊ້ໂດຍບັນຊີອື່ນຢູ່.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="612"/>
+        <location filename="../src/gui/folderman.cpp" line="619"/>
         <source>The local folder »%1« already contains a folder used in a folder sync connection. Please pick another local folder!</source>
         <translation>ໂຟນເດີ »%1« ມີໂຟນເດີທີ່ຖືກໃຊ້ໃນການຊິງໂຄຣໄນຢູ່ແລ້ວ. ກະລຸນາເລືອກໂຟນເດີອື່ນ!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="618"/>
+        <location filename="../src/gui/folderman.cpp" line="625"/>
         <source>The local folder »%1« is already contained in a folder used in a folder sync connection. Please pick another local folder!</source>
         <translation>ໂຟນເດີ »%1« ຢູ່ໃນໂຟນເດີທີ່ຖືກໃຊ້ໃນການຊິງໂຄຣໄນຢູ່ແລ້ວ. ກະລຸນາເລືອກໂຟນເດີອື່ນ!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="626"/>
+        <location filename="../src/gui/folderman.cpp" line="633"/>
         <source>Please pick another local folder for »%1«.</source>
         <translation>ກະລຸນາເລືອກໂຟນເດີອື່ນສຳລັບ »%1«.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="551"/>
+        <location filename="../src/gui/folderman.cpp" line="558"/>
         <source>No valid folder selected!</source>
         <translation>ບໍ່ໄດ້ເລືອກໂຟນເດີທີ່ຖືກຕ້ອງ!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="569"/>
+        <location filename="../src/gui/folderman.cpp" line="576"/>
         <source>The selected path does not exist!</source>
         <translation>ເສັ້ນທາງທີ່ເລືອກບໍ່ມີຢູ່ແທ້!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="573"/>
+        <location filename="../src/gui/folderman.cpp" line="580"/>
         <source>The folder »%1« is used in a folder sync connection!</source>
         <translation>ໂຟນເດີ »%1« ຖືກໃຊ້ໃນການເຊື່ອມຕໍ່ຊິງໂຄຣໄນຢູ່!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="579"/>
+        <location filename="../src/gui/folderman.cpp" line="586"/>
         <source>The selected path is not a folder!</source>
         <translation>ເສັ້ນທາງທີ່ເລືອກບໍ່ແມ່ນໂຟນເດີ!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="583"/>
+        <location filename="../src/gui/folderman.cpp" line="590"/>
         <source>You have no permission to write to the selected folder!</source>
         <translation>ທ່ານບໍ່ມີສິດຂຽນຂໍ້ມູນລົງໃນໂຟນເດີທີ່ເລືອກ!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="609"/>
+        <location filename="../src/gui/folderman.cpp" line="616"/>
         <source>There is already a sync from the server to this local folder. Please pick another local folder!</source>
         <translation>ມີການຊິງໂຄຣໄນຈາກເຊີບເວີຫາໂຟນເດີນີ້ຢູ່ແລ້ວ. ກະລຸນາເລືອກໂຟນເດີອື່ນ!</translation>
     </message>
@@ -1227,87 +1227,82 @@ This means that the synchronization client might not upload local changes immedi
         <translation>ຟອມ</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="35"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="70"/>
         <source>General Settings</source>
         <translation>ການຕັ້ງຄ່າທົ່ວໄປ</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="80"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="74"/>
         <source>Start on Login</source>
         <translation>ເລີ່ມເຮັດວຽກເມື່ອເຂົ້າສູ່ລະບົບ (Login)</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="52"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="95"/>
         <source>Language</source>
         <translation>ພາສາ</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="68"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="102"/>
         <source>Language selector</source>
         <translation>ຕົວເລືອກພາສາ</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="98"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="159"/>
         <source>Sync hidden files</source>
         <translation>ຊິງໂຄຣໄນໄຟລ໌ທີ່ຖືກຊື່ອງໄວ້</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="111"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="169"/>
         <source>Show crash reporter</source>
         <translation>ສະແດງການລາຍງານໂປຣແກຣມຄ້າງ (Crash reporter)</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="118"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="179"/>
         <source>Move remotely deleted files to the local trash bin instead of deleting them</source>
         <translation>ຍ້າຍໄຟລ໌ທີ່ຖືກລຶບຈາກເຊີບເວີໄປໄວ້ໃນຖັງຂີ້ເຫຍື້ອໃນເຄື່ອງ ແທນທີ່ຈະລຶບຖິ້ມທັນທີ</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="127"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="189"/>
         <source>Edit Ignored Files</source>
         <translation>ແກ້ໄຂລາຍຊື່ໄຟລ໌ທີ່ຖືກລະເວັ້ນ</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="134"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="194"/>
         <source>Log Settings</source>
         <translation>ການຕັ້ງຄ່າບັນທຶກ (Log)</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="161"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="201"/>
         <source>Network</source>
         <translation>ເຄືອຂ່າຍ</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="222"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="325"/>
         <source>About</source>
         <translation>ກ່ຽວກັບ</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.ui" line="90"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="156"/>
         <source>Advanced</source>
         <translation>ຂັ້ນສູງ</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.cpp" line="135"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="89"/>
         <source>You cannot disable autostart because system-wide autostart is enabled.</source>
         <translation>ທ່ານບໍ່ສາມາດປິດການເລີ່ມຕົ້ນອັດຕະໂນມັດໄດ້ ເພາະມີການຕັ້ງຄ່າໄວ້ໃນລະດັບລະບົບ.</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.cpp" line="44"/>
-        <source>Warning</source>
-        <translation>ຄຳເຕືອນ</translation>
-    </message>
-    <message>
-        <location filename="../src/gui/generalsettings.cpp" line="44"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="111"/>
         <source>Language changes require a restart of this application to take effect.</source>
         <translation>ການປ່ຽນແປງພາສາ ທ່ານຕ້ອງເລີ່ມໂປຣແກຣມໃໝ່ເພື່ອໃຫ້ມີຜົນ.</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.cpp" line="168"/>
+        <location filename="../src/gui/generalsettings.cpp" line="47"/>
         <source>unknown (%1)</source>
         <translation>ບໍ່ຮູ້ຈັກ (%1)</translation>
     </message>
     <message>
-        <location filename="../src/gui/generalsettings.cpp" line="152"/>
+        <location filename="../src/gui/generalsettings.cpp" line="31"/>
         <source>(use default)</source>
         <translation>(ໃຊ້ຄ່າເລີ່ມຕົ້ນ)</translation>
     </message>
@@ -1539,62 +1534,52 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::NetworkSettings</name>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="14"/>
-        <source>Form</source>
-        <translation>ຟອມ</translation>
-    </message>
-    <message>
-        <location filename="../src/gui/networksettings.ui" line="20"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="204"/>
         <source>Pause synchronization when the Internet connection is metered</source>
         <translation>ຢຸດການຊິງໂຄຣໄນເມື່ອອິນເຕີເນັດມີການຈຳກັດປະລິມານຂໍ້ມູນ</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="35"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="219"/>
         <source>Download Bandwidth</source>
         <translation>ຄວາມໄວການດາວໂຫລດ</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="155"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="249"/>
         <source>Upload bandwidth in kilobytes per second</source>
         <translation>ຄວາມໄວການອັບໂຫລດ (KB ຕໍ່ວິນາທີ)</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="86"/>
-        <location filename="../src/gui/networksettings.ui" line="171"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="315"/>
         <source>KBytes/s</source>
         <translation>KB/ວິ</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="41"/>
-        <location filename="../src/gui/networksettings.ui" line="123"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="271"/>
         <source>No limit</source>
         <translation>ບໍ່ຈຳກັດ</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="51"/>
-        <location filename="../src/gui/networksettings.ui" line="133"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="282"/>
         <source>Limit to 3/4 of estimated bandwidth</source>
         <translation>ຈຳກັດຢູ່ທີ່ 3/4 ຂອງຄວາມໄວທີ່ຄາດຄະເນ</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="63"/>
-        <location filename="../src/gui/networksettings.ui" line="145"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="289"/>
         <source>Manual limit</source>
         <translation>ກຳນົດເອງ</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="73"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="232"/>
         <source>Download bandwidth in kilobytes per second</source>
         <translation>ຄວາມໄວການດາວໂຫລດ (KB ຕໍ່ວິນາທີ)</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="117"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="236"/>
         <source>Upload Bandwidth</source>
         <translation>ຄວາມໄວການອັບໂຫລດ</translation>
     </message>
     <message>
-        <location filename="../src/gui/networksettings.ui" line="54"/>
-        <location filename="../src/gui/networksettings.ui" line="136"/>
+        <location filename="../src/gui/qml/SettingsPanel.qml" line="278"/>
         <source>Limit automatically</source>
         <translation>ຈຳກັດອັດຕະໂນມັດ</translation>
     </message>
