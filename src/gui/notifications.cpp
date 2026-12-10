@@ -3,53 +3,38 @@
 
 #include "notifications.h"
 
-#include "libsync/account.h"
-#include "networkjobs/jsonjob.h"
-
 using namespace OCC;
 
-Notification::Notification() { }
-
-Notification::Notification(const QString &title, const QString &message, const QString &id)
-    : title(title)
-    , message(message)
-    , id(id)
+Notification::Notification(const QString &title, const QString &message, const QIcon &icon, QObject *parent)
+    : QObject(parent)
+    , _title(title)
+    , _message(message)
+    , _icon(icon)
 {
+    Q_ASSERT(!icon.isNull());
 }
 
-bool Notification::operator==(const Notification &other) const
+QString Notification::title() const
 {
-    return id == other.id;
+    return _title;
 }
 
-JsonApiJob *Notification::dismissAllNotifications(const AccountPtr &account, const QSet<Notification> &notifications, QObject *parent)
+QString Notification::message() const
 {
-    QStringList ids;
-    for (const Notification &n : notifications) {
-        ids.append(n.id);
-    }
-
-    return new JsonApiJob(account, account->url(), QStringLiteral("ocs/v2.php/apps/notifications/api/v1/notifications"), "DELETE",
-        QJsonObject{{QStringLiteral("ids"), QJsonArray::fromStringList(ids)}}, {}, parent);
+    return _message;
 }
 
-JsonApiJob *Notification::createNotificationsJob(const AccountPtr &account, QObject *parent)
+QIcon Notification::icon() const
 {
-    return new JsonApiJob(account, QStringLiteral("ocs/v2.php/apps/notifications/api/v1/notifications"), {}, {}, parent);
+    return _icon;
 }
 
-QSet<Notification> Notification::getNotifications(JsonApiJob *job)
+QString Notification::buttonText() const
 {
-    if (job->ocsSuccess()) {
-        const auto data = job->data().value(QLatin1String("ocs")).toObject().value(QLatin1String("data")).toArray();
-        QSet<Notification> notifications;
-        notifications.reserve(data.size());
-        for (const auto &notification : data) {
-            const auto n = notification.toObject();
-            notifications.insert({n.value(QLatin1String("subject")).toString(), n.value(QLatin1String("message")).toString(),
-                n.value(QLatin1String("notification_id")).toString()});
-        }
-        return notifications;
-    }
-    return {};
+    return _buttonText;
+}
+
+void Notification::setButtonText(const QString &buttonText)
+{
+    _buttonText = buttonText;
 }

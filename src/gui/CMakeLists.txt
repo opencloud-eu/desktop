@@ -74,6 +74,7 @@ target_sources(OpenCloudGui PRIVATE
     scheduling/syncscheduler.cpp
     scheduling/etagwatcher.cpp
 
+    notifications/notificationmanager.cpp
     notifications/systemnotification.cpp
     notifications/systemnotificationmanager.cpp
     notifications/systemnotificationbackend.cpp
