@@ -40,9 +40,9 @@ class SyncConnection:
             SyncConnection.ACCOUNT_CONNECTION_CONTAINER.by,
             SyncConnection.ACCOUNT_CONNECTION_CONTAINER.selector,
         )
+
         for connection in connections:
-            # use the active connection
-            if connection.get_attribute("showing") == "true":
+            if connection.is_displayed():
                 return connection
         return None
 

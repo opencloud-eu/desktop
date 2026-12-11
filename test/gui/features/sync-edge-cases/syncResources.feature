@@ -231,7 +231,7 @@ Feature: Syncing files
             """
             test content
             """
-        And the user waits for "1" seconds
+        And the user waits for "2" seconds
         And the user resumes the file sync on the client
         And the user waits for the files to sync
         Then the following files should exist on the file system with the content:

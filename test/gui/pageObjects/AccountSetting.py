@@ -28,7 +28,7 @@ class AccountSetting:
         manage_button = None
         for connection in connections:
             # use the active connection
-            if connection.get_attribute("showing") == "true":
+            if connection.is_displayed():
                 manage_button = connection.find_element(
                     AccountSetting.MANAGE_ACCOUNT_BUTTON.by,
                     AccountSetting.MANAGE_ACCOUNT_BUTTON.selector,
