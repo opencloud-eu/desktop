@@ -239,15 +239,16 @@ def filter_sync_messages(messages):
 
 def filter_messages_for_item(messages, item):
     filtered_messages = []
+    normalized_item = normalize_path(item).rstrip('/')
+    account_path = None
+    if normalized_item.endswith('Personal'):
+        account_path = normalized_item.removesuffix('Personal').rstrip('/')
     for msg in messages:
-        normalized_msg = msg.rstrip('/').rstrip('\\')
-        item = item.rstrip('/').rstrip('\\')
-        if normalized_msg.endswith(item):
+        normalized_msg = normalize_path(msg).rstrip('/')
+        if normalized_msg.endswith(normalized_item) or (
+            account_path is not None and normalized_msg.endswith(account_path)
+        ):
             filtered_messages.append(msg)
-        elif item.endswith('Personal'):
-            account_path = item.rstrip('Personal').rstrip('/').rstrip('\\')
-            if normalized_msg.endswith(account_path):
-                filtered_messages.append(msg)
     return filtered_messages
 
 

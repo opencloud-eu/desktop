@@ -153,13 +153,12 @@ class AccountConnectionWizard:
         ).click()
 
         dir_input_selector = AccountConnectionWizard.get_native_directory_path_edit()
+
         dir_location_input = app().find_element(
-            dir_input_selector.by,
-            dir_input_selector.selector,
+            dir_input_selector.by, dir_input_selector.selector, timeout=get_config('max_timeout')
         )
         dir_location_input.clear()
         dir_location_input.send_keys(sync_path)
-
         choose_button_selector = AccountConnectionWizard.get_native_choose_folder_button()
         app().find_element(
             choose_button_selector.by,

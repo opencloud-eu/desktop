@@ -95,6 +95,22 @@ def is_checked(self):
     raise NotImplementedError("unsupported platform.")
 
 
+def is_displayed(self):
+    if is_windows():
+        return super().is_displayed()
+    if is_linux():
+        return self.get_attribute("showing") == "true"
+    raise NotImplementedError("unsupported platform.")
+
+
+def is_selected(self):
+    if is_windows():
+        return super().is_selected()
+    if is_linux():
+        return self.get_attribute("selected") == "true"
+    raise NotImplementedError("unsupported platform.")
+
+
 def get_native_clipboard_text(self):
     if is_windows():
         clipboard = self.execute_script("windows: getClipboard", {"contentType": "plaintext"})
@@ -220,9 +236,16 @@ def set_implicit_wait(timeout):
     Set the implicit wait time for the current session.
     """
     session_id = app().session_id
-    body = {'ms': timeout * 1000}
-    response = request.post(
-        f'{get_config("webdriver_url")}/session/{session_id}/timeouts/implicit_wait',
-        json.dumps(body),
-    )
+    endpoint = f'{get_config("webdriver_url")}/session/{session_id}/timeouts'
+    timeout_ms = int(timeout * 1000)
+
+    if is_windows():
+        body = {'implicit': timeout_ms}
+    elif is_linux():
+        body = {'ms': timeout_ms}
+        endpoint += '/implicit_wait'
+    else:
+        raise NotImplementedError("Unsupported platform.")
+
+    response = request.post(endpoint, json.dumps(body))
     request.assert_http_status(response, 200, 'Failed to set implicit timeout')
