@@ -517,6 +517,12 @@ FakeMkcolReply::FakeMkcolReply(FileInfo &remoteRootFileInfo, QNetworkAccessManag
 
     QString fileName = getFilePathFromUrl(request.url());
     Q_ASSERT(!fileName.isEmpty());
+    if (remoteRootFileInfo.find(fileName)) {
+        // like a real server: the collection already exists
+        fileInfo = nullptr;
+        QMetaObject::invokeMethod(this, &FakeMkcolReply::respond, Qt::QueuedConnection);
+        return;
+    }
     fileInfo = remoteRootFileInfo.createDir(fileName);
 
     if (!fileInfo) {
@@ -528,6 +534,13 @@ FakeMkcolReply::FakeMkcolReply(FileInfo &remoteRootFileInfo, QNetworkAccessManag
 
 void FakeMkcolReply::respond()
 {
+    if (!fileInfo) {
+        setAttribute(QNetworkRequest::HttpStatusCodeAttribute, 405);
+        setError(ContentOperationNotPermittedError, QStringLiteral("Method Not Allowed"));
+        Q_EMIT metaDataChanged();
+        checkedFinished();
+        return;
+    }
     if (error() == QNetworkReply::NoError) {
         setRawHeader("OC-FileId", fileInfo->fileId);
         setAttribute(QNetworkRequest::HttpStatusCodeAttribute, 201);

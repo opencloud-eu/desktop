@@ -31,6 +31,7 @@ opencloud_add_test(SyncJournalDB)
 opencloud_add_test(SyncFileItem)
 opencloud_add_test(ConcatUrl)
 opencloud_add_test(XmlParse)
+opencloud_add_test(CreateRemoteFolderJob)
 opencloud_add_test(ChecksumValidator)
 opencloud_add_test(ConnectionValidator)
 

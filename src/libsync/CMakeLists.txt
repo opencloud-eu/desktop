@@ -55,6 +55,7 @@ add_library(libsync SHARED
     networkjobs/fetchuserinfojobfactory.cpp
     networkjobs/jsonjob.cpp
     networkjobs/simplenetworkjob.cpp
+    networkjobs/createremotefolderjob.cpp
     networkjobs/resources.cpp
 
     abstractcorejob.cpp
