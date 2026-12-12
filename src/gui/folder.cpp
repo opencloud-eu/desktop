@@ -35,7 +35,7 @@
 
 #include "fonticon.h"
 #include "gui/fonticonmessagebox.h"
-#include "notifications/systemnotificationmanager.h"
+#include "notifications/notificationmanager.h"
 
 
 #include <QDir>
@@ -469,7 +469,7 @@ void Folder::createGuiLog(const QString &filename, LogStatus status, int count,
         }
 
         if (!text.isEmpty()) {
-            ocApp()->systemNotificationManager()->notify({tr("Sync Activity"), text, Resources::FontIcon(u'')});
+            ocApp()->notificationManager()->pushNotification(new Notification(tr("Sync Activity"), text, Resources::FontIcon(u'')));
         }
     }
 }
@@ -1033,7 +1033,7 @@ void Folder::warnOnNewExcludedItem(const SyncJournalFileRecord &record, QStringV
                                             "It will not be synchronized.")
                                              .arg(fi.filePath());
 
-    ocApp()->systemNotificationManager()->notify({tr("»%1« is not synchronized").arg(fi.fileName()), message, Resources::FontIcon(u'')});
+    ocApp()->notificationManager()->pushNotification(new Notification(tr("»%1« is not synchronized").arg(fi.fileName()), message, Resources::FontIcon(u'')));
 }
 
 void Folder::slotWatcherUnreliable(const QString &message)
