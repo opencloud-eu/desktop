@@ -379,6 +379,15 @@ def step(context):
     SyncConnectionWizard.unselect_folders_to_sync(folders, new_sync_connection_wizard=False)
 
 
+@When('the user selects the following folders to sync in "Choose what to sync" window:')
+def step(context):
+    SyncConnection.choose_what_to_sync()
+    folders = []
+    for row in context.table:
+        folders.append(row[0])
+    SyncConnectionWizard.select_folders_to_sync(folders, new_sync_connection_wizard=False)
+
+
 @Then('user "{username}" should have the following sync connections:')
 def step(context, username):
     validate_table_headers(context.table, ['space'])
