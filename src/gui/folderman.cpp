@@ -57,9 +57,8 @@ void TrayOverallStatusResult::addResult(Folder *f)
         lastSyncDone = time;
     }
 
-    auto status = f->isSyncPaused() || NetworkInformation::instance()->isBehindCaptivePortal() || NetworkInformation::instance()->isMetered()
-        ? SyncResult::Paused
-        : f->syncResult().status();
+    // only show paused if syncing is actually paused, a metered connection only pauses it if the user chose so
+    auto status = f->isSyncPaused() || NetworkInformation::instance()->isSyncPausedByNetwork() ? SyncResult::Paused : f->syncResult().status();
     if (status == SyncResult::Undefined) {
         status = SyncResult::Problem;
     }
