@@ -384,7 +384,11 @@ FakePropfindReply::FakePropfindReply(FileInfo &remoteRootFileInfo, QNetworkAcces
     xml.writeStartElement(davUri, "multistatus"_L1);
     auto writeFileResponse = [&](const FileInfo &fileInfo) {
         xml.writeStartElement(davUri, "response"_L1);
-        const auto href = OCC::Utility::concatUrlPath(prefix, QString::fromUtf8(QUrl::toPercentEncoding(fileInfo.absolutePath(), "/"))).path();
+        auto href = OCC::Utility::concatUrlPath(prefix, QString::fromUtf8(QUrl::toPercentEncoding(fileInfo.absolutePath(), "/"))).path();
+        if (fileInfo.isDir) {
+            // like real servers, report collections with a trailing slash
+            href = OCC::Utility::ensureTrailingSlash(href);
+        }
         xml.writeTextElement(davUri, "href"_L1, href);
         xml.writeStartElement(davUri, "propstat"_L1);
         xml.writeStartElement(davUri, "prop"_L1);
