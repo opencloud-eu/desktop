@@ -231,6 +231,15 @@ void PropagateLocalRename::start()
         }
         QString renameError;
         if (!FileSystem::rename(existingFile, targetFile, &renameError)) {
+#ifdef Q_OS_WIN
+            // Windows refuses to rename a directory while a file inside it is open.
+            // Finding that file would mean checking every file in the tree, so only hint at it.
+            // A soft error is retried and is cleared on the next start of the client.
+            if (_item->isDirectory()) {
+                done(SyncFileItem::SoftError, tr("Could not rename »%1« to »%2«, a file inside the folder may be in use").arg(existingFile, targetFile));
+                return;
+            }
+#endif
             done(SyncFileItem::NormalError, renameError);
             return;
         }
