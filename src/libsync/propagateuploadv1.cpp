@@ -129,13 +129,7 @@ void PropagateUploadFileV1::slotPutFinished()
     // the following code only happens after all chunks were uploaded.
 
     // the file id should only be empty for new files up- or downloaded
-    QByteArray fid = job->reply()->rawHeader("OC-FileID");
-    if (!fid.isEmpty()) {
-        if (!_item->_fileId.isEmpty() && _item->_fileId != fid) {
-            qCWarning(lcPropagateUploadV1) << u"File ID changed!" << _item->_fileId << fid;
-        }
-        _item->_fileId = fid;
-    }
+    setFileIdFromUpload(job->reply()->rawHeader("OC-FileID"));
 
     _item->_etag = etag;
     finalize();
