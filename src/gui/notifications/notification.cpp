@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // SPDX-FileCopyrightText: 2025 Hannah von Reth <h.vonreth@opencloud.eu>
 
-#include "notifications.h"
+#include "gui/notifications/notification.h"
 
 using namespace OCC;
 
