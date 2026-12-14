@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "gui/notifications.h"
+#include "gui/notifications/notification.h"
 #include "libsync/accountfwd.h"
 
 #include <QHash>

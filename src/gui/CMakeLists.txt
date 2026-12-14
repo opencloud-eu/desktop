@@ -49,7 +49,6 @@ target_sources(OpenCloudGui PRIVATE
     logbrowser.cpp
     fonticonmessagebox.cpp
     networkinformation.cpp
-    notifications.cpp
     openfilemanager.cpp
     protocolwidget.cpp
     protocolitem.cpp
@@ -74,6 +73,7 @@ target_sources(OpenCloudGui PRIVATE
     scheduling/syncscheduler.cpp
     scheduling/etagwatcher.cpp
 
+    notifications/notification.cpp
     notifications/notificationmanager.cpp
     notifications/systemnotification.cpp
     notifications/systemnotificationmanager.cpp
@@ -119,7 +119,7 @@ ecm_add_qml_module(OpenCloudGui
 )
 # QTBUG-93443: the generated type registration includes the headers by their file name
 set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/opencloudgui_qmltyperegistrations.cpp
-    PROPERTIES INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/creds;${CMAKE_CURRENT_SOURCE_DIR}/spaces"
+    PROPERTIES INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/creds;${CMAKE_CURRENT_SOURCE_DIR}/notifications;${CMAKE_CURRENT_SOURCE_DIR}/spaces"
 )
 
 generate_export_header(OpenCloudGui
