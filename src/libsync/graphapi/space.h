@@ -80,6 +80,8 @@ namespace GraphApi {
 
         QUrl webdavUrl() const;
 
+        static bool isShareJail(const QString &spaceId);
+
     Q_SIGNALS:
         void imageChanged();
 

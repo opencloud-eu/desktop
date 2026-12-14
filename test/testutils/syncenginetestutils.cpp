@@ -892,7 +892,7 @@ FakeFolder::FakeFolder(const FileInfo &fileTemplate, OCC::Vfs::Mode vfsMode, boo
 
 FakeFolder::~FakeFolder() { }
 
-void FakeFolder::switchToVfs(QSharedPointer<OCC::Vfs> vfs)
+void FakeFolder::switchToVfs(QSharedPointer<OCC::Vfs> vfs, const QString &spaceId)
 {
     auto opts = _syncEngine->syncOptions();
 
@@ -902,7 +902,7 @@ void FakeFolder::switchToVfs(QSharedPointer<OCC::Vfs> vfs)
     opts._vfs = vfs;
     _syncEngine->setSyncOptions(opts);
 
-    OCC::VfsSetupParams vfsParams(account(), OCC::TestUtils::dummyDavUrl(), QString(), u"DisplayName"_s, &syncEngine());
+    OCC::VfsSetupParams vfsParams(account(), OCC::TestUtils::dummyDavUrl(), spaceId, u"DisplayName"_s, &syncEngine());
     vfsParams.journal = _journalDb.get();
     vfsParams.providerName = "OC-TEST"_L1;
     vfsParams.providerDisplayName = "OC-TEST"_L1;

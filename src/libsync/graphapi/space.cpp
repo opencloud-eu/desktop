@@ -136,3 +136,8 @@ QUrl Space::webdavUrl() const
 {
     return QUrl(_drive.getRoot().getWebDavUrl());
 }
+
+bool Space::isShareJail(const QString &spaceId)
+{
+    return spaceId.section(QLatin1Char('!'), 0, 0) == sharesIdC;
+}

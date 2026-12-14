@@ -12,6 +12,7 @@
 
 using namespace OCC;
 using namespace std::chrono_literals;
+using namespace Qt::Literals::StringLiterals;
 
 namespace {
 
@@ -37,6 +38,8 @@ public:
     int unknownUploadStatus = 404;
     // when false, the final response lacks ETag and OC-Perm, so the client has to PROPFIND the file (opencloud-eu/desktop#1165)
     bool sendFinalHeaders = true;
+    // when set, the final response reports this file id instead of the one of the remote file
+    QByteArray finalFileId;
     // remote path -> status for failing PROPFINDs on that path
     QHash<QString, int> propfindErrors;
 
@@ -139,7 +142,7 @@ private:
                 // like the server, report the etag, file id and permissions with the last chunk
                 headers.append("OC-ETag", fi->etag.toUtf8());
                 headers.append("ETag", fi->etag.toUtf8());
-                headers.append("OC-FileID", fi->fileId);
+                headers.append("OC-FileID", finalFileId.isEmpty() ? fi->fileId : finalFileId);
                 headers.append("OC-Perm", "WDNVCKR");
             }
         }
@@ -353,6 +356,39 @@ private Q_SLOTS:
                 QTest::addRow("size %llu, %d", size, status) << size << status;
             }
         }
+    }
+
+    void testUploadKeepsKnownFileId_data()
+    {
+        QTest::addColumn<QString>("spaceId");
+        QTest::addColumn<bool>("keepsFileId");
+        QTest::newRow("share jail") << u"a0ca6a90-a365-4782-871e-d44447bbc668$a0ca6a90-a365-4782-871e-d44447bbc668!a0ca6a90-a365-4782-871e-d44447bbc668"_s
+                                    << true;
+        QTest::newRow("space") << u"storage-users-1$space-id!space-id"_s << false;
+    }
+
+    // In the share jail, the upload of a file shared on its own reports the id of the resource in the sharer's space,
+    // while PROPFIND reports the id in the share jail (opencloud-eu/opencloud#4055).
+    void testUploadKeepsKnownFileId()
+    {
+        QFETCH(QString, spaceId);
+        QFETCH(bool, keepsFileId);
+
+        FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12());
+        fakeFolder.switchToVfs(QSharedPointer<Vfs>(VfsPluginManager::instance().createVfsFromPlugin(Vfs::Mode::Off).release()), spaceId);
+        FakeTusServer server(fakeFolder);
+        QVERIFY(fakeFolder.syncOnce());
+        const QByteArray fileId = fakeFolder.syncJournal().getFileRecord(QStringLiteral("A/a1")).fileId();
+        QVERIFY(!fileId.isEmpty());
+        server.finalFileId = "uploadId";
+
+        fakeFolder.localModifier().setContents(QStringLiteral("A/a1"), tusFileSize, 'U');
+        fakeFolder.localModifier().insert(tusFile(), tusFileSize, 'T');
+        QVERIFY(fakeFolder.applyLocalModificationsWithoutSync());
+        QVERIFY(fakeFolder.syncOnce());
+        QVERIFY(server.requests.contains("POST"));
+        QCOMPARE(fakeFolder.syncJournal().getFileRecord(QStringLiteral("A/a1")).fileId(), keepsFileId ? fileId : QByteArray("uploadId"));
+        QCOMPARE(fakeFolder.syncJournal().getFileRecord(tusFile()).fileId(), QByteArray("uploadId"));
     }
 
     // The final upload response lacks ETag or OC-Perm, the client asks for them with a PROPFIND

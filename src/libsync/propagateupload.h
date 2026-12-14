@@ -184,6 +184,7 @@ public:
     virtual void doStartUpload() = 0;
 
     void finalize();
+    void setFileIdFromUpload(const QByteArray &fileId);
     void abortWithError(SyncFileItem::Status status, const QString &error);
 
     /***
