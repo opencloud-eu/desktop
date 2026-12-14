@@ -565,7 +565,7 @@ public:
     FakeFolder(const FileInfo &fileTemplate, OCC::Vfs::Mode vfsMode = OCC::Vfs::Mode::Off, bool filesAreDehydrated = false);
     ~FakeFolder();
 
-    void switchToVfs(QSharedPointer<OCC::Vfs> vfs);
+    void switchToVfs(QSharedPointer<OCC::Vfs> vfs, const QString &spaceId = {});
 
     OCC::AccountPtr account() const { return _accountState->account(); }
     OCC::SyncEngine &syncEngine() const { return *_syncEngine; }

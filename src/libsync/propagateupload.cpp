@@ -15,6 +15,7 @@
 #include "common/syncjournalfilerecord.h"
 #include "common/utility.h"
 
+#include "libsync/graphapi/space.h"
 #include "libsync/theme.h"
 
 #include <QDir>
@@ -510,6 +511,25 @@ QMap<QByteArray, QByteArray> PropagateUploadFileCommon::headers()
     }
 
     return headers;
+}
+
+void PropagateUploadFileCommon::setFileIdFromUpload(const QByteArray &fileId)
+{
+    if (fileId.isEmpty() || _item->_fileId == fileId) {
+        return;
+    }
+    // In the share jail, the upload response reports the id of the resource in the sharer's space instead of the one in the share jail
+    // (opencloud-eu/opencloud#4055), keep the known id of an existing file there.
+    if (!_item->_fileId.isEmpty() && _item->instruction() == CSYNC_INSTRUCTION_SYNC
+        && GraphApi::Space::isShareJail(propagator()->syncOptions()._vfs->params().spaceId())) {
+        qCWarning(lcPropagateUpload) << u"The server returned a different file id for an existing file in the share jail, keeping" << _item->_fileId
+                                     << u"instead of" << fileId;
+        return;
+    }
+    if (!_item->_fileId.isEmpty()) {
+        qCWarning(lcPropagateUpload) << u"File ID changed!" << _item->_fileId << fileId;
+    }
+    _item->_fileId = fileId;
 }
 
 void PropagateUploadFileCommon::finalize()

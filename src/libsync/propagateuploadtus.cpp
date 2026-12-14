@@ -297,12 +297,7 @@ void PropagateUploadFileTUS::finalize(const QString &etag, const QByteArray &fil
 {
     OC_ASSERT(_finished);
     _item->_etag = etag;
-    if (!fileId.isEmpty()) {
-        if (!_item->_fileId.isEmpty() && _item->_fileId != fileId) {
-            qCWarning(lcPropagateUploadTUS) << u"File ID changed!" << _item->_fileId << fileId;
-        }
-        _item->_fileId = fileId;
-    }
+    setFileIdFromUpload(fileId);
     propagator()->_activeJobList.removeOne(this);
     PropagateUploadFileCommon::finalize();
 }
