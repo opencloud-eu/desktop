@@ -482,6 +482,7 @@ def step(context, filename, filesize):
 )
 def step(context, username, resource):
     resource_path = get_resource_path(resource, username)
+    context.previous_clipboard_content = FileExplorer.get_clipboard_content()
     FileExplorer.copy_private_link(resource_path)
 
 
@@ -494,20 +495,27 @@ def step(context, username, resource):
 def step(context, resource, username):
     resource_path = get_resource_path(resource, username)
     expected_menus = [row['menu'] for row in table_hashes(context.table)]
-    actual_menus = FileExplorer.get_file_context_menus(resource_path)
+    result, actual_menus = FileExplorer.wait_for_context_menu_items(resource_path, expected_menus)
 
-    for item in expected_menus:
-        with ensure(f'Menu item "{item}" not found in the actual list: {actual_menus}'):
-            (item in actual_menus).should.be.true
+    with ensure(
+        f'Expected menu items were not available. '
+        f'Expected: {expected_menus}. Actual: {actual_menus}'
+    ):
+        result.should.be.true
 
 
 @Then('the private link should be copied to the clipboard')
 def step(context):
-    clipboard_content = FileExplorer.get_clipboard_content()
     base_url = get_config('localBackendUrl').rstrip("/")
     link_pattern = rf'^{re.escape(base_url)}/f/[0-9A-Fa-f-%\$]+$'
+    previous = context.previous_clipboard_content
+    result, clipboard_content, last_error = FileExplorer.wait_for_new_clipboard_text(
+        previous, link_pattern
+    )
 
     with ensure(
-        f'Clipboard content "{clipboard_content}" does not match the private link pattern "{link_pattern}"'
+        f'Clipboard content "{clipboard_content}" is not a new private link '
+        f'(pattern "{link_pattern}", previous value "{previous}", '
+        f'last clipboard error: {last_error})'
     ):
-        (re.fullmatch(link_pattern, clipboard_content)).should_not.be.none
+        result.should.be.true
