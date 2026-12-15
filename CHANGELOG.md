@@ -14,6 +14,10 @@
 - CmdOptions: Always load the system excludes [[#1301](https://github.com/opencloud-eu/desktop/pull/1301)]
 - CmdOptions: Use correct user input for upload limit [[#1299](https://github.com/opencloud-eu/desktop/pull/1299)]
 
+### 📦️ Dependencies
+
+- ci: use the 6.0 craft cache with Qt 6.12.1 [[#1341](https://github.com/opencloud-eu/desktop/pull/1341)]
+
 ## [5.0.0](https://github.com/opencloud-eu/desktop/releases/tag/v5.0.0) - 2026-12-02
 
 ### ❤️ Thanks to all contributors! ❤️
