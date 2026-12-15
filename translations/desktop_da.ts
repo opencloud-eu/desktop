@@ -2171,39 +2171,39 @@ Angiver du logindstillinger på kommandolinjen, har de forrang.</translation>
 <context>
     <name>OCC::PropagateUploadFileCommon</name>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="232"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="233"/>
         <source>File Removed</source>
         <translation>Fil fjernet</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="101"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="102"/>
         <source>Local file changed during sync. It will be resumed.</source>
         <translation>Den lokale fil blev ændret under synkroniseringen. Synkroniseringen genoptages.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="119"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="120"/>
         <source>The file »%1« cannot be uploaded because another file with the same name, differing only in case, exists</source>
         <translation>Filen »%1« kan ikke uploades, da en anden fil har samme navn med en anden brug af store og små bogstaver</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="170"/>
-        <location filename="../src/libsync/propagateupload.cpp" line="201"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="171"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="202"/>
         <source>The file »%1« is currently in use</source>
         <translation>Filen »%1« er i brug</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="540"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="560"/>
         <source>The server did not provide the file permissions</source>
         <translation>Serveren angav ikke filens tilladelser</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="548"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="568"/>
         <source>Error updating metadata: %1</source>
         <translation>Fejl ved opdatering af metadata: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="130"/>
-        <location filename="../src/libsync/propagateupload.cpp" line="448"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="131"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="449"/>
         <source>Upload of %1 exceeds the quota for the folder</source>
         <translation>Upload af %1 overskrider mappens lagerkvote</translation>
     </message>

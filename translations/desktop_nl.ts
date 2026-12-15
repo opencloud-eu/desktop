@@ -2170,39 +2170,39 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::PropagateUploadFileCommon</name>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="232"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="233"/>
         <source>File Removed</source>
         <translation>Bestand verwijderd</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="101"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="102"/>
         <source>Local file changed during sync. It will be resumed.</source>
         <translation>Lokale bestand is gewijzigd tijdens synchronisatie. Het zal worden hervat.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="119"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="120"/>
         <source>The file »%1« cannot be uploaded because another file with the same name, differing only in case, exists</source>
         <translation>Het bestand &quot;%1&quot; kan niet worden geüpload omdat er een ander bestand met dezelfde naam en andere hoofdletters bestaat</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="170"/>
-        <location filename="../src/libsync/propagateupload.cpp" line="201"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="171"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="202"/>
         <source>The file »%1« is currently in use</source>
         <translation>Het bestand &quot;%1&quot; is momenteel in gebruik</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="540"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="560"/>
         <source>The server did not provide the file permissions</source>
         <translation>De server heeft de bestandsrechten niet verstrekt.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="548"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="568"/>
         <source>Error updating metadata: %1</source>
         <translation>Fout bij bijwerken metagegevens: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="130"/>
-        <location filename="../src/libsync/propagateupload.cpp" line="448"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="131"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="449"/>
         <source>Upload of %1 exceeds the quota for the folder</source>
         <translation>De upload van %1 overschrijdt de limiet voor de map</translation>
     </message>
