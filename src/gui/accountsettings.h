@@ -6,7 +6,6 @@
 #include "gui/opencloudguilib.h"
 
 #include "folder.h"
-#include "gui/notifications.h"
 #include "gui/qmlutils.h"
 #include "progressdispatcher.h"
 
@@ -44,7 +43,6 @@ class OPENCLOUD_GUI_EXPORT AccountSettings : public QWidget
     Q_PROPERTY(uint64_t syncedSpaces READ syncedSpaces NOTIFY syncedSpacesChanged)
     Q_PROPERTY(QString connectionLabel READ connectionLabel NOTIFY connectionLabelChanged)
     Q_PROPERTY(QChar accountStateIconGlype READ accountStateIconGlype NOTIFY connectionLabelChanged)
-    Q_PROPERTY(QSet<Notification> notifications READ notifications NOTIFY notificationsChanged)
     OC_DECLARE_WIDGET_FOCUS
     QML_ELEMENT
     QML_UNCREATABLE("C++ only")
@@ -69,14 +67,11 @@ public:
     QString connectionLabel();
     QChar accountStateIconGlype();
 
-    const QSet<Notification> &notifications() const;
-
 Q_SIGNALS:
     void showIssuesList();
     void unsyncedSpacesChanged();
     void syncedSpacesChanged();
     void connectionLabelChanged();
-    void notificationsChanged();
 
 public Q_SLOTS:
     void slotAccountStateChanged();
@@ -91,7 +86,6 @@ protected Q_SLOTS:
     void slotFolderWizardAccepted();
     void slotDeleteAccount();
     void slotToggleSignInState();
-    void markNotificationsRead();
 
 private:
     void showConnectionLabel(const QString &message, SyncResult::Status status, QStringList errors = {});
@@ -111,8 +105,6 @@ private:
     uint64_t _unsyncedSpaces = 0;
     QString _connectionLabel;
     QChar _accountStateIconGlype;
-
-    QSet<Notification> _notifications;
 
     QPointer<QWidget> _updateUrlDialog;
 };

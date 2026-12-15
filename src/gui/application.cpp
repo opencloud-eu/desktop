@@ -17,8 +17,7 @@
 #include "gui/fetchserversettings.h"
 #include "gui/folderwizard/folderwizard.h"
 #include "gui/newwizard/setupwizardcontroller.h"
-#include "gui/notifications/systemnotification.h"
-#include "gui/notifications/systemnotificationmanager.h"
+#include "gui/notifications/notificationmanager.h"
 #include "gui/qmlutils.h"
 #include "gui/systray.h"
 #include "libsync/graphapi/spacesmanager.h"
@@ -106,7 +105,7 @@ Application::Application(const QString &displayLanguage, bool debugMode)
         _instance = this;
         _settingsDialog = new SettingsDialog();
         _systray = new Systray(this);
-        _systemNotificationManager = new SystemNotificationManager(this);
+        _notificationManager = new NotificationManager(this);
     }
     qCInfo(lcApplication) << u"Plugin search paths:" << qApp->libraryPaths();
 
@@ -132,13 +131,6 @@ Application::Application(const QString &displayLanguage, bool debugMode)
     for (const auto &ai : AccountManager::instance()->accounts()) {
         slotAccountStateAdded(ai);
     }
-    connect(_systemNotificationManager, &SystemNotificationManager::unknownNotificationClicked, this, &Application::showSettings);
-    connect(
-        _systemNotificationManager, &SystemNotificationManager::notificationFinished, this, [this](SystemNotification *, SystemNotification::Result result) {
-            if (result == SystemNotification::Result::Clicked) {
-                showSettings();
-            }
-        });
 
 #ifdef WITH_AUTO_UPDATER
     // Update checks
@@ -175,12 +167,12 @@ void Application::slotAccountStateAdded(AccountStatePtr accountState) const
 {
     connect(accountState->account().data(), &Account::serverVersionChanged, ocApp(), [account = accountState->account().data()] {
         if (account->serverSupportLevel() != Account::ServerSupportLevel::Supported) {
-            ocApp()->systemNotificationManager()->notify({tr("Unsupported Server Version"),
+            ocApp()->notificationManager()->pushNotification(new Notification(tr("Unsupported Server Version"),
                 tr("The server on account »%1« runs an unsupported version %2. "
                    "Using this client with unsupported server versions is untested and "
                    "potentially dangerous. Proceed at your own risk.")
                     .arg(account->displayNameWithHost(), account->capabilities().status().versionString()),
-                Resources::FontIcon(u'')});
+                Resources::FontIcon(u'')));
         }
     });
 
@@ -269,9 +261,9 @@ void Application::showAbout()
     }
 }
 
-SystemNotificationManager *Application::systemNotificationManager() const
+NotificationManager *Application::notificationManager() const
 {
-    return _systemNotificationManager;
+    return _notificationManager;
 }
 
 void Application::runNewAccountWizard()

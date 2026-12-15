@@ -4,7 +4,7 @@
 #include "gui/updatenotifier.h"
 
 #include "gui/application.h"
-#include "gui/notifications/systemnotificationmanager.h"
+#include "gui/notifications/notificationmanager.h"
 
 #include "resources/fonticon.h"
 
@@ -48,20 +48,14 @@ void UpdateNotifier::checkForUpdates(const AccountPtr &account)
                                 const auto currentVersion = data.value("current_version"_L1).toString();
                                 const auto url = QUrl(data.value("url"_L1).toString());
                                 if (version() < QVersionNumber::fromString(currentVersion)) {
-                                    auto notification = SystemNotificationRequest{tr("Update available"),
+                                    auto *notification = new Notification(tr("Update available"),
                                         tr("A new version %1 is available. You are using version %2.",
                                             "The first placeholder is the new version, the second one the current version")
                                             .arg(currentVersion, version().toString()),
-                                        Resources::FontIcon(u'')};
-
-                                    const QString buttonText = tr("Open Download Page");
-                                    notification.setButtons({buttonText});
-                                    auto *sysNotification = ocApp()->systemNotificationManager()->notify(std::move(notification));
-                                    connect(sysNotification, &SystemNotification::buttonClicked, this, [buttonText, url](const QString &button) {
-                                        if (button == buttonText) {
-                                            QDesktopServices::openUrl(url);
-                                        }
-                                    });
+                                        Resources::FontIcon(u''));
+                                    notification->setButtonText(tr("Open Download Page"));
+                                    connect(notification, &Notification::clicked, this, [url] { QDesktopServices::openUrl(url); });
+                                    ocApp()->notificationManager()->pushNotification(notification);
                                 }
                             }
                         } else {
