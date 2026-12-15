@@ -54,7 +54,7 @@ const AppProvider::Provider &AppProvider::app(const QMimeType &mimeType) const
 const AppProvider::Provider &AppProvider::app(const QString &localPath) const
 {
     QMimeDatabase db;
-    auto mimeType = db.mimeTypeForFile(localPath);
+    auto mimeType = db.mimeTypeForFile(localPath, QMimeDatabase::MatchExtension);
     return app(mimeType);
 }
 
