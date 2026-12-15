@@ -23,6 +23,7 @@ add_custom_command(
 
 opencloud_add_test(JHash)
 opencloud_add_test(Jwt)
+opencloud_add_test(AppProvider)
 
 opencloud_add_test(OwncloudPropagator)
 opencloud_add_test(ClassifyError)
