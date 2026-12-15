@@ -2174,39 +2174,39 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::PropagateUploadFileCommon</name>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="232"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="233"/>
         <source>File Removed</source>
         <translation>파일 제거됨</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="101"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="102"/>
         <source>Local file changed during sync. It will be resumed.</source>
         <translation>동기화 중 로컬 파일이 변경되었습니다. 다시 시작됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="119"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="120"/>
         <source>The file »%1« cannot be uploaded because another file with the same name, differing only in case, exists</source>
         <translation>대소문자만 다른 같은 이름의 파일이 존재하여 파일 »%1«을(를) 업로드할 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="170"/>
-        <location filename="../src/libsync/propagateupload.cpp" line="201"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="171"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="202"/>
         <source>The file »%1« is currently in use</source>
         <translation>파일 »%1«이(가) 현재 사용 중입니다</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="540"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="560"/>
         <source>The server did not provide the file permissions</source>
         <translation>서버에서 파일 권한을 제공하지 않았습니다</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="548"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="568"/>
         <source>Error updating metadata: %1</source>
         <translation>메타데이터 업데이트 오류: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="130"/>
-        <location filename="../src/libsync/propagateupload.cpp" line="448"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="131"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="449"/>
         <source>Upload of %1 exceeds the quota for the folder</source>
         <translation>%1의 업로드가 폴더의 할당량을 초과합니다</translation>
     </message>

@@ -2171,39 +2171,39 @@ Beachten Sie, dass die Verwendung von Protokollierungsoptionen in der Befehlszei
 <context>
     <name>OCC::PropagateUploadFileCommon</name>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="232"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="233"/>
         <source>File Removed</source>
         <translation>Datei entfernt</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="101"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="102"/>
         <source>Local file changed during sync. It will be resumed.</source>
         <translation>Die lokale Datei wurde während der Synchronisierung geändert. Die Synchronisierung wird fortgesetzt.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="119"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="120"/>
         <source>The file »%1« cannot be uploaded because another file with the same name, differing only in case, exists</source>
         <translation>Datei »%1« kann nicht hochgeladen werden, da eine andere Datei mit demselben Namen, die sich nur in der Groß-Klein-Schreibweise unterscheidet, existiert</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="170"/>
-        <location filename="../src/libsync/propagateupload.cpp" line="201"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="171"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="202"/>
         <source>The file »%1« is currently in use</source>
         <translation>Die Datei »%1« ist aktuell in Benutzung</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="540"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="560"/>
         <source>The server did not provide the file permissions</source>
         <translation>Der Server hat keine Dateiberechtigungen bereitgestellt.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="548"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="568"/>
         <source>Error updating metadata: %1</source>
         <translation>Fehler beim Aktualisieren der Metadaten: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/propagateupload.cpp" line="130"/>
-        <location filename="../src/libsync/propagateupload.cpp" line="448"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="131"/>
+        <location filename="../src/libsync/propagateupload.cpp" line="449"/>
         <source>Upload of %1 exceeds the quota for the folder</source>
         <translation>Der Upload von %1 überschreitet die Quota für den Ordner.</translation>
     </message>
