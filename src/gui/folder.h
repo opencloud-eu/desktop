@@ -216,8 +216,8 @@ public:
 
 Q_SIGNALS:
     void syncStateChange();
-    void syncFinished(const SyncResult &result);
-    void syncPausedChanged(Folder *, bool paused);
+    void syncFinished(const OCC::SyncResult &result);
+    void syncPausedChanged(OCC::Folder *, bool paused);
     void canSyncChanged();
     void spaceChanged();
     void isReadyChanged();

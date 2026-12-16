@@ -123,12 +123,13 @@ Q_SIGNALS:
     /**
      * Emitted when the job is fully finished
      */
-    void finished(SyncFileItem::Status);
+    void finished(OCC::SyncFileItem::Status);
 
     /**
      * Emitted when the abort is fully finished
      */
-    void abortFinished(SyncFileItem::Status status = SyncFileItem::NormalError);
+    void abortFinished(OCC::SyncFileItem::Status status = SyncFileItem::NormalError);
+
 protected:
     OwncloudPropagator *propagator() const;
 
@@ -545,14 +546,14 @@ private Q_SLOTS:
     void scheduleNextJobImpl();
 
 Q_SIGNALS:
-    void newItem(const SyncFileItemPtr &);
-    void itemCompleted(const SyncFileItemPtr &);
-    void progress(const SyncFileItem &, qint64 bytes);
-    void updateFileTotal(const SyncFileItem &, qint64 newSize);
+    void newItem(const OCC::SyncFileItemPtr &);
+    void itemCompleted(const OCC::SyncFileItemPtr &);
+    void progress(const OCC::SyncFileItem &, qint64 bytes);
+    void updateFileTotal(const OCC::SyncFileItem &, qint64 newSize);
     void finished(bool success);
 
     /** Emitted when propagation has problems with a locked file. */
-    void seenLockedFile(const QString &fileName, FileSystem::LockMode mode);
+    void seenLockedFile(const QString &fileName, OCC::FileSystem::LockMode mode);
 
     void insufficientLocalStorage();
     void insufficientRemoteStorage();

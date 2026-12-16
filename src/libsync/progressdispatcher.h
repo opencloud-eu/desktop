@@ -289,22 +289,22 @@ Q_SIGNALS:
       @param[out]  progress   A struct with all progress info.
 
      */
-    void progressInfo(Folder *folder, const ProgressInfo &progress);
+    void progressInfo(OCC::Folder *folder, const OCC::ProgressInfo &progress);
     /**
      * @brief: the item was completed by a job
      */
-    void itemCompleted(Folder *folder, const SyncFileItemPtr &item);
+    void itemCompleted(OCC::Folder *folder, const OCC::SyncFileItemPtr &item);
 
     /**
      * @brief A new folder-wide sync error was seen.
      */
-    void syncError(Folder *folder, const QString &message, ErrorCategory category);
+    void syncError(OCC::Folder *folder, const QString &message, OCC::ErrorCategoryPrivate::ErrorCategory category);
 
 
     /**
      * @brief Emitted for a folder when a sync is done, listing all pending conflicts
      */
-    void folderConflicts(Folder *folder, const QStringList &conflictPaths);
+    void folderConflicts(OCC::Folder *folder, const QStringList &conflictPaths);
 
 private:
     ProgressDispatcher(QObject *parent = nullptr);

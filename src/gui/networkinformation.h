@@ -36,7 +36,7 @@ public:
 
 Q_SIGNALS:
     void isMeteredChanged(bool isMetered);
-    void reachabilityChanged(NetworkInformation::Reachability reachability);
+    void reachabilityChanged(OCC::NetworkInformation::Reachability reachability);
     void isBehindCaptivePortalChanged(bool state);
 
 private Q_SLOTS:

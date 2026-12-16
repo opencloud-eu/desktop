@@ -115,7 +115,7 @@ private:
     void setState(State state);
 
 Q_SIGNALS:
-    void stateChanged(State state);
+    void stateChanged(OCC::AccountState::State state);
     void isConnectedChanged();
     void isSettingUpChanged();
 

@@ -33,7 +33,7 @@ public Q_SLOTS:
     void slotAddSilentlyExcluded(const QString &folderPath);
 
 Q_SIGNALS:
-    void fileStatusChanged(const QString &systemFileName, SyncFileStatus fileStatus);
+    void fileStatusChanged(const QString &systemFileName, OCC::SyncFileStatus fileStatus);
 
 private Q_SLOTS:
     void slotAboutToPropagate(const SyncFileItemSet &items);

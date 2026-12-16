@@ -33,7 +33,7 @@ public Q_SLOTS:
 Q_SIGNALS:
     void accepted();
     void rejected();
-    void finished(Result result);
+    void finished(OCC::AccountModalWidget::Result result);
 
 private:
     Ui::AccountModalWidget *ui;

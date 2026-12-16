@@ -189,7 +189,7 @@ Q_SIGNALS:
     void credentialsAsked();
 
     // e.g. when the approved SSL certificates changed
-    void wantsAccountSaved(Account *acc);
+    void wantsAccountSaved(OCC::Account *acc);
 
     void serverVersionChanged();
     void capabilitiesChanged();

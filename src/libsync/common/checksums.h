@@ -108,7 +108,7 @@ public:
     static QByteArray computeNowOnFile(const QString &filePath, CheckSums::Algorithm checksumType);
 
 Q_SIGNALS:
-    void done(CheckSums::Algorithm checksumType, const QByteArray &checksum);
+    void done(OCC::CheckSums::Algorithm checksumType, const QByteArray &checksum);
 
 private Q_SLOTS:
     void slotCalculationDone();
@@ -152,7 +152,7 @@ public:
     void start(std::unique_ptr<QIODevice> device, const QByteArray &checksumHeader);
 
 Q_SIGNALS:
-    void validated(CheckSums::Algorithm checksumType, const QByteArray &checksum);
+    void validated(OCC::CheckSums::Algorithm checksumType, const QByteArray &checksum);
     void validationFailed(const QString &errMsg);
 
 private Q_SLOTS:
