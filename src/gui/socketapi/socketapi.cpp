@@ -45,10 +45,6 @@
 
 #include <QClipboard>
 
-#ifdef Q_OS_MAC
-#include <CoreFoundation/CoreFoundation.h>
-#endif
-
 
 // This is the version that is returned when the client asks for the VERSION.
 // The first number should be changed if there is an incompatible change that breaks old clients.
@@ -125,24 +121,20 @@ SocketApi::SocketApi(QObject *parent)
     _socketPath = Utility::socketApiSocketPath();
 
     // Remove any old socket that might be lying around:
-    SocketApiServer::removeServer(_socketPath);
+    QLocalServer::removeServer(_socketPath);
 
     // Create the socket path:
-    if (!Utility::isMac()) {
-        // Not on macOS: there the directory is there, and created for us by the sandboxing
-        // environment, because we belong to an App Group.
-        QFileInfo info(_socketPath);
-        if (!info.dir().exists()) {
-            bool result = info.dir().mkpath(QStringLiteral("."));
-            qCDebug(lcSocketApi) << u"creating" << info.dir().path() << result;
-            if (result) {
-                QFile::setPermissions(_socketPath, QFile::Permissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
-            }
+    QFileInfo info(_socketPath);
+    if (!info.dir().exists()) {
+        bool result = info.dir().mkpath(QStringLiteral("."));
+        qCDebug(lcSocketApi) << u"creating" << info.dir().path() << result;
+        if (result) {
+            QFile::setPermissions(_socketPath, QFile::Permissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
         }
     }
 
     // Wire up the server instance to us, so we can accept new connections:
-    connect(&_localServer, &SocketApiServer::newConnection, this, &SocketApi::slotNewConnection);
+    connect(&_localServer, &QLocalServer::newConnection, this, &SocketApi::slotNewConnection);
 
     connect(AccountManager::instance(), &AccountManager::accountRemoved, this, [this](const auto &accountState) {
         if (_registeredAccounts.contains(accountState->account())) {
@@ -168,31 +160,24 @@ void SocketApi::startShellIntegration()
     } else {
         qCWarning(lcSocketApi) << u"can't start server" << _socketPath;
     }
-
-    // Now we're ready to start the native shell integration:
-    Utility::startShellIntegration();
 }
 
 void SocketApi::slotNewConnection()
 {
-    // Note that on macOS this is not actually a line-based QIODevice, it's a SocketApiSocket which is our
-    // custom message based macOS IPC.
-    SocketApiSocket *socket = _localServer.nextPendingConnection();
+    QLocalSocket *socket = _localServer.nextPendingConnection();
 
     if (!socket) {
         return;
     }
     qCInfo(lcSocketApi) << u"New connection" << socket;
-    connect(socket, &SocketApiSocket::readyRead, this, &SocketApi::slotReadSocket);
-    connect(socket, &SocketApiSocket::disconnected, this, [socket] {
+    connect(socket, &QLocalSocket::readyRead, this, &SocketApi::slotReadSocket);
+    connect(socket, &QLocalSocket::disconnected, this, [socket] {
         qCInfo(lcSocketApi) << u"Lost connection " << socket;
         // will trigger destroyed in the next execution of the main loop
         // a direct removal can cause issues when iterating on _listeners
         socket->deleteLater();
     });
-    connect(socket, &SocketApiSocket::destroyed, this, [socket, this] {
-        _listeners.remove(socket);
-    });
+    connect(socket, &QLocalSocket::destroyed, this, [socket, this] { _listeners.remove(socket); });
     OC_ASSERT(socket->readAll().isEmpty());
 
     auto listener = QSharedPointer<SocketListener>::create(socket);
@@ -212,7 +197,7 @@ void SocketApi::slotNewConnection()
 
 void SocketApi::slotReadSocket()
 {
-    SocketApiSocket *socket = qobject_cast<SocketApiSocket *>(sender());
+    QLocalSocket *socket = qobject_cast<QLocalSocket *>(sender());
     OC_ENFORCE(socket);
 
     // Find the SocketListener
