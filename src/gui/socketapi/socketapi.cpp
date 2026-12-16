@@ -238,9 +238,9 @@ void SocketApi::slotReadSocket()
             if (command.startsWith(QLatin1String("ASYNC_"))) {
                 functionWithArguments += command.toUtf8() + QByteArrayLiteral("(QSharedPointer<SocketApiJob>)");
             } else if (command.startsWith(QLatin1String("V2/"))) {
-                functionWithArguments += QByteArrayLiteral("V2_") + command.mid(3).toUtf8() + QByteArrayLiteral("(QSharedPointer<SocketApiJobV2>)");
+                functionWithArguments += QByteArrayLiteral("V2_") + command.mid(3).toUtf8() + QByteArrayLiteral("(QSharedPointer<OCC::SocketApiJobV2>)");
             } else {
-                functionWithArguments += command.toUtf8() + QByteArrayLiteral("(QString,SocketListener*)");
+                functionWithArguments += command.toUtf8() + QByteArrayLiteral("(QString,OCC::SocketListener*)");
             }
             Q_ASSERT(staticMetaObject.normalizedSignature(functionWithArguments.constData()) == functionWithArguments);
             const auto out = staticMetaObject.indexOfMethod(functionWithArguments.constData());
