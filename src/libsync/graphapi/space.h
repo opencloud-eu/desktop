@@ -10,7 +10,7 @@
 #include <OAIDrive.h>
 
 #include <QIcon>
-#include <QtQmlIntegration>
+#include <QtQmlIntegration/qqmlintegration.h>
 
 namespace OCC {
 namespace GraphApi {

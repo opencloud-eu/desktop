@@ -19,6 +19,7 @@
 #include <QDir>
 #include <QMap>
 #include <QNetworkReply>
+#include <QRandomGenerator>
 #include <QSignalSpy>
 #include <QTest>
 #include <QTimer>

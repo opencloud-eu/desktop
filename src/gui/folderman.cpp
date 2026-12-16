@@ -24,6 +24,7 @@
 #include "libsync/common/utility_win.h"
 #endif
 
+#include <QDir>
 #include <QMessageBox>
 
 using namespace Qt::Literals::StringLiterals;

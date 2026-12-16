@@ -6,8 +6,10 @@
 #include "resources.h"
 #include "resources/jsontheme.h"
 
+#include <QFileInfo>
 #include <QFontDatabase>
 #include <QIconEngine>
+#include <QLoggingCategory>
 #include <QPainter>
 #include <QPixmapCache>
 

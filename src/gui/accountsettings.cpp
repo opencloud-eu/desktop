@@ -32,8 +32,9 @@
 #include "scheduling/syncscheduler.h"
 #include "settingsdialog.h"
 
+#include <QGroupBox>
+#include <QPushButton>
 #include <QSortFilterProxyModel>
-#include <QtQuickWidgets/QtQuickWidgets>
 
 using namespace std::chrono_literals;
 using namespace Qt::Literals::StringLiterals;

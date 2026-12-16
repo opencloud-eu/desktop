@@ -6,6 +6,9 @@
 #include "account.h"
 #include "creds/httpcredentials.h"
 
+#include <QBuffer>
+#include <QXmlStreamReader>
+
 using namespace std::chrono_literals;
 
 namespace OCC {

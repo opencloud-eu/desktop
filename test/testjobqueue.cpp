@@ -11,6 +11,7 @@
 
 #include "testutils/syncenginetestutils.h"
 
+#include <QBuffer>
 #include <QSignalSpy>
 #include <QTest>
 

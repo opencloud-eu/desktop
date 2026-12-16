@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: Klaas Freitag <freitag@owncloud.com>
 
 #include <QActionGroup>
+#include <QDir>
 #include <QMenu>
 
 #include "gui/accountmanager.h"

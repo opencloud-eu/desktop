@@ -8,7 +8,7 @@
 #include "account.h"
 #include "accountstate.h"
 
-#include <QtQmlIntegration/QtQmlIntegration>
+#include <QtQmlIntegration/qqmlintegration.h>
 
 
 class QJSEngine;

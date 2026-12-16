@@ -17,6 +17,7 @@
 #include <QJsonDocument>
 #include <QLoggingCategory>
 #include <QPalette>
+#include <QTemporaryDir>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace OCC;

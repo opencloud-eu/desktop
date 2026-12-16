@@ -25,8 +25,11 @@
 
 
 #include <QDomDocument>
+#include <QRandomGenerator>
+#include <QScopedValueRollback>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QTranslator>
 
 
 using namespace Qt::Literals::StringLiterals;
