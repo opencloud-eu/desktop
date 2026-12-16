@@ -2,7 +2,6 @@
 // SPDX-FileCopyrightText: Markus Goetz <markus@woboq.com>
 
 #include "libsync/networkjobs/getfilejob.h"
-#include "owncloudpropagator.h"
 #include "propagateupload.h"
 
 #include <QLoggingCategory>
@@ -26,9 +25,8 @@ static qint64 relativeLimitMeasuringTimerIntervalMsec = 1000 * 2;
 //  * For relative limiting, do less measuring and more delaying+giving quota
 //  * For relative limiting, smoothen measurements
 
-BandwidthManager::BandwidthManager(OwncloudPropagator *p)
-    : QObject(p)
-    , _propagator(p)
+BandwidthManager::BandwidthManager(QObject *parent)
+    : QObject(parent)
     , _relativeLimitCurrentMeasuredDevice(nullptr)
     , _relativeUploadLimitProgressAtMeasuringRestart(0)
     , _currentUploadLimit(0)

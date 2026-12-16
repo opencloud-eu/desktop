@@ -14,7 +14,6 @@ namespace OCC {
 
 class UploadDevice;
 class GETFileJob;
-class OwncloudPropagator;
 
 /**
  * @brief The BandwidthManager class
@@ -24,7 +23,7 @@ class BandwidthManager : public QObject
 {
     Q_OBJECT
 public:
-    BandwidthManager(OwncloudPropagator *p);
+    BandwidthManager(QObject *parent);
     ~BandwidthManager() override;
 
     bool usingAbsoluteUploadLimit() { return _currentUploadLimit > 0; }
@@ -55,10 +54,6 @@ public Q_SLOTS:
     void relativeDownloadDelayTimerExpired();
 
 private:
-    // FIXME this timer and this variable should be replaced
-    // by the propagator emitting the changed limit values to us as signal
-    OwncloudPropagator *_propagator;
-
     // for absolute up/down bw limiting
     QTimer _absoluteLimitTimer;
 
