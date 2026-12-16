@@ -216,7 +216,7 @@ Q_SIGNALS:
       *
       * Attention: The folder may be zero. Do a general update of the state then.
       */
-    void folderSyncStateChange(Folder *);
+    void folderSyncStateChange(OCC::Folder *);
 
     /**
      * Emitted whenever the setting to ignore hidden files changes.
@@ -227,7 +227,7 @@ Q_SIGNALS:
      * Emitted whenever the list of configured folders changes.
      */
     void folderListChanged();
-    void folderRemoved(Folder *folder);
+    void folderRemoved(OCC::Folder *folder);
 
 public Q_SLOTS:
 

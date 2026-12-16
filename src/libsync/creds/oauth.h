@@ -78,7 +78,7 @@ Q_SIGNALS:
      * Terminal signal for startAuthentication. The refresh flow uses
      * refreshFinished() / refreshError() instead.
      */
-    void result(OAuth::Result result, const QString &token = QString(), const QString &refreshToken = QString());
+    void result(OCC::OAuth::Result result, const QString &token = QString(), const QString &refreshToken = QString());
 
     /**
      * emitted when the call to the well-known endpoint is finished

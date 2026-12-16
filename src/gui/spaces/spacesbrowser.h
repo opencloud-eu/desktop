@@ -21,7 +21,7 @@ class SpacesBrowser : public QWidget
 {
     Q_OBJECT
     Q_PROPERTY(QSortFilterProxyModel *model MEMBER _sortModel READ model CONSTANT)
-    Q_PROPERTY(GraphApi::Space *currentSpace MEMBER _currentSpace READ currentSpace NOTIFY currentSpaceChanged)
+    Q_PROPERTY(OCC::GraphApi::Space *currentSpace MEMBER _currentSpace READ currentSpace NOTIFY currentSpaceChanged)
     QML_ELEMENT
     QML_UNCREATABLE("C++ only")
     OC_DECLARE_WIDGET_FOCUS
@@ -36,7 +36,7 @@ public:
     QSortFilterProxyModel *model();
 
 Q_SIGNALS:
-    void currentSpaceChanged(GraphApi::Space *space);
+    void currentSpaceChanged(OCC::GraphApi::Space *space);
 
 private:
     ::Ui::SpacesBrowser *ui;

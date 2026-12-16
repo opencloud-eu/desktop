@@ -90,8 +90,8 @@ private:
     AccountStatePtr addAccountState(std::unique_ptr<AccountState> &&accountState);
 
 Q_SIGNALS:
-    void accountAdded(AccountStatePtr account);
-    void accountRemoved(AccountStatePtr account);
+    void accountAdded(OCC::AccountStatePtr account);
+    void accountRemoved(OCC::AccountStatePtr account);
     void accountsChanged();
 
 private:

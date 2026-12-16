@@ -119,15 +119,15 @@ Q_SIGNALS:
     void rootEtag(const QString &, const QDateTime &);
 
     // after the above signals. with the items that actually need propagating
-    void aboutToPropagate(const SyncFileItemSet &items);
+    void aboutToPropagate(const OCC::SyncFileItemSet &items);
 
     // after each item completed by a job (successful or not)
-    void itemCompleted(const SyncFileItemPtr &);
+    void itemCompleted(const OCC::SyncFileItemPtr &);
 
-    void transmissionProgress(const ProgressInfo &progress);
+    void transmissionProgress(const OCC::ProgressInfo &progress);
 
     /// We've produced a new sync error of a type.
-    void syncError(const QString &message, ErrorCategory category = ErrorCategory::Normal);
+    void syncError(const QString &message, OCC::ErrorCategoryPrivate::ErrorCategory category = ErrorCategory::Normal);
 
     void finished(bool success);
     void started();
@@ -136,7 +136,7 @@ Q_SIGNALS:
      *
      * Forwarded from OwncloudPropagator::seenLockedFile.
      */
-    void seenLockedFile(const QString &fileName, FileSystem::LockMode mode);
+    void seenLockedFile(const QString &fileName, OCC::FileSystem::LockMode mode);
 
 private Q_SLOTS:
     void slotFolderDiscovered(bool local, const QString &folder);
