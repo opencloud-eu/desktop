@@ -143,7 +143,7 @@ private Q_SLOTS:
     void slotRootEtagReceived(const QString &, const QDateTime &time);
 
     /** When the discovery phase discovers an item */
-    void slotItemDiscovered(const SyncFileItemPtr &item);
+    void slotItemDiscovered(const OCC::SyncFileItemPtr &item);
 
     /** Called when a SyncFileItem gets accepted for a sync.
      *
@@ -151,13 +151,13 @@ private Q_SLOTS:
      * can also be called via the propagator for items that are
      * created during propagation.
      */
-    void slotNewItem(const SyncFileItemPtr &item);
+    void slotNewItem(const OCC::SyncFileItemPtr &item);
 
-    void slotItemCompleted(const SyncFileItemPtr &item);
+    void slotItemCompleted(const OCC::SyncFileItemPtr &item);
     void slotDiscoveryFinished();
     void slotPropagationFinished(bool success);
-    void slotProgress(const SyncFileItem &item, qint64 curent);
-    void updateFileTotal(const SyncFileItem &item, qint64 newSize);
+    void slotProgress(const OCC::SyncFileItem &item, qint64 curent);
+    void updateFileTotal(const OCC::SyncFileItem &item, qint64 newSize);
 
     /** Emit a summary error, unless it was seen before */
     void slotSummaryError(const QString &message);

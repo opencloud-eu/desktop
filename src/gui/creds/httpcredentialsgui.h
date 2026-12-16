@@ -28,7 +28,7 @@ public:
 
 
 private Q_SLOTS:
-    void asyncAuthResult(OAuth::Result, const QString &accessToken, const QString &refreshToken);
+    void asyncAuthResult(OCC::OAuth::Result, const QString &accessToken, const QString &refreshToken);
 
 Q_SIGNALS:
     void oAuthLoginAccepted();

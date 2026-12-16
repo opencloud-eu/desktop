@@ -32,7 +32,7 @@ public:
 
     void doStartUpload() override;
 public Q_SLOTS:
-    void abort(PropagatorJob::AbortType abortType) override;
+    void abort(OCC::PropagatorJob::AbortType abortType) override;
 };
 
 }

@@ -243,7 +243,7 @@ public Q_SLOTS:
      * Automatically detemines the folder that's responsible for the file.
      * See slotWatchedFileUnlocked().
      */
-    void slotSyncOnceFileUnlocks(const QString &path, FileSystem::LockMode mode);
+    void slotSyncOnceFileUnlocks(const QString &path, OCC::FileSystem::LockMode mode);
 
     /// This slot will tell all sync engines to reload the sync options.
     void slotReloadSyncOptions();
@@ -251,9 +251,9 @@ public Q_SLOTS:
 private Q_SLOTS:
     void slotFolderCanSyncChanged();
 
-    void slotRemoveFoldersForAccount(const AccountStatePtr &accountState);
+    void slotRemoveFoldersForAccount(const OCC::AccountStatePtr &accountState);
 
-    void slotServerVersionChanged(Account *account);
+    void slotServerVersionChanged(OCC::Account *account);
 
 private:
     explicit FolderMan();

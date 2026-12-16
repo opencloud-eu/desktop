@@ -51,7 +51,7 @@ public:
 
 public Q_SLOTS:
     /// Checks the server and the authentication.
-    void checkServer(ConnectionValidator::ValidationMode mode = ConnectionValidator::ValidationMode::ValidateAuthAndUpdate);
+    void checkServer(OCC::ConnectionValidator::ValidationMode mode = ConnectionValidator::ValidationMode::ValidateAuthAndUpdate);
 
 Q_SIGNALS:
     void connectionResult(OCC::ConnectionValidator::Status status, const QStringList &errors);
