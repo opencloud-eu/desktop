@@ -120,19 +120,6 @@ SocketApi::SocketApi(QObject *parent)
 
     _socketPath = Utility::socketApiSocketPath();
 
-    // Remove any old socket that might be lying around:
-    QLocalServer::removeServer(_socketPath);
-
-    // Create the socket path:
-    QFileInfo info(_socketPath);
-    if (!info.dir().exists()) {
-        bool result = info.dir().mkpath(QStringLiteral("."));
-        qCDebug(lcSocketApi) << u"creating" << info.dir().path() << result;
-        if (result) {
-            QFile::setPermissions(_socketPath, QFile::Permissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
-        }
-    }
-
     // Wire up the server instance to us, so we can accept new connections:
     connect(&_localServer, &QLocalServer::newConnection, this, &SocketApi::slotNewConnection);
 
@@ -154,11 +141,18 @@ SocketApi::~SocketApi()
 
 void SocketApi::startShellIntegration()
 {
-    // Start listeneing:
+    if (!Utility::prepareSocketApiDirectory(_socketPath)) {
+        qCWarning(lcSocketApi) << u"can't prepare the directory of" << _socketPath << u", the socket API is not available";
+        return;
+    }
+
+    // Remove any old socket that might be lying around:
+    QLocalServer::removeServer(_socketPath);
+
     if (_localServer.listen(_socketPath)) {
         qCInfo(lcSocketApi) << u"server started, listening at " << _socketPath;
     } else {
-        qCWarning(lcSocketApi) << u"can't start server" << _socketPath;
+        qCWarning(lcSocketApi) << u"can't start server" << _socketPath << _localServer.errorString();
     }
 }
 
