@@ -10,13 +10,7 @@
 #include "libsync/accountfwd.h"
 #include "syncfileitem.h"
 
-#if defined(Q_OS_MAC)
-#include "socketapisocket_mac.h"
-#else
 #include <QLocalServer>
-using SocketApiServer = QLocalServer;
-using SocketApiSocket = QLocalSocket;
-#endif
 
 class QUrl;
 class QLocalSocket;
@@ -139,7 +133,7 @@ private:
     QString _socketPath;
     QSet<Folder *> _registeredFolders;
     QSet<AccountPtr> _registeredAccounts;
-    QMap<SocketApiSocket *, QSharedPointer<SocketListener>> _listeners;
-    SocketApiServer _localServer;
+    QMap<QLocalSocket *, QSharedPointer<SocketListener>> _listeners;
+    QLocalServer _localServer;
 };
 }
