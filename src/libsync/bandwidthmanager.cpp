@@ -214,11 +214,6 @@ void BandwidthManager::relativeUploadDelayTimerExpired()
     // now we're in measuring state
 }
 
-qint64 BandwidthManager::currentUploadLimit() const
-{
-    return _currentUploadLimit;
-}
-
 void BandwidthManager::setCurrentUploadLimit(qint64 newUploadLimit)
 {
     if (newUploadLimit != _currentUploadLimit) {
@@ -331,11 +326,6 @@ void BandwidthManager::relativeDownloadDelayTimerExpired()
     }
 
     // now we're in measuring state
-}
-
-qint64 BandwidthManager::currentDownloadLimit() const
-{
-    return _currentDownloadLimit;
 }
 
 void BandwidthManager::setCurrentDownloadLimit(qint64 newDownloadLimit)

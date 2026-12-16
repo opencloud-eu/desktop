@@ -26,16 +26,7 @@ public:
     BandwidthManager(QObject *parent);
     ~BandwidthManager() override;
 
-    bool usingAbsoluteUploadLimit() { return _currentUploadLimit > 0; }
-    bool usingRelativeUploadLimit() { return _currentUploadLimit < 0; }
-    bool usingAbsoluteDownloadLimit() { return _currentDownloadLimit > 0; }
-    bool usingRelativeDownloadLimit() { return _currentDownloadLimit < 0; }
-
-
-    qint64 currentDownloadLimit() const;
     void setCurrentDownloadLimit(qint64 newCurrentDownloadLimit);
-
-    qint64 currentUploadLimit() const;
     void setCurrentUploadLimit(qint64 newCurrentUploadLimit);
 
 public Q_SLOTS:
@@ -45,6 +36,7 @@ public Q_SLOTS:
     void registerDownloadJob(GETFileJob *);
     void unregisterDownloadJob(GETFileJob *);
 
+private Q_SLOTS:
     void absoluteLimitTimerExpired();
 
     void relativeUploadMeasuringTimerExpired();
@@ -54,6 +46,11 @@ public Q_SLOTS:
     void relativeDownloadDelayTimerExpired();
 
 private:
+    bool usingAbsoluteUploadLimit() { return _currentUploadLimit > 0; }
+    bool usingRelativeUploadLimit() { return _currentUploadLimit < 0; }
+    bool usingAbsoluteDownloadLimit() { return _currentDownloadLimit > 0; }
+    bool usingRelativeDownloadLimit() { return _currentDownloadLimit < 0; }
+
     // for absolute up/down bw limiting
     QTimer _absoluteLimitTimer;
 
