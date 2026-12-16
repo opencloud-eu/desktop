@@ -62,6 +62,7 @@ public:
     void setIgnoreHiddenFiles(bool ignore) { _ignore_hidden_files = ignore; }
 
     bool isExcluded(QStringView filePath) const;
+    bool isExcludedRemote(QStringView filePath, ItemType type) const;
     void addManualExclude(const QString &filePath);
     void addExcludeList(const QString &filePath);
     bool loadDefaultExcludes();
@@ -130,6 +131,7 @@ Q_SIGNALS:
     void syncError(const QString &message, OCC::ErrorCategoryPrivate::ErrorCategory category = ErrorCategory::Normal);
 
     void finished(bool success);
+    void syncStarting();
     void started();
 
     /** Emitted when propagation has problems with a locked file.

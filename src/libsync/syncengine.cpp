@@ -294,6 +294,7 @@ void SyncEngine::startSync()
 
     _syncRunning = true;
     _anotherSyncNeeded = false;
+    Q_EMIT syncStarting();
 
     _seenConflictFiles.clear();
 
@@ -775,6 +776,12 @@ bool SyncEngine::isExcluded(QStringView filePath) const
 {
     Q_ASSERT(QDir::isAbsolutePath(filePath.toString()));
     return _excludedFiles->isExcluded(filePath, localPath(), ignoreHiddenFiles());
+}
+
+bool SyncEngine::isExcludedRemote(QStringView filePath, ItemType type) const
+{
+    Q_ASSERT(QDir::isAbsolutePath(filePath.toString()));
+    return _excludedFiles->isExcludedRemote(filePath, localPath(), ignoreHiddenFiles(), type);
 }
 
 bool SyncEngine::loadDefaultExcludes()
