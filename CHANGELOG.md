@@ -8,6 +8,7 @@
 
 ### 🐛 Bug Fixes
 
+- fix: fully qualify signal argument types for moc [[#1344](https://github.com/opencloud-eu/desktop/pull/1344)]
 - fix: keep the known file id when uploading an existing file [[#1339](https://github.com/opencloud-eu/desktop/pull/1339)]
 - Check ENDSESSION_LOGOFF as a flag in the WM_ENDSESSION handler [[#1331](https://github.com/opencloud-eu/desktop/pull/1331)]
 - Use the AppImage integration desktop file name for notifications and app id [[#1330](https://github.com/opencloud-eu/desktop/pull/1330)]
