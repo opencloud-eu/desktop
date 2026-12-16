@@ -590,113 +590,113 @@ File synchronization desktop utility.</source>
         <translation>Συνδέσεις συγχρονισμού</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="194"/>
-        <location filename="../src/gui/accountsettings.cpp" line="492"/>
+        <location filename="../src/gui/accountsettings.cpp" line="185"/>
+        <location filename="../src/gui/accountsettings.cpp" line="458"/>
         <source>Cancel</source>
         <translation>Ακύρωση</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="137"/>
+        <location filename="../src/gui/accountsettings.cpp" line="128"/>
         <source>Choose what to sync</source>
         <translation>Επιλέξτε τι θα συγχρονιστεί</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="187"/>
+        <location filename="../src/gui/accountsettings.cpp" line="178"/>
         <source>Confirm removal of Space</source>
         <translation>Επιβεβαίωση αφαίρεσης Χώρου</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="188"/>
+        <location filename="../src/gui/accountsettings.cpp" line="179"/>
         <source>&lt;p&gt;Do you really want to stop syncing the Space »%1«?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This will &lt;b&gt;not&lt;/b&gt; delete any files.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Θέλετε πραγματικά να διακόψετε τον συγχρονισμό του Χώρου »%1«;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Σημείωση:&lt;/b&gt; Αυτή η ενέργεια &lt;b&gt;δεν&lt;/b&gt; θα διαγράψει αρχεία.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="193"/>
+        <location filename="../src/gui/accountsettings.cpp" line="184"/>
         <source>Remove Space</source>
         <translation>Αφαίρεση Χώρου</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="230"/>
+        <location filename="../src/gui/accountsettings.cpp" line="221"/>
         <source>Sync Running</source>
         <translation>Συγχρονισμός σε εξέλιξη</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="230"/>
+        <location filename="../src/gui/accountsettings.cpp" line="221"/>
         <source>The sync operation is running.&lt;br/&gt;Do you want to stop it?</source>
         <translation>Η λειτουργία συγχρονισμού εκτελείται.&lt;br/&gt;Θέλετε να τη διακόψετε;</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="253"/>
+        <location filename="../src/gui/accountsettings.cpp" line="244"/>
         <source>Sync paused by user</source>
         <translation>Ο συγχρονισμός παύθηκε από τον χρήστη</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="262"/>
+        <location filename="../src/gui/accountsettings.cpp" line="253"/>
         <source>Internet connection is metered</source>
         <translation>Η σύνδεση στο διαδίκτυο είναι με ογκοχρέωση</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="263"/>
+        <location filename="../src/gui/accountsettings.cpp" line="254"/>
         <source>Synchronization is paused because the Internet connection is a metered connection&lt;p&gt;Do you really want to force a Synchronization now?</source>
         <translation>Ο συγχρονισμός έχει παύσει επειδή η σύνδεση στο Διαδίκτυο είναι με ογκοχρέωση.&lt;p&gt;Θέλετε πραγματικά να επιβάλετε συγχρονισμό τώρα;</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="286"/>
+        <location filename="../src/gui/accountsettings.cpp" line="277"/>
         <source>User triggered force sync</source>
         <translation>Επιβολή συγχρονισμού από τον χρήστη</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="310"/>
+        <location filename="../src/gui/notifications/notificationmanager.cpp" line="86"/>
         <source>Mark as read</source>
         <translation>Σήμανση ως αναγνωσμένο</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="345"/>
+        <location filename="../src/gui/accountsettings.cpp" line="316"/>
         <source>Connected</source>
         <translation>Σε σύνδεση</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="353"/>
+        <location filename="../src/gui/accountsettings.cpp" line="324"/>
         <source>Signed out</source>
         <translation>Αποσυνδεθήκατε</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="357"/>
+        <location filename="../src/gui/accountsettings.cpp" line="328"/>
         <source>Captive portal prevents connections to the server.</source>
         <translation>Ένα captive portal εμποδίζει τη σύνδεση με τον διακομιστή.</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="359"/>
+        <location filename="../src/gui/accountsettings.cpp" line="330"/>
         <source>Sync is paused due to metered internet connection</source>
         <translation>Ο συγχρονισμός παύθηκε λόγω σύνδεσης με ογκοχρέωση</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="361"/>
+        <location filename="../src/gui/accountsettings.cpp" line="332"/>
         <source>Connecting...</source>
         <translation>Γίνεται σύνδεση...</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="365"/>
+        <location filename="../src/gui/accountsettings.cpp" line="336"/>
         <source>Disconnected</source>
         <translation>Αποσυνδεδεμένο</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="486"/>
+        <location filename="../src/gui/accountsettings.cpp" line="452"/>
         <source>Confirm Account Removal</source>
         <translation>Επιβεβαίωση αφαίρεσης λογαριασμού</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="487"/>
+        <location filename="../src/gui/accountsettings.cpp" line="453"/>
         <source>&lt;p&gt;Do you really want to remove the connection to the account %1«?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This will &lt;b&gt;not&lt;/b&gt; delete any files.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Θέλετε πραγματικά να καταργήσετε τη σύνδεση με τον λογαριασμό %1«;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Σημείωση:&lt;/b&gt; Αυτή η ενέργεια &lt;b&gt;δεν&lt;/b&gt; θα διαγράψει αρχεία.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="491"/>
+        <location filename="../src/gui/accountsettings.cpp" line="457"/>
         <source>Remove connection</source>
         <translation>Κατάργηση σύνδεσης</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="342"/>
+        <location filename="../src/gui/accountsettings.cpp" line="313"/>
         <source>The server version %1 is unsupported! Proceed at your own risk.</source>
         <translation>Η έκδοση διακομιστή %1 δεν υποστηρίζεται! Προχωρήστε με δική σας ευθύνη.</translation>
     </message>
@@ -751,17 +751,17 @@ The update will be performed in the background, and overwrite the current AppIma
         <translation>Έξοδος</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="178"/>
+        <location filename="../src/gui/application.cpp" line="170"/>
         <source>Unsupported Server Version</source>
         <translation>Μη υποστηριζόμενη έκδοση διακομιστή</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="179"/>
+        <location filename="../src/gui/application.cpp" line="171"/>
         <source>The server on account »%1« runs an unsupported version %2. Using this client with unsupported server versions is untested and potentially dangerous. Proceed at your own risk.</source>
         <translation>Ο διακομιστής στον λογαριασμό »%1« εκτελεί μια μη υποστηριζόμενη έκδοση %2. Η χρήση αυτής της εφαρμογής με μη υποστηριζόμενες εκδόσεις διακομιστή δεν έχει δοκιμαστεί και είναι δυνητικά επικίνδυνη. Προχωρήστε με δική σας ευθύνη.</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="204"/>
+        <location filename="../src/gui/application.cpp" line="196"/>
         <source>Application is shutting down</source>
         <translation>Η εφαρμογή τερματίζεται</translation>
     </message>
@@ -2728,7 +2728,7 @@ Note that using any logging command line options will override the settings.</so
         <translation>Μια νέα έκδοση %1 είναι διαθέσιμη. Χρησιμοποιείτε την έκδοση %2.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updatenotifier.cpp" line="57"/>
+        <location filename="../src/gui/updatenotifier.cpp" line="56"/>
         <source>Open Download Page</source>
         <translation>Άνοιγμα Σελίδας Λήψης</translation>
     </message>

@@ -590,113 +590,113 @@ Aplicació d&apos;escriptori per sincronitzar fitxers.</translation>
         <translation>Connexions de sincronització</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="194"/>
-        <location filename="../src/gui/accountsettings.cpp" line="492"/>
+        <location filename="../src/gui/accountsettings.cpp" line="185"/>
+        <location filename="../src/gui/accountsettings.cpp" line="458"/>
         <source>Cancel</source>
         <translation>Cancel·la</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="137"/>
+        <location filename="../src/gui/accountsettings.cpp" line="128"/>
         <source>Choose what to sync</source>
         <translation>Trieu què sincronitzar</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="187"/>
+        <location filename="../src/gui/accountsettings.cpp" line="178"/>
         <source>Confirm removal of Space</source>
         <translation>Confirma l&apos;eliminació de l&apos;espai</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="188"/>
+        <location filename="../src/gui/accountsettings.cpp" line="179"/>
         <source>&lt;p&gt;Do you really want to stop syncing the Space »%1«?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This will &lt;b&gt;not&lt;/b&gt; delete any files.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Realment vols aturar la sincronització de l’espai »%1«?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Nota:&lt;/b&gt; Això &lt;b&gt;no&lt;/b&gt; eliminarà cap fitxer.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="193"/>
+        <location filename="../src/gui/accountsettings.cpp" line="184"/>
         <source>Remove Space</source>
         <translation>Elimina l&apos;espai</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="230"/>
+        <location filename="../src/gui/accountsettings.cpp" line="221"/>
         <source>Sync Running</source>
         <translation>S&apos;està sincronitzant</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="230"/>
+        <location filename="../src/gui/accountsettings.cpp" line="221"/>
         <source>The sync operation is running.&lt;br/&gt;Do you want to stop it?</source>
         <translation>L’operació de sincronització està en execució.&lt;br/&gt;Vols aturar-la?</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="253"/>
+        <location filename="../src/gui/accountsettings.cpp" line="244"/>
         <source>Sync paused by user</source>
         <translation>Sincronització pausada per l’usuari.</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="262"/>
+        <location filename="../src/gui/accountsettings.cpp" line="253"/>
         <source>Internet connection is metered</source>
         <translation>La connexió a Internet té límit de dades.</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="263"/>
+        <location filename="../src/gui/accountsettings.cpp" line="254"/>
         <source>Synchronization is paused because the Internet connection is a metered connection&lt;p&gt;Do you really want to force a Synchronization now?</source>
         <translation>La sincronització està pausada perquè la connexió a Internet té límit de dades&lt;p&gt;Vols forçar la sincronització ara?</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="286"/>
+        <location filename="../src/gui/accountsettings.cpp" line="277"/>
         <source>User triggered force sync</source>
         <translation>L’usuari ha forçat la sincronització.</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="310"/>
+        <location filename="../src/gui/notifications/notificationmanager.cpp" line="86"/>
         <source>Mark as read</source>
         <translation>Marcar com a llegit</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="345"/>
+        <location filename="../src/gui/accountsettings.cpp" line="316"/>
         <source>Connected</source>
         <translation>Connectat</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="353"/>
+        <location filename="../src/gui/accountsettings.cpp" line="324"/>
         <source>Signed out</source>
         <translation>Sessió tancada</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="357"/>
+        <location filename="../src/gui/accountsettings.cpp" line="328"/>
         <source>Captive portal prevents connections to the server.</source>
         <translation>El portal captiu impedeix la connexió amb el servidor.</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="359"/>
+        <location filename="../src/gui/accountsettings.cpp" line="330"/>
         <source>Sync is paused due to metered internet connection</source>
         <translation>La sincronització està pausada a causa d’una connexió a Internet amb límit de dades.</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="361"/>
+        <location filename="../src/gui/accountsettings.cpp" line="332"/>
         <source>Connecting...</source>
         <translation>Connectant...</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="365"/>
+        <location filename="../src/gui/accountsettings.cpp" line="336"/>
         <source>Disconnected</source>
         <translation>Desconnectat</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="486"/>
+        <location filename="../src/gui/accountsettings.cpp" line="452"/>
         <source>Confirm Account Removal</source>
         <translation>Confirma l&apos;eliminació del compte</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="487"/>
+        <location filename="../src/gui/accountsettings.cpp" line="453"/>
         <source>&lt;p&gt;Do you really want to remove the connection to the account %1«?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This will &lt;b&gt;not&lt;/b&gt; delete any files.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Realment vols eliminar la connexió amb el compte »%1«?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Nota:&lt;/b&gt; Això &lt;b&gt;no&lt;/b&gt; eliminarà cap fitxer.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="491"/>
+        <location filename="../src/gui/accountsettings.cpp" line="457"/>
         <source>Remove connection</source>
         <translation>Elimina la connexió</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="342"/>
+        <location filename="../src/gui/accountsettings.cpp" line="313"/>
         <source>The server version %1 is unsupported! Proceed at your own risk.</source>
         <translation>La versió del servidor %1 no està suportada! Continua sota la teva responsabilitat.</translation>
     </message>
@@ -751,17 +751,17 @@ L&apos;actualització es realitzarà en segon pla i substituirà el fitxer AppIm
         <translation>Surt</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="178"/>
+        <location filename="../src/gui/application.cpp" line="170"/>
         <source>Unsupported Server Version</source>
         <translation>Versió de servidor no compatible</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="179"/>
+        <location filename="../src/gui/application.cpp" line="171"/>
         <source>The server on account »%1« runs an unsupported version %2. Using this client with unsupported server versions is untested and potentially dangerous. Proceed at your own risk.</source>
         <translation>El servidor del compte »%1« utilitza una versió no admesa (%2). Fer servir aquest client amb versions de servidor no admeses no està provat i pot ser potencialment perillós. Continua sota la teva pròpia responsabilitat.</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="204"/>
+        <location filename="../src/gui/application.cpp" line="196"/>
         <source>Application is shutting down</source>
         <translation>L&apos;aplicació s&apos;està parant</translation>
     </message>
@@ -2728,7 +2728,7 @@ Tingues en compte que l’ús de qualsevol opció de línia d’ordres per a reg
         <translation>Hi ha disponible una nova versió %1. Esteu utilitzant la versió %2.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updatenotifier.cpp" line="57"/>
+        <location filename="../src/gui/updatenotifier.cpp" line="56"/>
         <source>Open Download Page</source>
         <translation>Obre la pàgina de descàrregues</translation>
     </message>

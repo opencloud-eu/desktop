@@ -590,113 +590,113 @@ File synchronization desktop utility.</source>
         <translation>חיבורי סנכרון</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="194"/>
-        <location filename="../src/gui/accountsettings.cpp" line="492"/>
+        <location filename="../src/gui/accountsettings.cpp" line="185"/>
+        <location filename="../src/gui/accountsettings.cpp" line="458"/>
         <source>Cancel</source>
         <translation>ביטול</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="137"/>
+        <location filename="../src/gui/accountsettings.cpp" line="128"/>
         <source>Choose what to sync</source>
         <translation>בחר מה לסנכרן</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="187"/>
+        <location filename="../src/gui/accountsettings.cpp" line="178"/>
         <source>Confirm removal of Space</source>
         <translation>אישור הסרת מרחב</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="188"/>
+        <location filename="../src/gui/accountsettings.cpp" line="179"/>
         <source>&lt;p&gt;Do you really want to stop syncing the Space »%1«?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This will &lt;b&gt;not&lt;/b&gt; delete any files.&lt;/p&gt;</source>
         <translation>&lt;p&gt;האם אתה בטוח שברצונך להפסיק לסנכרן את המרחב »%1«?&lt;/p&gt;&lt;p&gt;&lt;b&gt;הערה:&lt;/b&gt; פעולה זו &lt;b&gt;לא&lt;/b&gt; תמחק קבצים כלשהם.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="193"/>
+        <location filename="../src/gui/accountsettings.cpp" line="184"/>
         <source>Remove Space</source>
         <translation>הסרת מרחב</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="230"/>
+        <location filename="../src/gui/accountsettings.cpp" line="221"/>
         <source>Sync Running</source>
         <translation>סנכרון פעיל</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="230"/>
+        <location filename="../src/gui/accountsettings.cpp" line="221"/>
         <source>The sync operation is running.&lt;br/&gt;Do you want to stop it?</source>
         <translation>פעולת הסנכרון פועלת.&lt;br/&gt;האם ברצונך להפסיק אותה?</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="253"/>
+        <location filename="../src/gui/accountsettings.cpp" line="244"/>
         <source>Sync paused by user</source>
         <translation>הסנכרון הושהה על ידי המשתמש</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="262"/>
+        <location filename="../src/gui/accountsettings.cpp" line="253"/>
         <source>Internet connection is metered</source>
         <translation>חיבור האינטרנט מדוד</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="263"/>
+        <location filename="../src/gui/accountsettings.cpp" line="254"/>
         <source>Synchronization is paused because the Internet connection is a metered connection&lt;p&gt;Do you really want to force a Synchronization now?</source>
         <translation>הסנכרון מושהה מכיוון שחיבור האינטרנט הוא חיבור מדוד&lt;p&gt;האם אתה בטוח שברצונך לאלץ סנכרון כעת?</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="286"/>
+        <location filename="../src/gui/accountsettings.cpp" line="277"/>
         <source>User triggered force sync</source>
         <translation>המשתמש הפעיל סנכרון מאולץ</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="310"/>
+        <location filename="../src/gui/notifications/notificationmanager.cpp" line="86"/>
         <source>Mark as read</source>
         <translation>סמן כנקרא</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="345"/>
+        <location filename="../src/gui/accountsettings.cpp" line="316"/>
         <source>Connected</source>
         <translation>מחובר</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="353"/>
+        <location filename="../src/gui/accountsettings.cpp" line="324"/>
         <source>Signed out</source>
         <translation>מנותק</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="357"/>
+        <location filename="../src/gui/accountsettings.cpp" line="328"/>
         <source>Captive portal prevents connections to the server.</source>
         <translation>פורטל שבוי מונע חיבורים לשרת.</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="359"/>
+        <location filename="../src/gui/accountsettings.cpp" line="330"/>
         <source>Sync is paused due to metered internet connection</source>
         <translation>הסנכרון מושהה עקב חיבור אינטרנט מדוד</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="361"/>
+        <location filename="../src/gui/accountsettings.cpp" line="332"/>
         <source>Connecting...</source>
         <translation>מתחבר...</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="365"/>
+        <location filename="../src/gui/accountsettings.cpp" line="336"/>
         <source>Disconnected</source>
         <translation>מנותק</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="486"/>
+        <location filename="../src/gui/accountsettings.cpp" line="452"/>
         <source>Confirm Account Removal</source>
         <translation>אישור הסרת חשבון</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="487"/>
+        <location filename="../src/gui/accountsettings.cpp" line="453"/>
         <source>&lt;p&gt;Do you really want to remove the connection to the account %1«?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This will &lt;b&gt;not&lt;/b&gt; delete any files.&lt;/p&gt;</source>
         <translation>&lt;p&gt;האם אתה בטוח שברצונך להסיר את החיבור לחשבון %1«?&lt;/p&gt;&lt;p&gt;&lt;b&gt;הערה:&lt;/b&gt; פעולה זו &lt;b&gt;לא&lt;/b&gt; תמחק קבצים כלשהם.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="491"/>
+        <location filename="../src/gui/accountsettings.cpp" line="457"/>
         <source>Remove connection</source>
         <translation>הסרת חיבור</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="342"/>
+        <location filename="../src/gui/accountsettings.cpp" line="313"/>
         <source>The server version %1 is unsupported! Proceed at your own risk.</source>
         <translation>גרסת השרת %1 אינה נתמכת! המשך על אחריותך בלבד.</translation>
     </message>
@@ -751,17 +751,17 @@ The update will be performed in the background, and overwrite the current AppIma
         <translation>יציאה</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="178"/>
+        <location filename="../src/gui/application.cpp" line="170"/>
         <source>Unsupported Server Version</source>
         <translation>גרסת שרת לא נתמכת</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="179"/>
+        <location filename="../src/gui/application.cpp" line="171"/>
         <source>The server on account »%1« runs an unsupported version %2. Using this client with unsupported server versions is untested and potentially dangerous. Proceed at your own risk.</source>
         <translation>השרת בחשבון »%1« מריץ גרסה לא נתמכת %2. שימוש בלקוח זה עם גרסאות שרת לא נתמכות לא נבדק ועלול להיות מסוכן. המשך על אחריותך בלבד.</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="204"/>
+        <location filename="../src/gui/application.cpp" line="196"/>
         <source>Application is shutting down</source>
         <translation>האפליקציה נסגרת</translation>
     </message>
@@ -2728,7 +2728,7 @@ Note that using any logging command line options will override the settings.</so
         <translation>גרסה חדשה %1 זמינה. אתם משתמשים בגרסה %2.</translation>
     </message>
     <message>
-        <location filename="../src/gui/updatenotifier.cpp" line="57"/>
+        <location filename="../src/gui/updatenotifier.cpp" line="56"/>
         <source>Open Download Page</source>
         <translation>פתח דף הורדה</translation>
     </message>
