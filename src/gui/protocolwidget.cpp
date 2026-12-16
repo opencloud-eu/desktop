@@ -3,6 +3,7 @@
 
 #include <QActionGroup>
 #include <QClipboard>
+#include <QDir>
 #include <QMenu>
 
 #include "gui/accountmanager.h"

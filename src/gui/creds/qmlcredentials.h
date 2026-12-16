@@ -5,7 +5,7 @@
 
 #include "libsync/creds/oauth.h"
 
-#include <QtQmlIntegration/QtQmlIntegration>
+#include <QtQmlIntegration/qqmlintegration.h>
 
 namespace OCC {
 

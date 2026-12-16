@@ -12,7 +12,7 @@
 #include <QList>
 #include <QObject>
 #include <QQueue>
-#include <QtQmlIntegration/QtQmlIntegration>
+#include <QtQmlIntegration/qqmlintegration.h>
 
 class TestFolderMigration;
 

@@ -8,6 +8,7 @@
 #include "libsync/localdiscoverytracker.h"
 #include "libsync/syncengine.h"
 #include "testutils/syncenginetestutils.h"
+#include <QScopedValueRollback>
 #include <QTest>
 
 using namespace std::chrono_literals;

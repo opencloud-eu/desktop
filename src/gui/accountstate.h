@@ -12,7 +12,7 @@
 
 #include <QByteArray>
 #include <QPointer>
-#include <QtQmlIntegration/QtQmlIntegration>
+#include <QtQmlIntegration/qqmlintegration.h>
 
 #include <memory>
 

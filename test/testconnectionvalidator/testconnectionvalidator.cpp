@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // SPDX-FileCopyrightText: Hannah von Reth <hannah.vonreth@owncloud.com>
 
+#include <QScopedValueRollback>
 #include <QTest>
 
 #include "gui/connectionvalidator.h"

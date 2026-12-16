@@ -7,6 +7,7 @@
 
 #include "libsync/csync_exclude.h"
 #include "testutils/syncenginetestutils.h"
+#include <QDirIterator>
 #include <QTest>
 
 using namespace Qt::Literals::StringLiterals;

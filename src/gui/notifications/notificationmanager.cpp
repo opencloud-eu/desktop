@@ -11,6 +11,7 @@
 #include "libsync/networkjobs/jsonjob.h"
 #include "resources/fonticon.h"
 
+#include <QCoreApplication>
 #include <QJsonArray>
 #include <QLoggingCategory>
 

@@ -20,6 +20,7 @@
 
 #include <chrono>
 
+#include <QCoreApplication>
 #include <QDir>
 #include <QLoggingCategory>
 #include <QSslSocket>

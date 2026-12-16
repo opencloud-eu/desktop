@@ -27,7 +27,7 @@
 #include <QSslSocket>
 #include <QUrl>
 #include <QUuid>
-#include <QtQmlIntegration/QtQmlIntegration>
+#include <QtQmlIntegration/qqmlintegration.h>
 
 class QNetworkReply;
 class QUrl;

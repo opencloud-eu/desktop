@@ -9,6 +9,7 @@
 
 #include "testutils/syncenginetestutils.h"
 
+#include <QTemporaryFile>
 #include <QTest>
 
 namespace OCC {

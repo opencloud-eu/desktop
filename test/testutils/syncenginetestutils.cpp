@@ -16,6 +16,10 @@
 
 #include <thread>
 
+#include <QBuffer>
+#include <QProcess>
+#include <QXmlStreamWriter>
+
 using namespace std::chrono_literals;
 using namespace std::chrono;
 using namespace Qt::Literals::StringLiterals;

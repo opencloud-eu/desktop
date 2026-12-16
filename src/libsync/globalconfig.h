@@ -6,7 +6,7 @@
 #include "libsync/opencloudsynclib.h"
 
 #include <QVariant>
-#include <QtQmlIntegration/QtQmlIntegration>
+#include <QtQmlIntegration/qqmlintegration.h>
 
 namespace OCC {
 class OPENCLOUD_SYNC_EXPORT GlobalConfig : public QObject
