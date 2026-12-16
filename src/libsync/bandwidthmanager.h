@@ -54,9 +54,7 @@ private:
     // for absolute up/down bw limiting
     QTimer _absoluteLimitTimer;
 
-    // FIXME merge these two lists
-    std::list<UploadDevice *> _absoluteUploadDeviceList;
-    std::list<UploadDevice *> _relativeUploadDeviceList;
+    std::list<UploadDevice *> _uploadDeviceList;
 
     QTimer _relativeUploadMeasuringTimer;
 
