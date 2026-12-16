@@ -8,6 +8,7 @@
 
 ### 🐛 Bug Fixes
 
+- fix: fully qualify slot argument types for moc [[#1348](https://github.com/opencloud-eu/desktop/pull/1348)]
 - fix: fully qualify signal argument types for moc [[#1344](https://github.com/opencloud-eu/desktop/pull/1344)]
 - fix: keep the known file id when uploading an existing file [[#1339](https://github.com/opencloud-eu/desktop/pull/1339)]
 - Check ENDSESSION_LOGOFF as a flag in the WM_ENDSESSION handler [[#1331](https://github.com/opencloud-eu/desktop/pull/1331)]
