@@ -54,7 +54,7 @@ public Q_SLOTS:
     void checkServer(ConnectionValidator::ValidationMode mode = ConnectionValidator::ValidationMode::ValidateAuthAndUpdate);
 
 Q_SIGNALS:
-    void connectionResult(ConnectionValidator::Status status, const QStringList &errors);
+    void connectionResult(OCC::ConnectionValidator::Status status, const QStringList &errors);
 
     void sslErrors(const QList<QSslError> &errors);
 

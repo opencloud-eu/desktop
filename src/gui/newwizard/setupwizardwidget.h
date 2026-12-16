@@ -43,7 +43,7 @@ public:
     void disableNextButton();
 
 Q_SIGNALS:
-    void navigationEntryClicked(SetupWizardState clickedState);
+    void navigationEntryClicked(OCC::Wizard::SetupWizardState clickedState);
     void nextButtonClicked();
     void backButtonClicked();
     void rejected();

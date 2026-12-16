@@ -37,7 +37,7 @@ Q_SIGNALS:
      * This event is only emitted for previous states.
      * @param clickedState state the user wants to switch to
      */
-    void paginationEntryClicked(SetupWizardState clickedState);
+    void paginationEntryClicked(OCC::Wizard::SetupWizardState clickedState);
 
 public Q_SLOTS:
     /**

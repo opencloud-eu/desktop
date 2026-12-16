@@ -54,7 +54,7 @@ public:
 
 
 Q_SIGNALS:
-    void finished(Result r);
+    void finished(OCC::SystemNotification::Result r);
     void buttonClicked(const QString &button);
 
 private:

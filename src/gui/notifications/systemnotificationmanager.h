@@ -24,7 +24,7 @@ public:
     SystemNotification *notify(SystemNotificationRequest &&notification);
 
 Q_SIGNALS:
-    void notificationFinished(SystemNotification *notification, SystemNotification::Result result);
+    void notificationFinished(OCC::SystemNotification *notification, OCC::SystemNotification::Result result);
 
     /**
      * A notification we no longer track was clicked.

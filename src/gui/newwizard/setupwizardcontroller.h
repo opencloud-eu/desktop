@@ -36,7 +36,7 @@ Q_SIGNALS:
     /**
      * Emitted when the wizard has finished. It passes the built account object.
      */
-    void finished(const AccountPtr &account, SyncMode syncMode);
+    void finished(const OCC::AccountPtr &account, OCC::Wizard::SyncMode syncMode);
 
 private:
     void changeStateTo(SetupWizardState nextState, SetupWizardControllerPrivate::ChangeReason reason = SetupWizardControllerPrivate::ChangeReason::Default);

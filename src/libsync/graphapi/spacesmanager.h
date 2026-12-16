@@ -40,7 +40,7 @@ namespace GraphApi {
         void checkReady();
 
     Q_SIGNALS:
-        void spaceChanged(Space *space) const;
+        void spaceChanged(OCC::GraphApi::Space *space) const;
         void updated();
         void ready() const;
 
