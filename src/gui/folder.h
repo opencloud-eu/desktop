@@ -15,6 +15,7 @@
 #include "progressdispatcher.h"
 #include "syncoptions.h"
 #include "syncresult.h"
+#include "vfs/vfsspace.h"
 
 #include <QDateTime>
 #include <QObject>
@@ -37,7 +38,7 @@ class LocalDiscoveryTracker;
  * @brief The Folder class
  * @ingroup gui
  */
-class OPENCLOUD_GUI_EXPORT Folder : public QObject
+class OPENCLOUD_GUI_EXPORT Folder : public QObject, public VfsSpaceHost
 {
     Q_OBJECT
     Q_PROPERTY(GraphApi::Space *space READ space NOTIFY spaceChanged)
@@ -287,6 +288,10 @@ private Q_SLOTS:
     void slotWatcherUnreliable(const QString &message);
 
 private:
+    void requestSync(const QSet<QString> &relativePaths) override;
+    QStringList itemActions(const SyncJournalFileRecord &record) const override;
+    Vfs *spaceVfs() const override;
+
     /** Create a new Folder
      */
     Folder(const FolderDefinition &definition, const AccountStatePtr &accountState, std::unique_ptr<Vfs> &&vfs, QObject *parent = nullptr);
@@ -359,6 +364,8 @@ private:
      * Keeps track of locally dirty files so we can skip local discovery sometimes.
      */
     QScopedPointer<LocalDiscoveryTracker> _localDiscoveryTracker;
+
+    std::unique_ptr<VfsSpace> _vfsSpace;
 
     /**
      * The vfs mode instance (created by plugin) to use. Never null.

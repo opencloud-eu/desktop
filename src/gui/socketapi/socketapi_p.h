@@ -70,6 +70,8 @@ public:
 
     void registerMonitoredDirectory(size_t systemDirectoryHash) { _monitoredDirectoriesBloomFilter.storeHash(systemDirectoryHash); }
 
+    bool vfsHelloReceived = false;
+
 private:
     BloomFilter _monitoredDirectoriesBloomFilter;
 };
@@ -128,6 +130,9 @@ public:
 
     void success(const QJsonObject &response) const;
     void failure(const QString &error) const;
+    void failure(const QString &error, const QString &code) const;
+
+    SocketListener *listener() const { return _socketListener.data(); }
 
     const QJsonObject &arguments() const { return _arguments; }
     QString command() const { return _command; }

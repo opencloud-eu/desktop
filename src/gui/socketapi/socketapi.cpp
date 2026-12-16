@@ -22,6 +22,7 @@
 #include "syncfileitem.h"
 #include "theme.h"
 #include "vfs/hydrationjob.h"
+#include "vfs/vfsaccount.h"
 
 #include <QApplication>
 #include <QCoreApplication>
@@ -32,6 +33,7 @@
 #include <QMessageBox>
 #include <QMetaMethod>
 #include <QMetaObject>
+#include <QMimeDatabase>
 #include <QScopedPointer>
 #include <QUrl>
 #include <array>
@@ -53,6 +55,43 @@ using namespace Qt::Literals::StringLiterals;
 #define MIRALL_SOCKET_API_VERSION "1.1"
 
 namespace {
+
+const auto vfsActionIds = std::to_array<QLatin1String>({QLatin1String("OPEN_APP_LINK"), QLatin1String("SHARE"), QLatin1String("COPY_PRIVATE_LINK"),
+    QLatin1String("OPEN_PRIVATE_LINK"), QLatin1String("OPEN_PRIVATE_LINK_VERSIONS")});
+
+bool isVfsAction(const QString &id)
+{
+    return std::find(vfsActionIds.cbegin(), vfsActionIds.cend(), id) != vfsActionIds.cend();
+}
+
+void replyVfs(const QSharedPointer<OCC::SocketApiJobV2> &job, const OCC::VfsReply &reply)
+{
+    if (reply) {
+        job->success(*reply);
+    } else {
+        job->failure(reply.error().message, OCC::VfsError::codeName(reply.error().code));
+    }
+}
+
+class SocketForwardingDevice : public QIODevice
+{
+public:
+    explicit SocketForwardingDevice(QLocalSocket *socket)
+        : _socket(socket)
+    {
+        connect(socket, &QLocalSocket::bytesWritten, this, &QIODevice::bytesWritten);
+    }
+
+    bool isSequential() const override { return true; }
+    qint64 bytesToWrite() const override { return _socket ? _socket->bytesToWrite() : 0; }
+
+protected:
+    qint64 readData(char *, qint64) override { return -1; }
+    qint64 writeData(const char *data, qint64 len) override { return _socket ? _socket->write(data, len) : -1; }
+
+private:
+    QPointer<QLocalSocket> _socket;
+};
 
 const QString unregisterpathMessageC()
 {
@@ -96,7 +135,11 @@ void SocketListener::sendMessage(const QString &message, bool doWait) const
         return;
     }
 
-    qCInfo(lcSocketApi) << u"Sending SocketAPI message -->" << message << u"to" << socket;
+    if (message.startsWith(QLatin1String("V2/VFS_"))) {
+        qCDebug(lcSocketApi) << u"Sending SocketAPI message -->" << message << u"to" << socket;
+    } else {
+        qCInfo(lcSocketApi) << u"Sending SocketAPI message -->" << message << u"to" << socket;
+    }
     QString localMessage = message;
     if (!localMessage.endsWith(QLatin1Char('\n'))) {
         localMessage.append(QLatin1Char('\n'));
@@ -215,7 +258,15 @@ void SocketApi::slotReadSocket()
         // Note: do NOT use QString::trimmed() here! That will also remove any trailing spaces (which _are_ part of the filename)!
         line.chop(1); // remove the '\n'
 
-        qCInfo(lcSocketApi) << u"Received SocketAPI message <--" << line << u"from" << socket;
+        if (line.startsWith(QLatin1String("VFS_STREAM:"))) {
+            handleStreamConnection(socket, line.mid(11));
+            return;
+        }
+        if (line.startsWith(QLatin1String("V2/VFS_"))) {
+            qCDebug(lcSocketApi) << u"Received SocketAPI message <--" << line << u"from" << socket;
+        } else {
+            qCInfo(lcSocketApi) << u"Received SocketAPI message <--" << line << u"from" << socket;
+        }
         const int argPos = line.indexOf(QLatin1Char(':'));
         const QString command = line.mid(0, argPos).toUpper();
         const int indexOfMethod = [&] {
@@ -692,6 +743,237 @@ void SocketApi::command_V2_HYDRATE_FILE(const QSharedPointer<SocketApiJobV2> &jo
     }
 }
 
+void SocketApi::command_V2_VFS_HELLO(const QSharedPointer<SocketApiJobV2> &job) const
+{
+    const int version = job->arguments().value(QStringLiteral("protocolVersion")).toInt();
+    job->listener()->vfsHelloReceived = version == VfsAccount::protocolVersion;
+    if (!job->listener()->vfsHelloReceived) {
+        qCWarning(lcSocketApi) << u"VFS protocol mismatch, the extension speaks" << version << u"the client" << VfsAccount::protocolVersion;
+    }
+    job->success({{QStringLiteral("protocolVersion"), VfsAccount::protocolVersion}});
+}
+
+VfsAccount *SocketApi::vfsAccountForJob(const QSharedPointer<SocketApiJobV2> &job) const
+{
+    if (!job->listener() || !job->listener()->vfsHelloReceived) {
+        job->failure(QStringLiteral("V2/VFS_HELLO with protocol version %1 is required first").arg(VfsAccount::protocolVersion), QStringLiteral("unavailable"));
+        return nullptr;
+    }
+    const QUuid uuid(job->arguments().value(QStringLiteral("account")).toString());
+    const auto accounts = AccountManager::instance()->accounts();
+    const bool known = std::any_of(accounts.cbegin(), accounts.cend(), [&uuid](const AccountStatePtr &state) { return state->account()->uuid() == uuid; });
+    if (uuid.isNull() || !known) {
+        job->failure(QStringLiteral("Unknown account %1").arg(job->arguments().value(QStringLiteral("account")).toString()), QStringLiteral("notFound"));
+        return nullptr;
+    }
+    return FolderMan::instance()->vfsAccount(uuid);
+}
+
+void SocketApi::command_V2_VFS_GET_ITEM(const QSharedPointer<SocketApiJobV2> &job) const
+{
+    if (auto *account = vfsAccountForJob(job)) {
+        replyVfs(job,
+            account->item(job->arguments().value(QStringLiteral("space")).toString(), job->arguments().value(QStringLiteral("fileId")).toString().toUtf8()));
+    }
+}
+
+void SocketApi::command_V2_VFS_LIST_ITEMS(const QSharedPointer<SocketApiJobV2> &job) const
+{
+    if (auto *account = vfsAccountForJob(job)) {
+        const auto &arguments = job->arguments();
+        replyVfs(job,
+            account->listItems(arguments.value(QStringLiteral("space")).toString(), arguments.value(QStringLiteral("parentId")).toString().toUtf8(),
+                arguments.value(QStringLiteral("cursor")).toString()));
+    }
+}
+
+void SocketApi::command_V2_VFS_GET_CHANGES(const QSharedPointer<SocketApiJobV2> &job) const
+{
+    if (auto *account = vfsAccountForJob(job)) {
+        replyVfs(job, account->changes(job->arguments().value(QStringLiteral("since")).toString()));
+    }
+}
+
+void SocketApi::command_V2_VFS_LOCAL_CHANGE(const QSharedPointer<SocketApiJobV2> &job) const
+{
+    if (auto *account = vfsAccountForJob(job)) {
+        account->localChange(job->arguments(), [job](const VfsReply &reply) { replyVfs(job, reply); });
+    }
+}
+
+void SocketApi::command_V2_VFS_HYDRATE_FILE(const QSharedPointer<SocketApiJobV2> &job)
+{
+    auto *account = vfsAccountForJob(job);
+    if (!account) {
+        return;
+    }
+    const auto &arguments = job->arguments();
+    if (!arguments.value(QStringLiteral("stream")).toBool()) {
+        job->failure(QStringLiteral("V2/VFS_HYDRATE_FILE only supports stream mode, use V2/HYDRATE_FILE with a path"), QStringLiteral("rejected"));
+        return;
+    }
+    const QString spaceId = arguments.value(QStringLiteral("space")).toString();
+    const QByteArray fileId = arguments.value(QStringLiteral("fileId")).toString().toUtf8();
+    const auto item = account->item(spaceId, fileId);
+    if (!item) {
+        replyVfs(job, item);
+        return;
+    }
+    const QString token = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    auto expiry = std::make_shared<QTimer>();
+    expiry->setSingleShot(true);
+    expiry->setInterval(VfsSpace::replyTimeout);
+    connect(expiry.get(), &QTimer::timeout, this, [this, token] {
+        const auto pending = _pendingStreams.take(token);
+        if (pending.job) {
+            pending.job->failure(QStringLiteral("The stream was not opened in time"), QStringLiteral("unavailable"));
+        }
+    });
+    expiry->start();
+    _pendingStreams.insert(token, {job, account->space(spaceId), fileId, expiry});
+    job->success({{QStringLiteral("token"), token}});
+}
+
+void SocketApi::handleStreamConnection(QLocalSocket *socket, const QString &token)
+{
+    disconnect(socket, &QLocalSocket::readyRead, this, &SocketApi::slotReadSocket);
+    _listeners.remove(socket);
+
+    const auto pending = _pendingStreams.take(token);
+    if (!pending.job) {
+        qCWarning(lcSocketApi) << u"Unknown stream token" << token;
+        socket->disconnectFromServer();
+        return;
+    }
+    pending.expiry->stop();
+    if (!pending.space) {
+        socket->disconnectFromServer();
+        pending.job->failure(QStringLiteral("The folder was unloaded"), QStringLiteral("unavailable"));
+        return;
+    }
+    auto hydration = pending.space->hydrate(pending.fileId, std::make_unique<SocketForwardingDevice>(socket), this);
+    if (!hydration) {
+        socket->disconnectFromServer();
+        replyVfs(pending.job, hydration.error());
+        return;
+    }
+    HydrationJob *job = *hydration;
+    job->setMaxPendingDeviceBytes(1024 * 1024);
+    socket->write("VFS_STREAM_BEGIN\n");
+
+    const auto connection = connect(socket, &QLocalSocket::disconnected, job, &HydrationJob::abort);
+    const auto mainJob = pending.job;
+    const auto space = pending.space;
+    const auto fileId = pending.fileId;
+    connect(job, &HydrationJob::finished, this, [job, socket = QPointer<QLocalSocket>(socket), connection, mainJob, space, fileId] {
+        disconnect(connection);
+        if (socket) {
+            socket->disconnectFromServer();
+        }
+        const auto item = space ? space->item(fileId) : VfsReply(VfsError{VfsErrorCode::Unavailable, QStringLiteral("The folder was unloaded")});
+        if (item) {
+            mainJob->success({{QStringLiteral("status"), QStringLiteral("OK")}, {QStringLiteral("item"), *item}});
+        } else {
+            replyVfs(mainJob, item);
+        }
+        job->deleteLater();
+    });
+    connect(job, &HydrationJob::error, this, [job, socket = QPointer<QLocalSocket>(socket), connection, mainJob](const QString &error) {
+        disconnect(connection);
+        if (socket) {
+            socket->abort();
+        }
+        mainJob->failure(error, job->serverUnreachable() ? QStringLiteral("unavailable") : QStringLiteral("cannotSync"));
+        job->deleteLater();
+    });
+    job->start();
+}
+
+QStringList SocketApi::localPathsForVfsItems(VfsAccount *account, const QJsonArray &items) const
+{
+    QStringList paths;
+    for (const auto &value : items) {
+        const auto object = value.toObject();
+        auto *space = account->space(object.value(QStringLiteral("space")).toString());
+        if (!space) {
+            continue;
+        }
+        const auto relativePath = space->relativePathForFileId(object.value(QStringLiteral("fileId")).toString().toUtf8());
+        if (relativePath) {
+            paths.append(space->localPath(*relativePath));
+        }
+    }
+    return paths;
+}
+
+void SocketApi::command_V2_VFS_GET_ACTIONS(const QSharedPointer<SocketApiJobV2> &job) const
+{
+    auto *account = vfsAccountForJob(job);
+    if (!account) {
+        return;
+    }
+    QJsonArray actions;
+    const QStringList paths = localPathsForVfsItems(account, job->arguments().value(QStringLiteral("items")).toArray());
+    if (!paths.isEmpty()) {
+        for (const auto &item : menuItems(paths)) {
+            if (isVfsAction(item.id)) {
+                actions.append(QJsonObject{{QStringLiteral("id"), item.id}, {QStringLiteral("text"), item.text}, {QStringLiteral("enabled"), item.enabled}});
+            }
+        }
+    }
+    job->success({{QStringLiteral("actions"), actions}});
+}
+
+void SocketApi::command_V2_VFS_RUN_ACTION(const QSharedPointer<SocketApiJobV2> &job)
+{
+    auto *account = vfsAccountForJob(job);
+    if (!account) {
+        return;
+    }
+    const QString action = job->arguments().value(QStringLiteral("action")).toString();
+    if (!isVfsAction(action)) {
+        job->failure(QStringLiteral("Unknown action %1").arg(action), QStringLiteral("rejected"));
+        return;
+    }
+    const QStringList paths = localPathsForVfsItems(account, job->arguments().value(QStringLiteral("items")).toArray());
+    if (paths.isEmpty()) {
+        job->failure(QStringLiteral("Unknown items"), QStringLiteral("notFound"));
+        return;
+    }
+    const QByteArray signature = QByteArrayLiteral("command_") + action.toUtf8() + QByteArrayLiteral("(QString,SocketListener*)");
+    const int index = staticMetaObject.indexOfMethod(signature.constData());
+    if (index == -1) {
+        job->failure(QStringLiteral("Unknown action %1").arg(action), QStringLiteral("rejected"));
+        return;
+    }
+    staticMetaObject.method(index).invoke(this, Qt::DirectConnection, Q_ARG(QString, paths.first()), Q_ARG(SocketListener *, job->listener()));
+    job->success({});
+}
+
+QStringList SocketApi::vfsItemActions(const AccountPtr &account, const SyncJournalFileRecord &record)
+{
+    QStringList out;
+    const auto &capabilities = account->capabilities();
+    if (!record.isDirectory()) {
+        const auto mimeType = QMimeDatabase().mimeTypeForFile(record.path(), QMimeDatabase::MatchExtension);
+        if (!account->appProvider().app(mimeType).defaultApplication.isEmpty()) {
+            out.append(QStringLiteral("OPEN_APP_LINK"));
+        }
+    }
+    if (capabilities.shareAPI() && (record.remotePerm().isNull() || record.remotePerm().hasPermission(RemotePermissions::CanReshare))) {
+        out.append(QStringLiteral("SHARE"));
+    }
+    if (capabilities.privateLinkPropertyAvailable()) {
+        out.append(QStringLiteral("COPY_PRIVATE_LINK"));
+        out.append(QStringLiteral("OPEN_PRIVATE_LINK"));
+    }
+    if (capabilities.versioningEnabled() && !record.isDirectory()
+        && (capabilities.privateLinkDetailsParamAvailable() || capabilities.filesSharing().sharing_roles)) {
+        out.append(QStringLiteral("OPEN_PRIVATE_LINK_VERSIONS"));
+    }
+    return out;
+}
+
 void SocketApi::command_V2_GET_CLIENT_ICON(const QSharedPointer<SocketApiJobV2> &job) const
 {
     OC_ASSERT(job);
@@ -1054,6 +1336,11 @@ void SocketApiJobV2::success(const QJsonObject &response) const
 void SocketApiJobV2::failure(const QString &error) const
 {
     doFinish({ { QStringLiteral("error"), error } });
+}
+
+void SocketApiJobV2::failure(const QString &error, const QString &code) const
+{
+    doFinish({{QStringLiteral("error"), error}, {QStringLiteral("code"), code}});
 }
 
 void SocketApiJobV2::doFinish(const QJsonObject &obj) const

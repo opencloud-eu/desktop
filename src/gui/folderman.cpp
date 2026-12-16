@@ -18,6 +18,7 @@
 #include "libsync/syncengine.h"
 #include "libsync/syncresult.h"
 #include "libsync/theme.h"
+#include "libsync/vfs/vfsaccount.h"
 #include "resources/jsontheme.h"
 
 #ifdef Q_OS_WIN
@@ -98,6 +99,11 @@ FolderMan::FolderMan()
 
     connect(AccountManager::instance(), &AccountManager::accountRemoved,
         this, &FolderMan::slotRemoveFoldersForAccount);
+    connect(AccountManager::instance(), &AccountManager::accountRemoved, this, [this](const AccountStatePtr &accountState) {
+        if (auto *account = _vfsAccounts.take(accountState->account()->uuid())) {
+            account->deleteLater();
+        }
+    });
 
     connect(_lockWatcher.data(), &LockWatcher::fileUnlocked, this, [this](const QString &path, FileSystem::LockMode) {
         if (Folder *f = folderForPath(path)) {
@@ -248,6 +254,15 @@ bool FolderMan::ensureJournalGone(const QString &journalDbFile)
 SocketApi *FolderMan::socketApi()
 {
     return _socketApi.get();
+}
+
+VfsAccount *FolderMan::vfsAccount(const QUuid &accountUuid)
+{
+    auto &account = _vfsAccounts[accountUuid];
+    if (!account) {
+        account = new VfsAccount(accountUuid, this);
+    }
+    return account;
 }
 
 void FolderMan::slotFolderCanSyncChanged()
