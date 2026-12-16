@@ -38,7 +38,7 @@ public:
     LocalInfo statTypeVirtualFile(LocalInfo &&fileInfo) override;
 
 public Q_SLOTS:
-    void fileStatusChanged(const QString &, SyncFileStatus) override;
+    void fileStatusChanged(const QString &, OCC::SyncFileStatus) override;
 
 protected:
     Result<ConvertToPlaceholderResult, QString> updateMetadata(const SyncFileItem &, const QString &, const QString &) override;

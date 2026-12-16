@@ -46,12 +46,12 @@ public:
     void startShellIntegration();
 
 public Q_SLOTS:
-    void registerAccount(const AccountPtr &a);
-    void unregisterAccount(const AccountPtr &a);
-    void slotUpdateFolderView(Folder *f);
-    void slotUnregisterPath(Folder *f);
-    void slotRegisterPath(Folder *f);
-    void broadcastStatusPushMessage(const QString &systemPath, SyncFileStatus fileStatus);
+    void registerAccount(const OCC::AccountPtr &a);
+    void unregisterAccount(const OCC::AccountPtr &a);
+    void slotUpdateFolderView(OCC::Folder *f);
+    void slotUnregisterPath(OCC::Folder *f);
+    void slotRegisterPath(OCC::Folder *f);
+    void broadcastStatusPushMessage(const QString &systemPath, OCC::SyncFileStatus fileStatus);
 
 private Q_SLOTS:
     void slotNewConnection();

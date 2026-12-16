@@ -248,7 +248,7 @@ public Q_SLOTS:
        * changes. Needs to check whether this change should trigger a new
        * sync run to be scheduled.
        */
-    void slotWatchedPathsChanged(const QSet<QString> &paths, ChangeReason reason);
+    void slotWatchedPathsChanged(const QSet<QString> &paths, OCC::Folder::ChangeReason reason);
 
     /** Ensures that the next sync performs a full local discovery. */
     void slotNextSyncFullLocalDiscovery();
@@ -269,19 +269,19 @@ private Q_SLOTS:
 
     /** Adds a error message that's not tied to a specific item.
      */
-    void slotSyncError(const QString &message, ErrorCategory category = ErrorCategory::Normal);
+    void slotSyncError(const QString &message, OCC::ErrorCategoryPrivate::ErrorCategory category = ErrorCategory::Normal);
 
-    void slotItemCompleted(const SyncFileItemPtr &);
+    void slotItemCompleted(const OCC::SyncFileItemPtr &);
 
     /** Adjust sync result based on conflict data from IssuesWidget.
      *
      * This is pretty awkward, but IssuesWidget just keeps better track
      * of conflicts across partial local discovery.
      */
-    void slotFolderConflicts(Folder *folder, const QStringList &conflictPaths);
+    void slotFolderConflicts(OCC::Folder *folder, const QStringList &conflictPaths);
 
     /** Warn users if they create a file or folder that is selective-sync excluded */
-    void warnOnNewExcludedItem(const SyncJournalFileRecord &record, QStringView path);
+    void warnOnNewExcludedItem(const OCC::SyncJournalFileRecord &record, QStringView path);
 
     /** Warn users about an unreliable folder watcher */
     void slotWatcherUnreliable(const QString &message);

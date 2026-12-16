@@ -79,10 +79,10 @@ public Q_SLOTS:
 
 protected Q_SLOTS:
     void slotAddFolder();
-    void slotEnableCurrentFolder(Folder *folder, bool terminate = false);
-    void slotForceSyncCurrentFolder(Folder *folder);
-    void slotRemoveCurrentFolder(Folder *folder);
-    void showSelectiveSyncDialog(Folder *folder);
+    void slotEnableCurrentFolder(OCC::Folder *folder, bool terminate = false);
+    void slotForceSyncCurrentFolder(OCC::Folder *folder);
+    void slotRemoveCurrentFolder(OCC::Folder *folder);
+    void showSelectiveSyncDialog(OCC::Folder *folder);
     void slotFolderWizardAccepted();
     void slotDeleteAccount();
     void slotToggleSignInState();

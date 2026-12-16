@@ -176,9 +176,9 @@ public:
 private Q_SLOTS:
     void slotComputeContentChecksum();
     // Content checksum computed, compute the transmission checksum
-    void slotComputeTransmissionChecksum(CheckSums::Algorithm contentChecksumType, const QByteArray &contentChecksum);
+    void slotComputeTransmissionChecksum(OCC::CheckSums::Algorithm contentChecksumType, const QByteArray &contentChecksum);
     // transmission checksum computed, prepare the upload
-    void slotStartUpload(CheckSums::Algorithm transmissionChecksumType, const QByteArray &transmissionChecksum);
+    void slotStartUpload(OCC::CheckSums::Algorithm transmissionChecksumType, const QByteArray &transmissionChecksum);
 
 public:
     virtual void doStartUpload() = 0;
@@ -253,7 +253,7 @@ public:
 
     void doStartUpload() override;
 public Q_SLOTS:
-    void abort(PropagatorJob::AbortType abortType) override;
+    void abort(OCC::PropagatorJob::AbortType abortType) override;
 private Q_SLOTS:
     void slotPutFinished();
     void slotUploadProgress(qint64, qint64);

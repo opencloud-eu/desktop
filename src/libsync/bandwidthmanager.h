@@ -30,11 +30,11 @@ public:
     void setCurrentUploadLimit(qint64 newCurrentUploadLimit);
 
 public Q_SLOTS:
-    void registerUploadDevice(UploadDevice *);
+    void registerUploadDevice(OCC::UploadDevice *);
     void unregisterUploadDevice(QObject *);
 
-    void registerDownloadJob(GETFileJob *);
-    void unregisterDownloadJob(GETFileJob *);
+    void registerDownloadJob(OCC::GETFileJob *);
+    void unregisterDownloadJob(OCC::GETFileJob *);
 
 private Q_SLOTS:
     void absoluteLimitTimerExpired();

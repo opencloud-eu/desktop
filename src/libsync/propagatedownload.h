@@ -88,21 +88,21 @@ public:
 private Q_SLOTS:
     /// Called when ComputeChecksum on the local file finishes,
     /// maybe the local and remote checksums are identical?
-    void conflictChecksumComputed(CheckSums::Algorithm checksumType, const QByteArray &checksum);
+    void conflictChecksumComputed(OCC::CheckSums::Algorithm checksumType, const QByteArray &checksum);
     /// Called to start downloading the remote file
     void startDownload();
     void startFullDownload();
     /// Called when the GETJob finishes
     void slotGetFinished();
     /// Called when the download's checksum header was validated
-    void transmissionChecksumValidated(CheckSums::Algorithm checksumType, const QByteArray &checksum);
+    void transmissionChecksumValidated(OCC::CheckSums::Algorithm checksumType, const QByteArray &checksum);
     /// Called when the download's checksum computation is done
-    void contentChecksumComputed(CheckSums::Algorithm checksumType, const QByteArray &checksum);
+    void contentChecksumComputed(OCC::CheckSums::Algorithm checksumType, const QByteArray &checksum);
     void downloadFinished();
     /// Called when it's time to update the db metadata
     void updateMetadata(bool isConflict);
 
-    void abort(PropagatorJob::AbortType abortType) override;
+    void abort(OCC::PropagatorJob::AbortType abortType) override;
     void slotDownloadProgress(qint64, qint64);
     void slotChecksumFail(const QString &errMsg);
 
