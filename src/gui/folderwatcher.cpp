@@ -7,6 +7,7 @@
 #include <cstdint>
 
 #include <QFlags>
+#include <QThread>
 #include <QTimer>
 
 #if defined(Q_OS_WIN)

@@ -5,7 +5,9 @@
  *
  */
 
+#include <QBuffer>
 #include <QDesktopServices>
+#include <QScopedValueRollback>
 
 #include "common/asserts.h"
 #include "libsync/creds/httpcredentials.h"

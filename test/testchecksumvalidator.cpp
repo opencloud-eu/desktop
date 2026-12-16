@@ -6,6 +6,7 @@
  */
 
 #include <QDir>
+#include <QProcess>
 #include <QString>
 #include <QTest>
 
@@ -33,7 +34,7 @@ using namespace OCC::Utility;
 
     public Q_SLOTS:
 
-        void slotUpValidated(CheckSums::Algorithm type, const QByteArray &checksum)
+        void slotUpValidated(OCC::CheckSums::Algorithm type, const QByteArray &checksum)
         {
             qDebug() << u"Checksum: " << checksum;
             QCOMPARE(_expected, checksum);

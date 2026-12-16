@@ -39,7 +39,7 @@ public:
     static QMenu *showFilterMenu(QWidget *parent, Models::SignalledQSortFilterProxyModel *model, int role, const QString &columnName);
 
 public Q_SLOTS:
-    void slotItemCompleted(Folder *folder, const SyncFileItemPtr &item);
+    void slotItemCompleted(OCC::Folder *folder, const OCC::SyncFileItemPtr &item);
     void filterDidChange();
 
 private Q_SLOTS:

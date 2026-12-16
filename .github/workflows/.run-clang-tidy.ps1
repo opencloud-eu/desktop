@@ -39,8 +39,13 @@ $sarif = Get-Content -Raw -Path $sarifFile | ConvertFrom-Json
 foreach ($run in $sarif.runs) {
     foreach ($result in $run.results) {
         foreach ($loc in $result.locations) {
-            if ($loc.physicalLocation.artifactLocation.uri) {
-                $loc.physicalLocation.artifactLocation.uri = $loc.physicalLocation.artifactLocation.uri -replace "^$([regex]::Escape($workspacePrefix))", ""
+            $uri = $loc.physicalLocation.artifactLocation.uri
+            if ($uri) {
+                if ([IO.Path]::IsPathRooted($uri)) {
+                    $uri = [IO.Path]::GetFullPath($uri)
+                }
+                $uri = $uri -replace '\\', '/'
+                $loc.physicalLocation.artifactLocation.uri = $uri -replace "^$([regex]::Escape($workspacePrefix))", ""
             }
         }
     }

@@ -44,7 +44,7 @@ public Q_SLOTS:
      * Change to another state. Applies changes to hosted UI elements (e.g., disables buttons, )
      * @param newState state to activate
      */
-    void setActiveState(SetupWizardState newState);
+    void setActiveState(OCC::Wizard::SetupWizardState newState);
 
 private:
     void removeAllItems();

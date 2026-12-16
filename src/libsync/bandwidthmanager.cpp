@@ -2,7 +2,6 @@
 // SPDX-FileCopyrightText: Markus Goetz <markus@woboq.com>
 
 #include "libsync/networkjobs/getfilejob.h"
-#include "owncloudpropagator.h"
 #include "propagateupload.h"
 
 #include <QLoggingCategory>
@@ -26,9 +25,8 @@ static qint64 relativeLimitMeasuringTimerIntervalMsec = 1000 * 2;
 //  * For relative limiting, do less measuring and more delaying+giving quota
 //  * For relative limiting, smoothen measurements
 
-BandwidthManager::BandwidthManager(OwncloudPropagator *p)
-    : QObject(p)
-    , _propagator(p)
+BandwidthManager::BandwidthManager(QObject *parent)
+    : QObject(parent)
     , _relativeLimitCurrentMeasuredDevice(nullptr)
     , _relativeUploadLimitProgressAtMeasuringRestart(0)
     , _currentUploadLimit(0)
@@ -67,8 +65,7 @@ BandwidthManager::~BandwidthManager()
 
 void BandwidthManager::registerUploadDevice(UploadDevice *p)
 {
-    _absoluteUploadDeviceList.push_back(p);
-    _relativeUploadDeviceList.push_back(p);
+    _uploadDeviceList.push_back(p);
     QObject::connect(p, &QObject::destroyed, this, &BandwidthManager::unregisterUploadDevice);
 
     if (usingAbsoluteUploadLimit()) {
@@ -86,8 +83,7 @@ void BandwidthManager::registerUploadDevice(UploadDevice *p)
 void BandwidthManager::unregisterUploadDevice(QObject *o)
 {
     auto p = reinterpret_cast<UploadDevice *>(o); // note, we might already be in the ~QObject
-    _absoluteUploadDeviceList.remove(p);
-    _relativeUploadDeviceList.remove(p);
+    _uploadDeviceList.remove(p);
     if (p == _relativeLimitCurrentMeasuredDevice) {
         _relativeLimitCurrentMeasuredDevice = nullptr;
         _relativeUploadLimitProgressAtMeasuringRestart = 0;
@@ -126,7 +122,7 @@ void BandwidthManager::unregisterDownloadJob(GETFileJob *j)
 
 void BandwidthManager::relativeUploadMeasuringTimerExpired()
 {
-    if (!usingRelativeUploadLimit() || _relativeUploadDeviceList.empty()) {
+    if (!usingRelativeUploadLimit() || _uploadDeviceList.empty()) {
         // Not in this limiting mode, just wait 1 sec to continue the cycle
         _relativeUploadDelayTimer.setInterval(1000);
         _relativeUploadDelayTimer.start();
@@ -139,7 +135,7 @@ void BandwidthManager::relativeUploadMeasuringTimerExpired()
         return;
     }
 
-    qCDebug(lcBandwidthManager) << _relativeUploadDeviceList.size() << u"Starting Delay";
+    qCDebug(lcBandwidthManager) << _uploadDeviceList.size() << u"Starting Delay";
 
     qint64 relativeLimitProgressMeasured = (_relativeLimitCurrentMeasuredDevice->_readWithProgress
                                                + _relativeLimitCurrentMeasuredDevice->_read)
@@ -168,9 +164,9 @@ void BandwidthManager::relativeUploadMeasuringTimerExpired()
     _relativeUploadDelayTimer.setInterval(realWaitTimeMsec);
     _relativeUploadDelayTimer.start();
 
-    auto deviceCount = _relativeUploadDeviceList.size();
+    auto deviceCount = _uploadDeviceList.size();
     qint64 quotaPerDevice = relativeLimitProgressDifference * (uploadLimitPercent / 100.0) / deviceCount + 1.0;
-    for (auto *ud : _relativeUploadDeviceList) {
+    for (auto *ud : _uploadDeviceList) {
         ud->setBandwidthLimited(true);
         ud->setChoked(false);
         ud->giveBandwidthQuota(quotaPerDevice);
@@ -188,16 +184,16 @@ void BandwidthManager::relativeUploadDelayTimerExpired()
         return; // oh, not actually needed
     }
 
-    if (_relativeUploadDeviceList.empty()) {
+    if (_uploadDeviceList.empty()) {
         return;
     }
 
-    qCDebug(lcBandwidthManager) << _relativeUploadDeviceList.size() << u"Starting measuring";
+    qCDebug(lcBandwidthManager) << _uploadDeviceList.size() << u"Starting measuring";
 
     // Take first device and then append it again (= we round robin all devices)
-    _relativeLimitCurrentMeasuredDevice = _relativeUploadDeviceList.front();
-    _relativeUploadDeviceList.pop_front();
-    _relativeUploadDeviceList.push_back(_relativeLimitCurrentMeasuredDevice);
+    _relativeLimitCurrentMeasuredDevice = _uploadDeviceList.front();
+    _uploadDeviceList.pop_front();
+    _uploadDeviceList.push_back(_relativeLimitCurrentMeasuredDevice);
 
     _relativeUploadLimitProgressAtMeasuringRestart = (_relativeLimitCurrentMeasuredDevice->_readWithProgress
                                                          + _relativeLimitCurrentMeasuredDevice->_read)
@@ -206,7 +202,7 @@ void BandwidthManager::relativeUploadDelayTimerExpired()
     _relativeLimitCurrentMeasuredDevice->setChoked(false);
 
     // choke all other UploadDevices
-    for (auto *ud : std::as_const(_relativeUploadDeviceList)) {
+    for (auto *ud : std::as_const(_uploadDeviceList)) {
         if (ud != _relativeLimitCurrentMeasuredDevice) {
             ud->setBandwidthLimited(true);
             ud->setChoked(true);
@@ -216,17 +212,12 @@ void BandwidthManager::relativeUploadDelayTimerExpired()
     // now we're in measuring state
 }
 
-qint64 BandwidthManager::currentUploadLimit() const
-{
-    return _currentUploadLimit;
-}
-
 void BandwidthManager::setCurrentUploadLimit(qint64 newUploadLimit)
 {
     if (newUploadLimit != _currentUploadLimit) {
         qCInfo(lcBandwidthManager) << u"Upload Bandwidth limit changed" << _currentUploadLimit << newUploadLimit;
         _currentUploadLimit = newUploadLimit;
-        for (auto *ud : _relativeUploadDeviceList) {
+        for (auto *ud : _uploadDeviceList) {
             if (newUploadLimit == 0) {
                 ud->setBandwidthLimited(false);
                 ud->setChoked(false);
@@ -335,11 +326,6 @@ void BandwidthManager::relativeDownloadDelayTimerExpired()
     // now we're in measuring state
 }
 
-qint64 BandwidthManager::currentDownloadLimit() const
-{
-    return _currentDownloadLimit;
-}
-
 void BandwidthManager::setCurrentDownloadLimit(qint64 newDownloadLimit)
 {
     if (newDownloadLimit != _currentDownloadLimit) {
@@ -364,10 +350,10 @@ void BandwidthManager::setCurrentDownloadLimit(qint64 newDownloadLimit)
 
 void BandwidthManager::absoluteLimitTimerExpired()
 {
-    if (usingAbsoluteUploadLimit() && !_absoluteUploadDeviceList.empty()) {
-        qint64 quotaPerDevice = _currentUploadLimit / _absoluteUploadDeviceList.size();
-        qCDebug(lcBandwidthManager) << quotaPerDevice << _absoluteUploadDeviceList.size() << _currentUploadLimit;
-        for (auto *device : std::as_const(_absoluteUploadDeviceList)) {
+    if (usingAbsoluteUploadLimit() && !_uploadDeviceList.empty()) {
+        qint64 quotaPerDevice = _currentUploadLimit / _uploadDeviceList.size();
+        qCDebug(lcBandwidthManager) << quotaPerDevice << _uploadDeviceList.size() << _currentUploadLimit;
+        for (auto *device : std::as_const(_uploadDeviceList)) {
             device->giveBandwidthQuota(quotaPerDevice);
             qCDebug(lcBandwidthManager) << u"Gave " << quotaPerDevice / 1024.0 << u" kB to" << device;
         }

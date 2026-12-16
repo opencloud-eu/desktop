@@ -6,6 +6,8 @@
 #include "gui/newwizard/pages/accountconfiguredwizardpage.h"
 #include "libsync/filesystem.h"
 
+#include <QDir>
+
 namespace OCC::Wizard {
 
 AccountConfiguredSetupWizardState::AccountConfiguredSetupWizardState(SetupWizardContext *context)

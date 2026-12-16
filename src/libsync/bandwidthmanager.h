@@ -14,7 +14,6 @@ namespace OCC {
 
 class UploadDevice;
 class GETFileJob;
-class OwncloudPropagator;
 
 /**
  * @brief The BandwidthManager class
@@ -24,28 +23,20 @@ class BandwidthManager : public QObject
 {
     Q_OBJECT
 public:
-    BandwidthManager(OwncloudPropagator *p);
+    BandwidthManager(QObject *parent);
     ~BandwidthManager() override;
 
-    bool usingAbsoluteUploadLimit() { return _currentUploadLimit > 0; }
-    bool usingRelativeUploadLimit() { return _currentUploadLimit < 0; }
-    bool usingAbsoluteDownloadLimit() { return _currentDownloadLimit > 0; }
-    bool usingRelativeDownloadLimit() { return _currentDownloadLimit < 0; }
-
-
-    qint64 currentDownloadLimit() const;
     void setCurrentDownloadLimit(qint64 newCurrentDownloadLimit);
-
-    qint64 currentUploadLimit() const;
     void setCurrentUploadLimit(qint64 newCurrentUploadLimit);
 
 public Q_SLOTS:
-    void registerUploadDevice(UploadDevice *);
+    void registerUploadDevice(OCC::UploadDevice *);
     void unregisterUploadDevice(QObject *);
 
-    void registerDownloadJob(GETFileJob *);
-    void unregisterDownloadJob(GETFileJob *);
+    void registerDownloadJob(OCC::GETFileJob *);
+    void unregisterDownloadJob(OCC::GETFileJob *);
 
+private Q_SLOTS:
     void absoluteLimitTimerExpired();
 
     void relativeUploadMeasuringTimerExpired();
@@ -55,16 +46,15 @@ public Q_SLOTS:
     void relativeDownloadDelayTimerExpired();
 
 private:
-    // FIXME this timer and this variable should be replaced
-    // by the propagator emitting the changed limit values to us as signal
-    OwncloudPropagator *_propagator;
+    bool usingAbsoluteUploadLimit() { return _currentUploadLimit > 0; }
+    bool usingRelativeUploadLimit() { return _currentUploadLimit < 0; }
+    bool usingAbsoluteDownloadLimit() { return _currentDownloadLimit > 0; }
+    bool usingRelativeDownloadLimit() { return _currentDownloadLimit < 0; }
 
     // for absolute up/down bw limiting
     QTimer _absoluteLimitTimer;
 
-    // FIXME merge these two lists
-    std::list<UploadDevice *> _absoluteUploadDeviceList;
-    std::list<UploadDevice *> _relativeUploadDeviceList;
+    std::list<UploadDevice *> _uploadDeviceList;
 
     QTimer _relativeUploadMeasuringTimer;
 

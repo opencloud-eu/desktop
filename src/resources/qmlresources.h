@@ -6,8 +6,8 @@
 
 #include "resources/fonticon.h"
 
+#include <QColor>
 #include <QIcon>
-#include <QtQml/QtQml>
 
 namespace OCC {
 namespace Resources {

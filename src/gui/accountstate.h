@@ -12,7 +12,7 @@
 
 #include <QByteArray>
 #include <QPointer>
-#include <QtQmlIntegration/QtQmlIntegration>
+#include <QtQmlIntegration/qqmlintegration.h>
 
 #include <memory>
 
@@ -120,7 +120,7 @@ Q_SIGNALS:
     void isSettingUpChanged();
 
 protected Q_SLOTS:
-    void slotConnectionValidatorResult(ConnectionValidator::Status status, const QStringList &errors);
+    void slotConnectionValidatorResult(OCC::ConnectionValidator::Status status, const QStringList &errors);
     void slotInvalidCredentials();
     void slotCredentialsFetched();
     void slotCredentialsAsked();

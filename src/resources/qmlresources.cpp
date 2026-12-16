@@ -3,6 +3,9 @@
 
 #include "resources/qmlresources.h"
 
+#include <QUrl>
+#include <QUrlQuery>
+
 using namespace Qt::Literals::StringLiterals;
 
 namespace {

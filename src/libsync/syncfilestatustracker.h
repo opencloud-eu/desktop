@@ -36,8 +36,8 @@ Q_SIGNALS:
     void fileStatusChanged(const QString &systemFileName, OCC::SyncFileStatus fileStatus);
 
 private Q_SLOTS:
-    void slotAboutToPropagate(const SyncFileItemSet &items);
-    void slotItemCompleted(const SyncFileItemPtr &item);
+    void slotAboutToPropagate(const OCC::SyncFileItemSet &items);
+    void slotItemCompleted(const OCC::SyncFileItemPtr &item);
     void slotSyncFinished();
     void slotSyncEngineRunningChanged();
 

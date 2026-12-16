@@ -110,7 +110,8 @@ public Q_SLOTS:
      * Asynchronous abort requires Q_EMIT of abortFinished() signal,
      * while synchronous is expected to abort immedietaly.
      */
-    virtual void abort(PropagatorJob::AbortType abortType) {
+    virtual void abort(OCC::PropagatorJob::AbortType abortType)
+    {
         if (abortType == AbortType::Asynchronous)
             Q_EMIT abortFinished();
     }
@@ -230,7 +231,7 @@ public:
 
 private Q_SLOTS:
     void slotSubJobAbortFinished();
-    bool possiblyRunNextJob(PropagatorJob *next)
+    bool possiblyRunNextJob(OCC::PropagatorJob *next)
     {
         if (next->state() == NotYetStarted) {
             connect(next, &PropagatorJob::finished, this, &PropagatorCompositeJob::slotSubJobFinished);
@@ -238,7 +239,7 @@ private Q_SLOTS:
         return next->scheduleSelfOrChild();
     }
 
-    void slotSubJobFinished(SyncFileItem::Status status);
+    void slotSubJobFinished(OCC::SyncFileItem::Status status);
     void finalize();
 
 private:
@@ -306,8 +307,8 @@ public:
 
 private Q_SLOTS:
     void start() override {};
-    void slotFirstJobFinished(SyncFileItem::Status status);
-    virtual void slotSubJobsFinished(const SyncFileItem::Status status);
+    void slotFirstJobFinished(OCC::SyncFileItem::Status status);
+    virtual void slotSubJobsFinished(const OCC::SyncFileItem::Status status);
 };
 
 /**
@@ -332,8 +333,8 @@ public:
     void addDeleteJob(PropagatorJob *job);
 
 private Q_SLOTS:
-    void slotSubJobsFinished(SyncFileItem::Status status) override;
-    void slotDirDeletionJobsFinished(SyncFileItem::Status status);
+    void slotSubJobsFinished(OCC::SyncFileItem::Status status) override;
+    void slotDirDeletionJobsFinished(OCC::SyncFileItem::Status status);
 
 private:
     PropagatorCompositeJob _dirDeletionJobs;
@@ -536,7 +537,7 @@ private Q_SLOTS:
     }
 
     /** Emit the finished signal and make sure it is only emitted once */
-    void emitFinished(SyncFileItem::Status status)
+    void emitFinished(OCC::SyncFileItem::Status status)
     {
         if (!_finishedEmited)
             Q_EMIT finished(status == SyncFileItem::Success);

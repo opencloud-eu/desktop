@@ -5,6 +5,7 @@
 #include <QAuthenticator>
 #include <QNetworkAccessManager>
 #include <QNetworkRequest>
+#include <QXmlStreamReader>
 
 #include "common/asserts.h"
 #include "networkjobs.h"

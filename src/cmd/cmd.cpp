@@ -17,6 +17,8 @@
 #include "resources/jsontheme.h"
 #include "syncengine.h"
 
+#include <QCommandLineOption>
+#include <QCommandLineParser>
 #include <QJsonObject>
 #include <QUrl>
 

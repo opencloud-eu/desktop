@@ -31,8 +31,8 @@ public:
     ~IssuesWidget() override;
 
 public Q_SLOTS:
-    void slotProgressInfo(Folder *folder, const ProgressInfo &progress);
-    void slotItemCompleted(Folder *folder, const SyncFileItemPtr &item);
+    void slotProgressInfo(OCC::Folder *folder, const OCC::ProgressInfo &progress);
+    void slotItemCompleted(OCC::Folder *folder, const OCC::SyncFileItemPtr &item);
     void filterDidChange();
 
 Q_SIGNALS:

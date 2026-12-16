@@ -6,7 +6,7 @@
 #include "opencloudresourceslib.h"
 
 #include <QIcon>
-#include <QtQmlIntegration/QtQmlIntegration>
+#include <QtQmlIntegration/qqmlintegration.h>
 
 namespace OCC::Resources {
 class OPENCLOUD_RESOURCES_EXPORT FontIcon : public QIcon

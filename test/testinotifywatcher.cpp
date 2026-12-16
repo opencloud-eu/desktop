@@ -4,6 +4,7 @@
  *          any purpose.
  *          */
 
+#include <QRandomGenerator>
 #include <QTest>
 
 #include "gui/folderwatcher_linux.h"

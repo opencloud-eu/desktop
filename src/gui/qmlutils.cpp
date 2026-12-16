@@ -10,10 +10,12 @@
 #include "resources/resources.h"
 
 #include <QClipboard>
+#include <QDir>
 #include <QMessageBox>
 #include <QQmlContext>
 #include <QQuickItem>
 #include <QQuickWidget>
+#include <QTimer>
 
 using namespace Qt::Literals::StringLiterals;
 

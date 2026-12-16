@@ -156,7 +156,7 @@ Q_SIGNALS:
     void validationFailed(const QString &errMsg);
 
 private Q_SLOTS:
-    void slotChecksumCalculated(CheckSums::Algorithm checksumType, const QByteArray &checksum);
+    void slotChecksumCalculated(OCC::CheckSums::Algorithm checksumType, const QByteArray &checksum);
 
 private:
     ComputeChecksum *prepareStart(const QByteArray &checksumHeader);

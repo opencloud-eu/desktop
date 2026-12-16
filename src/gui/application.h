@@ -52,7 +52,7 @@ public:
 
 protected Q_SLOTS:
     void slotCleanup();
-    void slotAccountStateAdded(AccountStatePtr accountState) const;
+    void slotAccountStateAdded(OCC::AccountStatePtr accountState) const;
 
 private:
     explicit Application(const QString &displayLanguage, bool debugMode);
