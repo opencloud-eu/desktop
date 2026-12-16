@@ -34,6 +34,10 @@ public:
 
     QIODevice *device() const { return _device.get(); }
 
+    void setMaxPendingDeviceBytes(qint64 bytes) { _maxPendingDeviceBytes = bytes; }
+
+    bool serverUnreachable() const;
+
 Q_SIGNALS:
     void finished();
     void error(const QString &error);
@@ -45,5 +49,6 @@ private:
     QString _fileName;
     SyncJournalFileRecord _record;
     GETFileJob *_job = nullptr;
+    qint64 _maxPendingDeviceBytes = 0;
 };
 }

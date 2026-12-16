@@ -50,6 +50,9 @@ public:
     void giveBandwidthQuota(qint64 q);
     void setBandwidthManager(BandwidthManager *bwm);
 
+    void setMaxPendingDeviceBytes(qint64 bytes) { _maxPendingDeviceBytes = bytes; }
+    qint64 writtenBytes() const { return _writtenBytes; }
+
     QString &etag() { return _etag; }
     time_t lastModified() { return _lastModified; }
 
@@ -76,6 +79,9 @@ protected:
     bool _bandwidthChoked = false; // if download is paused (won't read on readyRead())
     qint64 _bandwidthQuota = 0;
     bool _httpOk = false;
+    bool _draining = false;
+    qint64 _maxPendingDeviceBytes = 0;
+    qint64 _writtenBytes = 0;
     QPointer<BandwidthManager> _bandwidthManager = nullptr;
 };
 }

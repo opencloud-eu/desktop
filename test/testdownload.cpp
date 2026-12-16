@@ -8,8 +8,10 @@
 
 #include "libsync/owncloudpropagator.h"
 #include "libsync/syncengine.h"
+#include "libsync/vfs/hydrationjob.h"
 #include "testutils/syncenginetestutils.h"
 
+#include <QBuffer>
 #include <QTest>
 
 #ifndef Q_OS_WIN
@@ -50,6 +52,97 @@ public:
     }
 };
 
+class BufferedFakeGetReply : public FakeGetReply
+{
+    Q_OBJECT
+public:
+    using FakeGetReply::FakeGetReply;
+
+    void respond() override
+    {
+        payload = fileInfo->contentChar;
+        size = fileInfo->contentSize;
+        setHeader(QNetworkRequest::ContentLengthHeader, size);
+        setAttribute(QNetworkRequest::HttpStatusCodeAttribute, 200);
+        setRawHeader("OC-ETag", fileInfo->etag.toUtf8());
+        setRawHeader("ETag", fileInfo->etag.toUtf8());
+        setRawHeader("OC-FileId", fileInfo->fileId);
+        setRawHeader("X-OC-Mtime", QByteArray::number(fileInfo->lastModifiedInSecondsUTC()));
+        Q_EMIT metaDataChanged();
+        receive();
+    }
+
+    qint64 bytesAvailable() const override { return _buffered + QIODevice::bytesAvailable(); }
+
+    qint64 readData(char *data, qint64 maxlen) override
+    {
+        const qint64 len = std::min(_buffered, maxlen);
+        std::fill_n(data, len, payload);
+        _buffered -= len;
+        size -= len;
+        if (len > 0) {
+            QTimer::singleShot(0, this, &BufferedFakeGetReply::receive);
+        }
+        return len;
+    }
+
+private:
+    void receive()
+    {
+        if (isFinished()) {
+            return;
+        }
+        const qint64 missing = size - _buffered;
+        const qint64 received = readBufferSize() > 0 ? std::min(missing, readBufferSize() - _buffered) : missing;
+        if (received > 0) {
+            _buffered += received;
+            Q_EMIT readyRead();
+        }
+        if (_buffered == size) {
+            checkedFinished();
+        }
+    }
+
+    qint64 _buffered = 0;
+};
+
+class SlowDevice : public QIODevice
+{
+    Q_OBJECT
+public:
+    SlowDevice()
+    {
+        _drain.setInterval(1ms);
+        connect(&_drain, &QTimer::timeout, this, [this] {
+            const qint64 n = std::min<qint64>(_pending, 4_KiB);
+            if (n > 0) {
+                _pending -= n;
+                Q_EMIT bytesWritten(n);
+            }
+        });
+        _drain.start();
+    }
+
+    bool isSequential() const override { return true; }
+    qint64 bytesToWrite() const override { return _pending; }
+
+    QByteArray written;
+    qint64 maxPending = 0;
+
+protected:
+    qint64 readData(char *, qint64) override { return -1; }
+    qint64 writeData(const char *data, qint64 len) override
+    {
+        written.append(data, len);
+        _pending += len;
+        maxPending = std::max(maxPending, _pending);
+        return len;
+    }
+
+private:
+    QTimer _drain;
+    qint64 _pending = 0;
+};
 
 SyncFileItemPtr getItem(const QSignalSpy &spy, const QString &path)
 {
@@ -305,6 +398,76 @@ private Q_SLOTS:
             QCOMPARE(getItem(completeSpy, "A/resendme"_L1)->_status, SyncFileItem::NormalError);
             QVERIFY(getItem(completeSpy, "A/resendme"_L1)->_errorString.contains(serverMessage));
         }
+    }
+
+    void testHydrationIntoSlowDevice_data()
+    {
+        QTest::addColumn<qint64>("maxPendingDeviceBytes");
+        QTest::newRow("unlimited") << qint64{0};
+        QTest::newRow("16 KiB") << qint64{16_KiB};
+    }
+
+    void testHydrationIntoSlowDevice()
+    {
+        QFETCH_GLOBAL(Vfs::Mode, vfsMode);
+        QFETCH_GLOBAL(bool, filesAreDehydrated);
+        QFETCH(qint64, maxPendingDeviceBytes);
+
+        FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12(), vfsMode, filesAreDehydrated);
+        fakeFolder.remoteModifier().insert(u"A/big"_s, 128_KiB, 'B');
+        QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+        fakeFolder.setServerOverride([&](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *) -> QNetworkReply * {
+            if (op == QNetworkAccessManager::GetOperation && request.url().path().endsWith("A/big"_L1)) {
+                return new BufferedFakeGetReply(fakeFolder.remoteModifier(), op, request, this);
+            }
+            return nullptr;
+        });
+
+        auto device = std::make_unique<SlowDevice>();
+        auto *slow = device.get();
+        auto *job = new HydrationJob(fakeFolder.vfs().data(), fakeFolder.remoteModifier().find(u"A/big"_s)->fileId, std::move(device), this);
+        job->setMaxPendingDeviceBytes(maxPendingDeviceBytes);
+        QSignalSpy finished(job, &HydrationJob::finished);
+        QSignalSpy error(job, &HydrationJob::error);
+        job->start();
+        QTRY_VERIFY(!finished.isEmpty() || !error.isEmpty());
+        QVERIFY2(error.isEmpty(), qPrintable(error.value(0).value(0).toString()));
+        const qint64 size = 128_KiB;
+        QCOMPARE(slow->written.size(), size);
+        QCOMPARE(slow->written.count('B'), size);
+        if (maxPendingDeviceBytes > 0) {
+            QCOMPARE_LE(slow->maxPending, 4 * maxPendingDeviceBytes);
+        } else {
+            QCOMPARE(slow->maxPending, size);
+        }
+        delete job;
+    }
+
+    void testHydrationWithMissingBytes()
+    {
+        QFETCH_GLOBAL(Vfs::Mode, vfsMode);
+        QFETCH_GLOBAL(bool, filesAreDehydrated);
+
+        FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12(), vfsMode, filesAreDehydrated);
+        fakeFolder.remoteModifier().insert(u"A/short"_s, 4_KiB);
+        QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+        fakeFolder.setServerOverride([&](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *) -> QNetworkReply * {
+            if (op == QNetworkAccessManager::GetOperation && request.url().path().endsWith("A/short"_L1)) {
+                auto *reply = new BrokenFakeGetReply(fakeFolder.remoteModifier(), op, request, this);
+                reply->fakeSize = 1_KiB;
+                return reply;
+            }
+            return nullptr;
+        });
+
+        auto *job = new HydrationJob(fakeFolder.vfs().data(), fakeFolder.remoteModifier().find(u"A/short"_s)->fileId, std::make_unique<QBuffer>(), this);
+        QSignalSpy finished(job, &HydrationJob::finished);
+        QSignalSpy error(job, &HydrationJob::error);
+        job->start();
+        QTRY_VERIFY(!finished.isEmpty() || !error.isEmpty());
+        QVERIFY(finished.isEmpty());
+        QVERIFY(error.value(0).value(0).toString().contains("Unexpected file size"_L1));
+        delete job;
     }
 
     void testDehydrated404()
