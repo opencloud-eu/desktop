@@ -1,0 +1,25 @@
+foreach(var BUNDLE MAIN_EXECUTABLE IDENTITY ENTITLEMENTS)
+    if(NOT DEFINED ${var})
+        message(FATAL_ERROR "${var} is not set")
+    endif()
+endforeach()
+
+function(oc_codesign)
+    execute_process(COMMAND codesign --force --sign "${IDENTITY}" ${ARGN} RESULT_VARIABLE result)
+    if(NOT result EQUAL 0)
+        message(FATAL_ERROR "codesign ${ARGN} failed")
+    endif()
+endfunction()
+
+file(GLOB plugins "${BUNDLE}/Contents/PlugIns/*.so" "${BUNDLE}/Contents/PlugIns/*.dylib")
+foreach(plugin IN LISTS plugins)
+    oc_codesign("${plugin}")
+endforeach()
+
+file(GLOB executables "${BUNDLE}/Contents/MacOS/*")
+list(REMOVE_ITEM executables "${MAIN_EXECUTABLE}")
+foreach(executable IN LISTS executables)
+    oc_codesign("${executable}")
+endforeach()
+
+oc_codesign(--entitlements "${ENTITLEMENTS}" "${BUNDLE}")
