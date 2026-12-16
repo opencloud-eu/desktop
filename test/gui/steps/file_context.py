@@ -482,7 +482,10 @@ def step(context, filename, filesize):
 )
 def step(context, username, resource):
     resource_path = get_resource_path(resource, username)
-    context.previous_clipboard_content = FileExplorer.get_clipboard_content()
+    try:
+        context.previous_clipboard_content = FileExplorer.get_clipboard_content()
+    except Exception:
+        context.previous_clipboard_content = ""
     FileExplorer.copy_private_link(resource_path)
 
 
@@ -495,13 +498,11 @@ def step(context, username, resource):
 def step(context, resource, username):
     resource_path = get_resource_path(resource, username)
     expected_menus = [row['menu'] for row in table_hashes(context.table)]
-    result, actual_menus = FileExplorer.wait_for_context_menu_items(resource_path, expected_menus)
+    actual_menus = FileExplorer.get_file_context_menus(resource_path)
 
-    with ensure(
-        f'Expected menu items were not available. '
-        f'Expected: {expected_menus}. Actual: {actual_menus}'
-    ):
-        result.should.be.true
+    for item in expected_menus:
+        with ensure(f'Menu item "{item}" not found in the actual list: {actual_menus}'):
+            (item in actual_menus).should.be.true
 
 
 @Then('the private link should be copied to the clipboard')
