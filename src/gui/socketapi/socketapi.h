@@ -34,6 +34,13 @@ class OPENCLOUD_GUI_EXPORT SocketApi : public QObject
     Q_OBJECT
 
 public:
+    struct MenuItem
+    {
+        QString id;
+        QString text;
+        bool enabled = true;
+    };
+
     explicit SocketApi(QObject *parent = nullptr);
     ~SocketApi() override;
 
@@ -116,8 +123,8 @@ private:
     /** Sends translated/branded strings that may be useful to the integration */
     Q_INVOKABLE void command_GET_STRINGS(const QString &argument, OCC::SocketListener *listener);
 
-    // Sends the context menu options relating to sharing to listener
-    void sendSharingContextMenuOptions(const FileData &fileData, SocketListener *listener);
+    QList<MenuItem> sharingMenuItems(const FileData &fileData) const;
+    QList<MenuItem> menuItems(const QStringList &files) const;
 
     /** Send the list of menu item. (added in version 1.1)
      * argument is a list of files for which the menu should be shown, separated by '\x1e'
