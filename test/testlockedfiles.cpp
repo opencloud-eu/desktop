@@ -188,6 +188,45 @@ private Q_SLOTS:
         QVERIFY(fakeFolder.applyLocalModificationsAndSync());
         QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
     }
+
+    // https://github.com/opencloud-eu/desktop/issues/1300
+    void testRemoteRenameOfDirectoryWithLockedFile()
+    {
+        QFETCH_GLOBAL(Vfs::Mode, vfsMode);
+        QFETCH_GLOBAL(bool, filesAreDehydrated);
+
+        FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12(), vfsMode, filesAreDehydrated);
+
+        if (filesAreDehydrated) {
+            // a dehydrated file can not be opened without hydrating it
+            fakeFolder.localModifier().appendByte(QStringLiteral("A/a1"));
+            QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+        }
+
+        fakeFolder.remoteModifier().rename(QStringLiteral("A"), QStringLiteral("A_renamed"));
+        auto handle = makeHandle(fakeFolder.localPath() + QStringLiteral("A/a1"), 0);
+        QVERIFY(handle);
+
+        {
+            ItemCompletedSpy completeSpy(fakeFolder);
+            QVERIFY(!fakeFolder.applyLocalModificationsAndSync());
+            const auto item = completeSpy.findItem(QStringLiteral("A_renamed"));
+            QVERIFY(item);
+            // a soft error is retried without being blacklisted
+            QCOMPARE(item->_status, SyncFileItem::SoftError);
+            QVERIFY2(item->_errorString.contains(QStringLiteral("may be in use")), qPrintable(item->_errorString));
+        }
+        // only this category is wiped when the client starts again
+        QCOMPARE(fakeFolder.syncJournal().errorBlacklistEntry(QStringLiteral("A"))._errorCategory, SyncJournalErrorBlacklistRecord::Category::LocalSoftError);
+
+        handle.close();
+
+        // what the Folder constructor does when the client starts again,
+        // otherwise the rename is retried once the blacklist entry has expired
+        fakeFolder.syncJournal().wipeErrorBlacklistCategory(SyncJournalErrorBlacklistRecord::Category::LocalSoftError);
+        QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+        QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
+    }
 #endif
 };
 
