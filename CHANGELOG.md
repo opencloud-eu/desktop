@@ -1,13 +1,18 @@
 # Changelog
 
-## [5.0.1](https://github.com/opencloud-eu/desktop/releases/tag/v5.0.1) - 2026-12-17
+## [6.0.0](https://github.com/opencloud-eu/desktop/releases/tag/v6.0.0) - 2026-12-17
 
 ### ❤️ Thanks to all contributors! ❤️
 
 @Bardan2, @Scafir, @TheOneRing, @fracturehill, @prashant-gurung899, @shribisha613, @treee111
 
+### 💥 Breaking changes
+
+- ci: use the 6.0 craft cache with Qt 6.12.1 [[#1341](https://github.com/opencloud-eu/desktop/pull/1341)]
+
 ### 🐛 Bug Fixes
 
+- fix: match the app provider by file extension only [[#1342](https://github.com/opencloud-eu/desktop/pull/1342)]
 - fix: fully qualify invokable argument types for moc [[#1349](https://github.com/opencloud-eu/desktop/pull/1349)]
 - fix: fully qualify slot argument types for moc [[#1348](https://github.com/opencloud-eu/desktop/pull/1348)]
 - fix: fully qualify signal argument types for moc [[#1344](https://github.com/opencloud-eu/desktop/pull/1344)]
@@ -16,10 +21,6 @@
 - Use the AppImage integration desktop file name for notifications and app id [[#1330](https://github.com/opencloud-eu/desktop/pull/1330)]
 - CmdOptions: Always load the system excludes [[#1301](https://github.com/opencloud-eu/desktop/pull/1301)]
 - CmdOptions: Use correct user input for upload limit [[#1299](https://github.com/opencloud-eu/desktop/pull/1299)]
-
-### 📦️ Dependencies
-
-- ci: use the 6.0 craft cache with Qt 6.12.1 [[#1341](https://github.com/opencloud-eu/desktop/pull/1341)]
 
 ## [5.0.0](https://github.com/opencloud-eu/desktop/releases/tag/v5.0.0) - 2026-12-02
 
