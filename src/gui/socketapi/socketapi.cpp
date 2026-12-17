@@ -996,7 +996,7 @@ QList<SocketApi::MenuItem> SocketApi::menuItems(const QStringList &files) const
 void SocketApi::command_GET_MENU_ITEMS(const QString &argument, OCC::SocketListener *listener)
 {
     listener->sendMessage(u"GET_MENU_ITEMS:BEGIN"_s);
-    for (const auto &item : menuItems(split(argument))) {
+    for (const auto &item : Utility::asConstRange(menuItems(split(argument)))) {
         if (item.id == "SEPARATOR"_L1) {
             listener->sendMessage(u"MENU_SEPARATOR:d::"_s);
         } else {
