@@ -12,6 +12,39 @@ with your computer.
 
 - Please have a look at our releases https://github.com/opencloud-eu/desktop/releases
 
+#### Windows
+
+The recommended way to install `OpenCloud Desktop` on Windows is the
+[Microsoft Store](https://apps.microsoft.com/detail/9pbx43hcmldq?mode=direct).
+Packages from the Store are signed by Microsoft and are updated automatically.
+
+The releases also provide `.msix` packages (`x86_64` and `arm64`). They are
+signed with a test certificate that Windows does not trust by default, so
+the certificate has to be trusted once on each computer before the package
+can be installed.
+
+Using the graphical interface:
+
+1. Right-click the `.msix` file, open **Properties** and the **Digital Signatures** tab.
+2. Select the signature, then click **Details**, **View Certificate** and **Install Certificate...**
+3. Choose **Local Machine** (administrator rights are required).
+4. Choose **Place all certificates in the following store**, click **Browse...** and select **Trusted People**.
+5. Double-click the `.msix` file to install it.
+
+Using PowerShell, run as administrator in the folder of the downloaded package
+(replace the file name with the one you downloaded):
+
+```powershell
+$cert = (Get-AuthenticodeSignature .\OpenCloud_Desktop-vX.Y.Z-x86_64.msix).SignerCertificate
+$store = New-Object System.Security.Cryptography.X509Certificates.X509Store("TrustedPeople", "LocalMachine")
+$store.Open("ReadWrite"); $store.Add($cert); $store.Close()
+Add-AppxPackage .\OpenCloud_Desktop-vX.Y.Z-x86_64.msix
+```
+
+If the installation still fails with a certificate trust error (`0x800B0109`),
+the test certificate was issued by a test root certificate authority, which
+then also has to be added to **Trusted Root Certification Authorities**.
+
 ### Source code
 
 The `OpenCloud Desktop` is developed in Git. Since Git makes it easy to
