@@ -64,13 +64,12 @@ const QLatin1Char RecordSeparator()
     return QLatin1Char('\x1e');
 }
 
-QStringList split(const QString &data)
+auto split(QStringView data)
 {
-    // TODO: string ref?
     return data.split(RecordSeparator());
 }
 
-static QString buildMessage(const QString &verb, const QString &path, const QString &status = QString())
+QString buildMessage(const QString &verb, const QString &path, const QString &status = QString())
 {
     QString msg(verb);
 
@@ -531,7 +530,7 @@ void SocketApi::copyUrlToClipboard(const QUrl &link)
 
 void SocketApi::command_MAKE_AVAILABLE_LOCALLY(const QString &filesArg, SocketListener *)
 {
-    const QStringList files = split(filesArg);
+    const auto files = split(filesArg);
 
     for (const auto &file : files) {
         auto data = FileData::get(file);
@@ -550,7 +549,7 @@ void SocketApi::command_MAKE_AVAILABLE_LOCALLY(const QString &filesArg, SocketLi
 /* Go over all the files and replace them by a virtual file */
 void SocketApi::command_MAKE_ONLINE_ONLY(const QString &filesArg, SocketListener *)
 {
-    const QStringList files = split(filesArg);
+    const auto files = split(filesArg);
 
     for (const auto &file : files) {
         auto data = FileData::get(file);
@@ -784,17 +783,15 @@ QList<SocketApi::MenuItem> SocketApi::sharingMenuItems(const FileData &fileData)
     return items;
 }
 
-SocketApi::FileData SocketApi::FileData::get(const QString &localFile)
+SocketApi::FileData SocketApi::FileData::get(QStringView localFile)
 {
     FileData data;
 
-    data.localPath = QDir::cleanPath(localFile);
+    data.localPath = QDir::cleanPath(localFile.toString());
     if (data.localPath.endsWith(QLatin1Char('/')))
         data.localPath.chop(1);
 
     data.folder = FolderMan::instance()->folderForPath(data.localPath, &data.folderRelativePath);
-    if (!data.folder)
-        return data;
     return data;
 }
 
@@ -828,7 +825,7 @@ bool SocketApi::FileData::isValid() const
     return folder;
 }
 
-QList<SocketApi::MenuItem> SocketApi::menuItems(const QStringList &files) const
+QList<SocketApi::MenuItem> SocketApi::menuItems(const QList<QStringView> &files) const
 {
     QList<MenuItem> items;
 
@@ -916,7 +913,7 @@ QList<SocketApi::MenuItem> SocketApi::menuItems(const QStringList &files) const
     // syncFolder will be null if files are in different folders.
     Folder *folder = nullptr;
     for (const auto &file : files) {
-        auto f = FolderMan::instance()->folderForPath(file);
+        auto f = FolderMan::instance()->folderForPath(file.toString());
         if (f != folder) {
             if (!folder) {
                 folder = f;
