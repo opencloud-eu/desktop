@@ -37,8 +37,6 @@ namespace Utility {
     /** Translated text for "free up local space" (and unpinning the item) */
     QString vfsFreeSpaceActionText();
 
-    void startShellIntegration();
-
     QString socketApiSocketPath();
 
     bool isInstalledByStore();

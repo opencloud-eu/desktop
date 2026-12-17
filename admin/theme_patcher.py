@@ -139,14 +139,6 @@ class Patcher(object):
         })
         infoPlist.write_text(content)
 
-        infoPlist = self.bundleRoot / "Contents/PlugIns/FinderSyncExt.appex/Contents/Info.plist"
-        content = infoPlist.read_text()
-        content = Patcher.replaceAll(content, {
-            "<string>OpenCloud Desktop Extensions</string>": f"<string>{self.applicationDisplayName} Extensions</string>",
-            "eu.opencloud.desktop": self.organizationDomain,
-        })
-        infoPlist.write_text(content)
-
     def patchMackPkg(self):
         for script in ["macosx.pkgproj", "pre_install.sh", "post_install.sh"]:
             script = self.installDir / "OpenCloudAssets" / script
