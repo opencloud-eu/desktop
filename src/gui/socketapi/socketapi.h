@@ -68,7 +68,7 @@ private:
     // actions.
     struct FileData
     {
-        static FileData get(const QString &localFile);
+        static FileData get(QStringView localFile);
         SyncFileStatus syncFileStatus() const;
         SyncJournalFileRecord journalRecord() const;
         FileData parentFolder() const;
@@ -124,7 +124,7 @@ private:
     Q_INVOKABLE void command_GET_STRINGS(const QString &argument, OCC::SocketListener *listener);
 
     QList<MenuItem> sharingMenuItems(const FileData &fileData) const;
-    QList<MenuItem> menuItems(const QStringList &files) const;
+    QList<MenuItem> menuItems(const QList<QStringView> &files) const;
 
     /** Send the list of menu item. (added in version 1.1)
      * argument is a list of files for which the menu should be shown, separated by '\x1e'
