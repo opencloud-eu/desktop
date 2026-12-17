@@ -518,22 +518,22 @@ Fájlszinkronizáló asztali segédprogram.</translation>
 <context>
     <name>OCC::AbstractNetworkJob</name>
     <message>
-        <location filename="../src/libsync/abstractnetworkjob.cpp" line="36"/>
+        <location filename="../src/libsync/abstractnetworkjob.cpp" line="37"/>
         <source>Operation canceled</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/libsync/abstractnetworkjob.cpp" line="267"/>
+        <location filename="../src/libsync/abstractnetworkjob.cpp" line="268"/>
         <source>Connection timed out</source>
         <translation>A kapcsolat időtúllépés miatt megszakadt</translation>
     </message>
     <message>
-        <location filename="../src/libsync/abstractnetworkjob.cpp" line="269"/>
+        <location filename="../src/libsync/abstractnetworkjob.cpp" line="270"/>
         <source>Unknown error: network reply was deleted</source>
         <translation>Ismeretlen hiba: a hálózati válasz törölve lett</translation>
     </message>
     <message>
-        <location filename="../src/libsync/abstractnetworkjob.cpp" line="375"/>
+        <location filename="../src/libsync/abstractnetworkjob.cpp" line="376"/>
         <source>Server replied &quot;%1 %2&quot; to &quot;%3 %4&quot;</source>
         <translation>A szerver a(z) &quot;%3 %4&quot; kérésre &quot;%1 %2&quot; választ adott</translation>
     </message>
@@ -590,113 +590,113 @@ Fájlszinkronizáló asztali segédprogram.</translation>
         <translation>Szinkronizálási kapcsolatok</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="185"/>
-        <location filename="../src/gui/accountsettings.cpp" line="458"/>
+        <location filename="../src/gui/accountsettings.cpp" line="186"/>
+        <location filename="../src/gui/accountsettings.cpp" line="459"/>
         <source>Cancel</source>
         <translation>Mégsem</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="128"/>
+        <location filename="../src/gui/accountsettings.cpp" line="129"/>
         <source>Choose what to sync</source>
         <translation>Válassza ki, mit szinkronizáljon</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="178"/>
+        <location filename="../src/gui/accountsettings.cpp" line="179"/>
         <source>Confirm removal of Space</source>
         <translation>Space eltávolításának megerősítése</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="179"/>
+        <location filename="../src/gui/accountsettings.cpp" line="180"/>
         <source>&lt;p&gt;Do you really want to stop syncing the Space »%1«?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This will &lt;b&gt;not&lt;/b&gt; delete any files.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Biztosan le akarja állítani a(z) »%1« Space szinkronizálását?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Megjegyzés:&lt;/b&gt; Ez &lt;b&gt;nem&lt;/b&gt; törli a fájlokat.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="184"/>
+        <location filename="../src/gui/accountsettings.cpp" line="185"/>
         <source>Remove Space</source>
         <translation>Space eltávolítása</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="221"/>
+        <location filename="../src/gui/accountsettings.cpp" line="222"/>
         <source>Sync Running</source>
         <translation>Szinkronizálás folyamatban</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="221"/>
+        <location filename="../src/gui/accountsettings.cpp" line="222"/>
         <source>The sync operation is running.&lt;br/&gt;Do you want to stop it?</source>
         <translation>A szinkronizálás folyamatban van.&lt;br/&gt;Le kívánja állítani?</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="244"/>
+        <location filename="../src/gui/accountsettings.cpp" line="245"/>
         <source>Sync paused by user</source>
         <translation>Szinkronizálás szüneteltetve a felhasználó által</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="253"/>
+        <location filename="../src/gui/accountsettings.cpp" line="254"/>
         <source>Internet connection is metered</source>
         <translation>Az internetkapcsolat mért adatforgalmú</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="254"/>
+        <location filename="../src/gui/accountsettings.cpp" line="255"/>
         <source>Synchronization is paused because the Internet connection is a metered connection&lt;p&gt;Do you really want to force a Synchronization now?</source>
         <translation>A szinkronizálás szünetel, mert az internetkapcsolat mért adatforgalmú.&lt;p&gt;Biztosan kényszeríteni akarja a szinkronizálást most?</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="277"/>
+        <location filename="../src/gui/accountsettings.cpp" line="278"/>
         <source>User triggered force sync</source>
         <translation>Felhasználó által kezdeményezett kényszerített szinkronizálás</translation>
     </message>
     <message>
-        <location filename="../src/gui/notifications/notificationmanager.cpp" line="86"/>
+        <location filename="../src/gui/notifications/notificationmanager.cpp" line="87"/>
         <source>Mark as read</source>
         <translation>Olvasottnak jelölés</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="316"/>
+        <location filename="../src/gui/accountsettings.cpp" line="317"/>
         <source>Connected</source>
         <translation>Csatlakoztatva</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="324"/>
+        <location filename="../src/gui/accountsettings.cpp" line="325"/>
         <source>Signed out</source>
         <translation>Kijelentkezve</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="328"/>
+        <location filename="../src/gui/accountsettings.cpp" line="329"/>
         <source>Captive portal prevents connections to the server.</source>
         <translation>A fogva tartó portál megakadályozza a szerverrel való kapcsolatot.</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="330"/>
+        <location filename="../src/gui/accountsettings.cpp" line="331"/>
         <source>Sync is paused due to metered internet connection</source>
         <translation>A szinkronizálás szünetel a mért adatforgalmú kapcsolat miatt</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="332"/>
+        <location filename="../src/gui/accountsettings.cpp" line="333"/>
         <source>Connecting...</source>
         <translation>Csatlakozás...</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="336"/>
+        <location filename="../src/gui/accountsettings.cpp" line="337"/>
         <source>Disconnected</source>
         <translation>Szétkapcsolva</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="452"/>
+        <location filename="../src/gui/accountsettings.cpp" line="453"/>
         <source>Confirm Account Removal</source>
         <translation>Fiók eltávolításának megerősítése</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="453"/>
+        <location filename="../src/gui/accountsettings.cpp" line="454"/>
         <source>&lt;p&gt;Do you really want to remove the connection to the account %1«?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This will &lt;b&gt;not&lt;/b&gt; delete any files.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Biztosan el kívánja távolítani a(z) %1« fiókhoz való kapcsolatot?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Megjegyzés:&lt;/b&gt; Ez &lt;b&gt;nem&lt;/b&gt; törli a fájlokat.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="457"/>
+        <location filename="../src/gui/accountsettings.cpp" line="458"/>
         <source>Remove connection</source>
         <translation>Kapcsolat eltávolítása</translation>
     </message>
     <message>
-        <location filename="../src/gui/accountsettings.cpp" line="313"/>
+        <location filename="../src/gui/accountsettings.cpp" line="314"/>
         <source>The server version %1 is unsupported! Proceed at your own risk.</source>
         <translation>A(z) %1-es szerververzió nem támogatott! A folytatás saját felelősségre történik.</translation>
     </message>
@@ -1038,97 +1038,97 @@ Ez azt jelenti, hogy a szinkronizáló kliens nem tölti fel azonnal a helyi vá
 <context>
     <name>OCC::FolderMan</name>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="234"/>
+        <location filename="../src/gui/folderman.cpp" line="235"/>
         <source>Could not reset folder state</source>
         <translation>Nem sikerült visszaállítani a mappa állapotát</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="235"/>
+        <location filename="../src/gui/folderman.cpp" line="236"/>
         <source>An old sync journal %1 was found, but could not be removed. Please make sure that no application is currently using it.</source>
         <translation>A(z) %1 régi szinkronizálási napló megtalálható, de nem sikerült eltávolítani. Győződjön meg arról, hogy egyetlen alkalmazás sem használja jelenleg.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="297"/>
+        <location filename="../src/gui/folderman.cpp" line="298"/>
         <source>Account disconnected or paused</source>
         <translation>A fiók lecsatlakoztatva vagy szüneteltetva</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="441"/>
+        <location filename="../src/gui/folderman.cpp" line="442"/>
         <source>Folder is about to be removed</source>
         <translation>A mappa hamarosan eltávolításra kerül</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="464"/>
+        <location filename="../src/gui/folderman.cpp" line="465"/>
         <source> (backup)</source>
         <translation> (biztonsági mentés)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="469"/>
+        <location filename="../src/gui/folderman.cpp" line="470"/>
         <source> (backup %1)</source>
         <translation> (biztonsági mentés %1)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="510"/>
+        <location filename="../src/gui/folderman.cpp" line="511"/>
         <source>Sync was successful, unresolved conflicts.</source>
         <translation>A szinkronizálás sikeres volt, megoldatlan konfliktusokkal.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="519"/>
+        <location filename="../src/gui/folderman.cpp" line="520"/>
         <source>%1 (Sync is paused)</source>
         <translation>%1 (Szinkronizálás szünetel)</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="530"/>
+        <location filename="../src/gui/folderman.cpp" line="531"/>
         <source>The folder »%1« is already in use by application %2!</source>
         <translation>A(z) »%1« mappa már használatban van a(z) %2 alkalmazás által!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="543"/>
+        <location filename="../src/gui/folderman.cpp" line="544"/>
         <source>The folder »%1« is already in use by another account.</source>
         <translation>A(z) »%1« mappa már használatban van egy másik fiók által.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="619"/>
+        <location filename="../src/gui/folderman.cpp" line="620"/>
         <source>The local folder »%1« already contains a folder used in a folder sync connection. Please pick another local folder!</source>
         <translation>A(z) »%1« helyi mappa már tartalmaz egy szinkronizálási kapcsolatban használt mappát. Kérjük válasszon másik helyi mappát!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="625"/>
+        <location filename="../src/gui/folderman.cpp" line="626"/>
         <source>The local folder »%1« is already contained in a folder used in a folder sync connection. Please pick another local folder!</source>
         <translation>A(z) »%1« helyi mappa már benne van egy szinkronizálási kapcsolatban használt mappában. Kérjük válasszon másik helyi mappát!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="633"/>
+        <location filename="../src/gui/folderman.cpp" line="634"/>
         <source>Please pick another local folder for »%1«.</source>
         <translation>Kérjük válasszon másik helyi mappát a(z) »%1« számára.</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="558"/>
+        <location filename="../src/gui/folderman.cpp" line="559"/>
         <source>No valid folder selected!</source>
         <translation>Nem lett érvényes mappa kiválasztva!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="576"/>
+        <location filename="../src/gui/folderman.cpp" line="577"/>
         <source>The selected path does not exist!</source>
         <translation>A kiválasztott elérési út nem létezik!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="580"/>
+        <location filename="../src/gui/folderman.cpp" line="581"/>
         <source>The folder »%1« is used in a folder sync connection!</source>
         <translation>A(z) »%1« mappa használatban van egy szinkronizálási kapcsolatban!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="586"/>
+        <location filename="../src/gui/folderman.cpp" line="587"/>
         <source>The selected path is not a folder!</source>
         <translation>A kiválasztott elérési út nem mappa!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="590"/>
+        <location filename="../src/gui/folderman.cpp" line="591"/>
         <source>You have no permission to write to the selected folder!</source>
         <translation>Nincs jogosultsága írni a kiválasztott mappába!</translation>
     </message>
     <message>
-        <location filename="../src/gui/folderman.cpp" line="616"/>
+        <location filename="../src/gui/folderman.cpp" line="617"/>
         <source>There is already a sync from the server to this local folder. Please pick another local folder!</source>
         <translation>Már létezik szinkronizálás a szerverről ebbe a helyi mappába. Kérjük válasszon másik helyi mappát!</translation>
     </message>
@@ -1421,7 +1421,7 @@ Azok az elemek, amelyeknél a törlés engedélyezett, törlésre kerülnek, ha 
 <context>
     <name>OCC::IssuesWidget</name>
     <message>
-        <location filename="../src/gui/issueswidget.cpp" line="349"/>
+        <location filename="../src/gui/issueswidget.cpp" line="350"/>
         <source>Filter</source>
         <translation>Szűrő</translation>
     </message>
@@ -1436,17 +1436,17 @@ Azok az elemek, amelyeknél a törlés engedélyezett, törlésre kerülnek, ha 
         <translation>Túl sok probléma volt. Nem mindegyik lesz látható itt.</translation>
     </message>
     <message>
-        <location filename="../src/gui/issueswidget.cpp" line="225"/>
+        <location filename="../src/gui/issueswidget.cpp" line="226"/>
         <source>Reset column sizes</source>
         <translation>Oszlopszélességek alaphelyzetbe állítása</translation>
     </message>
     <message>
-        <location filename="../src/gui/issueswidget.cpp" line="259"/>
+        <location filename="../src/gui/issueswidget.cpp" line="260"/>
         <source>Filter menu</source>
         <translation>Szűrő menü</translation>
     </message>
     <message>
-        <location filename="../src/gui/issueswidget.cpp" line="261"/>
+        <location filename="../src/gui/issueswidget.cpp" line="262"/>
         <source>Account</source>
         <translation>Felhasználói fiók</translation>
     </message>
@@ -1521,12 +1521,12 @@ Figyelje, hogy a parancssori naplózási beállítások felülírják ezeket.</t
         <translation>Összes</translation>
     </message>
     <message>
-        <location filename="../src/gui/issueswidget.cpp" line="279"/>
+        <location filename="../src/gui/issueswidget.cpp" line="280"/>
         <source>Reset Filters</source>
         <translation>Szűrők alaphelyzetbe állítása</translation>
     </message>
     <message>
-        <location filename="../src/gui/issueswidget.cpp" line="364"/>
+        <location filename="../src/gui/issueswidget.cpp" line="365"/>
         <source>Status Filter:</source>
         <translation>Állapot szűrő:</translation>
     </message>
@@ -1819,7 +1819,7 @@ Figyelje, hogy a parancssori naplózási beállítások felülírják ezeket.</t
 <context>
     <name>OCC::OwncloudPropagator</name>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="720"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="721"/>
         <source>The file »%1« is currently in use</source>
         <translation>A(z) »%1« fájl jelenleg használatban van</translation>
     </message>
@@ -1940,12 +1940,12 @@ Figyelje, hogy a parancssori naplózási beállítások felülírják ezeket.</t
 <context>
     <name>OCC::PropagateDirectory</name>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1095"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="1096"/>
         <source>Error updating metadata: %1</source>
         <translation>Hiba a metaadatok frissítésekor: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1098"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="1099"/>
         <source>The folder »%1« is currently in use</source>
         <translation>A(z) »%1« mappa jelenleg használatban van</translation>
     </message>
@@ -2021,7 +2021,7 @@ Figyelje, hogy a parancssori naplózási beállítások felülírják ezeket.</t
 <context>
     <name>OCC::PropagateItemJob</name>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="201"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="202"/>
         <source>; Restoration Failed: %1</source>
         <translation>; A visszaállítás sikertelen: %1</translation>
     </message>
@@ -2158,12 +2158,12 @@ Figyelje, hogy a parancssori naplózási beállítások felülírják ezeket.</t
 <context>
     <name>OCC::PropagateUpdateMetaDataJob</name>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1277"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="1278"/>
         <source>Could not update file: %1</source>
         <translation>Nem sikerült frissíteni a fájlt: %1</translation>
     </message>
     <message>
-        <location filename="../src/libsync/owncloudpropagator.cpp" line="1280"/>
+        <location filename="../src/libsync/owncloudpropagator.cpp" line="1281"/>
         <source>The file »%1« is currently in use</source>
         <translation>A(z) »%1« fájl jelenleg használatban van</translation>
     </message>
@@ -2311,33 +2311,33 @@ Figyelje, hogy a parancssori naplózási beállítások felülírják ezeket.</t
         <translation>Helyi tevékenységek táblázata</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="52"/>
-        <location filename="../src/gui/protocolwidget.cpp" line="58"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="53"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="59"/>
         <source>Account</source>
         <translation>Felhasználói fiók</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="86"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="87"/>
         <source>Filter menu</source>
         <translation>Szűrő menü</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="101"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="102"/>
         <source>Actions menu</source>
         <translation>Műveletek menü</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="160"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="161"/>
         <source>Sort ascending by %1</source>
         <translation>Növekvő sorrend %1 szerint</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="164"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="165"/>
         <source>Sort descending by %1</source>
         <translation>Csökkenő sorrend %1 szerint</translation>
     </message>
     <message>
-        <location filename="../src/gui/protocolwidget.cpp" line="186"/>
+        <location filename="../src/gui/protocolwidget.cpp" line="187"/>
         <source>Retry sync</source>
         <translation>Szinkronizálás újrapróbálása</translation>
     </message>
@@ -2528,53 +2528,53 @@ Figyelje, hogy a parancssori naplózási beállítások felülírják ezeket.</t
 <context>
     <name>OCC::SyncEngine</name>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="143"/>
+        <location filename="../src/libsync/syncengine.cpp" line="144"/>
         <source>%1 (skipped due to earlier error, trying again in %2)</source>
         <translation>%1 (korábbi hiba miatt kihagyva, újrapróbálás %2 múlva)</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="315"/>
+        <location filename="../src/libsync/syncengine.cpp" line="316"/>
         <source>Only %1 are available, need at least %2 to start</source>
         <comment>Placeholders are postfixed with file sizes using Utility::octetsToString()</comment>
         <translation>Csak %1 érhető el, az indításhoz legalább %2 szükséges</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="343"/>
+        <location filename="../src/libsync/syncengine.cpp" line="344"/>
         <source>Unable to open or create the local sync database. Make sure you have write access in the sync folder.</source>
         <translation>Nem lehet megnyitni vagy létrehozni a helyi szinkronizálási adatbázist. Győződjön meg arról, hogy írási jogosultsága van a szinkronizálási mappában.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="757"/>
+        <location filename="../src/libsync/syncengine.cpp" line="758"/>
         <source>Disk space is low: Downloads that would reduce free space below %1 were skipped.</source>
         <translation>A lemezterület alacsony: A(z) %1 alá csökkentő letöltések ki lettek hagyva.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="764"/>
+        <location filename="../src/libsync/syncengine.cpp" line="765"/>
         <source>Space quota exceeded. Please contact the Administrator of this space.</source>
         <translation>A tárhelykvóta túllépve. Kérjük lépjen kapcsolatba a tárterület rendszergazdájával.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="255"/>
+        <location filename="../src/libsync/syncengine.cpp" line="256"/>
         <source>Unresolved conflict.</source>
         <translation>Megoldatlan ütközés.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="365"/>
+        <location filename="../src/libsync/syncengine.cpp" line="366"/>
         <source>Unable to read the blacklist from the local database</source>
         <translation>Nem lehet beolvasni a tiltólistát a helyi adatbázisból</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="391"/>
+        <location filename="../src/libsync/syncengine.cpp" line="392"/>
         <source>Unable to read from the sync journal.</source>
         <translation>Nem lehet olvasni a szinkronizálási naplóból.</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="460"/>
+        <location filename="../src/libsync/syncengine.cpp" line="461"/>
         <source>Cannot open the sync journal</source>
         <translation>Nem lehet megnyitni a szinkronizálási naplót</translation>
     </message>
     <message>
-        <location filename="../src/libsync/syncengine.cpp" line="740"/>
+        <location filename="../src/libsync/syncengine.cpp" line="741"/>
         <source>Aborted due to: %1</source>
         <translation>Megszakítva: %1</translation>
     </message>
@@ -2803,12 +2803,12 @@ Figyelje, hogy a parancssori naplózási beállítások felülírják ezeket.</t
 <context>
     <name>OCC::Wizard::AccountConfiguredSetupWizardState</name>
     <message>
-        <location filename="../src/gui/newwizard/states/accountconfiguredsetupwizardstate.cpp" line="43"/>
+        <location filename="../src/gui/newwizard/states/accountconfiguredsetupwizardstate.cpp" line="45"/>
         <source>Invalid local download directory: %1</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../src/gui/newwizard/states/accountconfiguredsetupwizardstate.cpp" line="46"/>
+        <location filename="../src/gui/newwizard/states/accountconfiguredsetupwizardstate.cpp" line="48"/>
         <source>path must be absolute</source>
         <translation type="unfinished"/>
     </message>
