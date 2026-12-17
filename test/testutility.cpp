@@ -41,6 +41,12 @@ namespace OCC {
 OPENCLOUD_SYNC_EXPORT extern bool fsCasePreserving_override;
 }
 
+template <typename T>
+concept CanAsConstRange = requires
+{
+    asConstRange(std::declval<T>());
+};
+
 class TestUtility : public QObject
 {
     Q_OBJECT
@@ -575,6 +581,26 @@ private Q_SLOTS:
             QCOMPARE(list.removeAll(x), 1);
         }
         QCOMPARE(list.size(), 0);
+    }
+
+    void testAsConstRange()
+    {
+        static_assert(CanAsConstRange<QList<int>>);
+        static_assert(!CanAsConstRange<QList<int> &>);
+        static_assert(!CanAsConstRange<const QList<int> &>);
+        static_assert(std::is_same_v<decltype(asConstRange(QList<int>{}).begin()), QList<int>::const_iterator>);
+
+        const QList<int> list{1, 2, 3};
+        QList<int> visited;
+        const int *first = nullptr;
+        for (const auto &value : asConstRange(QList<int>(list))) {
+            if (!first) {
+                first = &value;
+            }
+            visited.append(value);
+        }
+        QCOMPARE(visited, list);
+        QCOMPARE(first, list.constData());
     }
 
 #ifdef Q_OS_LINUX
