@@ -1,6 +1,6 @@
 # Changelog
 
-## [5.0.1](https://github.com/opencloud-eu/desktop/releases/tag/v5.0.1) - 2026-12-16
+## [5.0.1](https://github.com/opencloud-eu/desktop/releases/tag/v5.0.1) - 2026-12-17
 
 ### ❤️ Thanks to all contributors! ❤️
 
