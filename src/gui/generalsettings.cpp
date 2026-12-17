@@ -6,6 +6,7 @@
 #include "ui_generalsettings.h"
 
 #include "common/restartmanager.h"
+#include "common/utility.h"
 #include "gui/application.h"
 #include "gui/folderman.h"
 #include "gui/ignorelisteditor.h"
@@ -172,6 +173,37 @@ void GeneralSettings::setPauseSyncWhenMetered(bool pause)
     ConfigFile().setPauseSyncWhenMetered(pause);
     FolderMan::instance()->scheduler()->setPauseSyncWhenMetered(pause);
     Q_EMIT pauseSyncWhenMeteredChanged();
+}
+
+QList<bool> GeneralSettings::notificationChannels() const
+{
+    ConfigFile cfg;
+    QList<bool> channels;
+    channels.reserve(static_cast<qsizetype>(NotificationChannel::ChannelsCount));
+    for (qsizetype i = 0; i < static_cast<qsizetype>(NotificationChannel::ChannelsCount); ++i) {
+        channels.append(cfg.notificationChannelEnabled(static_cast<NotificationChannel>(i)));
+    }
+    return channels;
+}
+
+void GeneralSettings::setNotificationChannels(const QList<bool> &channels)
+{
+    Q_ASSERT(channels.size() == static_cast<qsizetype>(NotificationChannel::ChannelsCount));
+
+    ConfigFile cfg;
+    bool changed = false;
+    for (qsizetype i = 0; i < static_cast<qsizetype>(NotificationChannel::ChannelsCount); ++i) {
+        const auto channel = static_cast<NotificationChannel>(i);
+        const bool enabled = channels.value(i, true);
+        if (cfg.notificationChannelEnabled(channel) != enabled) {
+            cfg.setNotificationChannelEnabled(channel, enabled);
+            changed = true;
+        }
+    }
+
+    if (changed) {
+        Q_EMIT notificationChannelsChanged();
+    }
 }
 
 void GeneralSettings::slotIgnoreFilesEditor()

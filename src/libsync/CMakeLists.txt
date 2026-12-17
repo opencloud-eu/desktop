@@ -20,6 +20,7 @@ add_library(libsync SHARED
     logger.cpp
     accessmanager.cpp
     configfile.cpp
+    notificationchannel.cpp
     globalconfig.cpp
     settings.cpp
     abstractnetworkjob.cpp

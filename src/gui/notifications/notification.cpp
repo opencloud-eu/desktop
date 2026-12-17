@@ -5,11 +5,12 @@
 
 using namespace OCC;
 
-Notification::Notification(const QString &title, const QString &message, const QIcon &icon, QObject *parent)
+Notification::Notification(const QString &title, const QString &message, const QIcon &icon, NotificationChannel channel, QObject *parent)
     : QObject(parent)
     , _title(title)
     , _message(message)
     , _icon(icon)
+    , _channel(channel)
 {
     Q_ASSERT(!icon.isNull());
 }
@@ -27,6 +28,11 @@ QString Notification::message() const
 QIcon Notification::icon() const
 {
     return _icon;
+}
+
+NotificationChannel Notification::channel() const
+{
+    return _channel;
 }
 
 QString Notification::buttonText() const

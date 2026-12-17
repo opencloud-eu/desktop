@@ -4,6 +4,7 @@
 #ifndef CONFIGFILE_H
 #define CONFIGFILE_H
 
+#include "libsync/notificationchannel.h"
 #include "libsync/settings.h"
 #include "opencloudsynclib.h"
 
@@ -102,6 +103,10 @@ public:
     /** If we should move the files deleted on the server in the trash  */
     bool moveToTrash() const;
     void setMoveToTrash(bool);
+
+    /** Whether notifications of the given channel should be shown, enabled by default */
+    bool notificationChannelEnabled(NotificationChannel channel) const;
+    void setNotificationChannelEnabled(NotificationChannel channel, bool enabled);
 
     /// Used for testing, so we do not change the user's config file.
     static bool setConfDir(const QString &value);

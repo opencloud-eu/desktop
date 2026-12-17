@@ -4,6 +4,7 @@
 #ifndef MIRALL_GENERALSETTINGS_H
 #define MIRALL_GENERALSETTINGS_H
 
+#include "libsync/notificationchannel.h"
 #include "qmlutils.h"
 
 #include <QWidget>
@@ -43,6 +44,7 @@ class GeneralSettings : public QWidget
     Q_PROPERTY(int useUploadLimit READ useUploadLimit WRITE setUseUploadLimit NOTIFY useUploadLimitChanged)
     Q_PROPERTY(int uploadLimit READ uploadLimit WRITE setUploadLimit NOTIFY uploadLimitChanged)
     Q_PROPERTY(bool pauseSyncWhenMetered READ pauseSyncWhenMetered WRITE setPauseSyncWhenMetered NOTIFY pauseSyncWhenMeteredChanged)
+    Q_PROPERTY(QList<bool> notificationChannels READ notificationChannels WRITE setNotificationChannels NOTIFY notificationChannelsChanged)
     OC_DECLARE_WIDGET_FOCUS
     QML_ELEMENT
     QML_UNCREATABLE("C++ only")
@@ -70,6 +72,8 @@ public:
     void setUploadLimit(int limit);
     bool pauseSyncWhenMetered() const;
     void setPauseSyncWhenMetered(bool pause);
+    QList<bool> notificationChannels() const;
+    void setNotificationChannels(const QList<bool> &channels);
 
 Q_SIGNALS:
     void crashReporterChanged();
@@ -80,6 +84,7 @@ Q_SIGNALS:
     void useUploadLimitChanged();
     void uploadLimitChanged();
     void pauseSyncWhenMeteredChanged();
+    void notificationChannelsChanged();
 
     void syncOptionsChanged();
 
