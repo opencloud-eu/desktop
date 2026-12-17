@@ -328,7 +328,9 @@ jobs:
       run: |
         & "${env:GITHUB_WORKSPACE}/.github/workflows/.craft.ps1" -c --no-cache --package --options "[Packager]PackageType=AppxPackager" --options "[Packager]Destination=${{ github.workspace }}/msix/" opencloud/opencloud-desktop
         $arch = $env:CRAFT_TARGET.Split('-')[-1]
-        Move-Item -Path "${{ github.workspace }}/msix/*.msix" -Destination "${{ github.workspace }}/msix/OpenCloud_Desktop-${{ github.run_number }}-${arch}.msix" -Force
+        # on tags use the same naming as the other release binaries, so the release job picks it up
+        $version = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}" } else { "${{ github.run_number }}" }
+        Move-Item -Path "${{ github.workspace }}/msix/*.msix" -Destination "${{ github.workspace }}/msix/OpenCloud_Desktop-${version}-${arch}.msix" -Force
 
     - name: Upload binary artifacts
       uses: actions/upload-artifact@v7
@@ -505,6 +507,14 @@ jobs:
       uses: actions/download-artifact@v8
       with:
         pattern: macos-*-${{ github.run_number }}
+        path: ${{ runner.temp }}/binaries
+        merge-multiple: true
+
+    - name: Download signed msix
+      uses: actions/download-artifact@v8
+      with:
+        # the signed msix are uploaded unarchived, their artifact name is the file name
+        pattern: OpenCloud_Desktop-${{ github.ref_name }}-*.msix
         path: ${{ runner.temp }}/binaries
         merge-multiple: true
 
