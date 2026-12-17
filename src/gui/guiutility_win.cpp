@@ -10,6 +10,11 @@
 
 namespace OCC {
 
+bool Utility::prepareSocketApiDirectory(const QString &)
+{
+    return true;
+}
+
 QString Utility::socketApiSocketPath()
 {
     return QStringLiteral(R"(\\.\pipe\OpenCloud-%1)").arg(qEnvironmentVariable("USERNAME"));

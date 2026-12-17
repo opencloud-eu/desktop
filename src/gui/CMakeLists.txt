@@ -143,6 +143,8 @@ IF( APPLE )
             settingsdialog_mac.mm
             guiutility_mac.mm
             folderwatcher_mac.cpp)
+    set_source_files_properties(guiutility_mac.mm PROPERTIES COMPILE_DEFINITIONS "OC_CODESIGN_TEAM=\"${OC_CODESIGN_TEAM}\"")
+    target_link_libraries(OpenCloudGui PRIVATE "-framework Security")
 elseif( WIN32 )
     target_sources(OpenCloudGui PRIVATE
             guiutility_win.cpp

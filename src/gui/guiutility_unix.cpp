@@ -4,9 +4,23 @@
 #include "guiutility.h"
 #include "theme.h"
 
+#include <QDir>
+#include <QFileInfo>
 #include <QStandardPaths>
 
 namespace OCC {
+
+bool Utility::prepareSocketApiDirectory(const QString &socketPath)
+{
+    const QDir dir = QFileInfo(socketPath).dir();
+    if (dir.exists()) {
+        return true;
+    }
+    if (!dir.mkpath(QStringLiteral("."))) {
+        return false;
+    }
+    return QFile::setPermissions(dir.path(), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+}
 
 QString Utility::socketApiSocketPath()
 {

@@ -153,6 +153,10 @@ endif()
 find_package(ZLIB REQUIRED)
 find_package(SQLite3 3.9.0 REQUIRED)
 
+if(APPLE)
+    include(OCMacSigning)
+endif()
+
 add_subdirectory(src)
 if(IS_DIRECTORY ${CMAKE_SOURCE_DIR}/admin)
     add_subdirectory(admin)
@@ -164,6 +168,10 @@ endif()
 
 if(BUILD_TESTING)
     add_subdirectory(test)
+endif()
+
+if(APPLE)
+    oc_add_mac_codesign_target()
 endif()
 
 if(ECM_VERSION VERSION_GREATER_EQUAL 5.79)
