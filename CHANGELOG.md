@@ -10,6 +10,10 @@
 
 - ci: use the 6.0 craft cache with Qt 6.12.1 [[#1341](https://github.com/opencloud-eu/desktop/pull/1341)]
 
+### 📈 Enhancement
+
+- feat(macos): serve the socket API from the app group [[#1351](https://github.com/opencloud-eu/desktop/pull/1351)]
+
 ### 🐛 Bug Fixes
 
 - fix: match the app provider by file extension only [[#1342](https://github.com/opencloud-eu/desktop/pull/1342)]
