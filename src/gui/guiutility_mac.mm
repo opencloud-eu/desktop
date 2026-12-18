@@ -46,13 +46,15 @@ namespace {
 
 bool Utility::prepareSocketApiDirectory(const QString &socketPath)
 {
-    const QString group = appGroup();
-    if (!hasAppGroupEntitlement(group)) {
-        qCWarning(lcGuiUtility) << u"The app is not entitled to use the app group" << group;
-        return false;
-    }
-    @autoreleasepool {
-        [[NSFileManager defaultManager] containerURLForSecurityApplicationGroupIdentifier:group.toNSString()];
+    if (socketPath == socketApiSocketPath()) {
+        const QString group = appGroup();
+        if (!hasAppGroupEntitlement(group)) {
+            qCWarning(lcGuiUtility) << u"The app is not entitled to use the app group" << group;
+            return false;
+        }
+        @autoreleasepool {
+            [[NSFileManager defaultManager] containerURLForSecurityApplicationGroupIdentifier:group.toNSString()];
+        }
     }
     const QString directory = QFileInfo(socketPath).path();
     return QDir().mkpath(directory) && QFileInfo(directory).isWritable();
