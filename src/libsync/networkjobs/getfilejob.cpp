@@ -66,8 +66,9 @@ void GETFileJob::finished()
     }
     if (reply()->bytesAvailable() && _httpOk) {
         // we were throttled, write out the remaining data
+        _draining = true;
         slotReadyRead();
-        Q_ASSERT(!reply()->bytesAvailable());
+        Q_ASSERT(!reply()->bytesAvailable() || _errorStatus != SyncFileItem::NoStatus);
     }
     // ensure the device is closed in case the underlying file is modified in a signal connected to finished()
     _device->close();
@@ -77,6 +78,9 @@ void GETFileJob::newReplyHook(QNetworkReply *reply)
 {
     if (_bandwidthManager) {
         reply->setReadBufferSize(16 * 1024); // keep low so we can easier limit the bandwidth
+    } else if (_maxPendingDeviceBytes > 0) {
+        reply->setReadBufferSize(_maxPendingDeviceBytes);
+        connect(_device, &QIODevice::bytesWritten, this, &GETFileJob::slotReadyRead, Qt::UniqueConnection);
     }
     connect(reply, &QNetworkReply::metaDataChanged, this, &GETFileJob::slotMetaDataChanged);
     connect(reply, &QNetworkReply::finished, this, &GETFileJob::slotReadyRead);
@@ -225,12 +229,15 @@ void GETFileJob::slotReadyRead()
     QByteArray buffer(bufferSize, Qt::Uninitialized);
 
     while (reply()->bytesAvailable() > 0) {
-        if (_bandwidthChoked) {
+        if (!_draining && _maxPendingDeviceBytes > 0 && _device->bytesToWrite() > _maxPendingDeviceBytes) {
+            break;
+        }
+        if (_bandwidthChoked && !_draining) {
             qCWarning(lcGetJob) << u"Download choked";
             break;
         }
         qint64 toRead = bufferSize;
-        if (_bandwidthLimited) {
+        if (_bandwidthLimited && !_draining) {
             toRead = std::min<qint64>(bufferSize, _bandwidthQuota);
             if (toRead == 0) {
                 qCWarning(lcGetJob) << u"Out of bandwidth quota";
@@ -256,6 +263,7 @@ void GETFileJob::slotReadyRead()
             abort();
             return;
         }
+        _writtenBytes += written;
     }
 }
 
