@@ -482,6 +482,10 @@ def step(context, filename, filesize):
 )
 def step(context, username, resource):
     resource_path = get_resource_path(resource, username)
+    try:
+        context.previous_clipboard_content = FileExplorer.get_clipboard_content()
+    except Exception:
+        context.previous_clipboard_content = ""
     FileExplorer.copy_private_link(resource_path)
 
 
@@ -503,11 +507,16 @@ def step(context, resource, username):
 
 @Then('the private link should be copied to the clipboard')
 def step(context):
-    clipboard_content = FileExplorer.get_clipboard_content()
     base_url = get_config('localBackendUrl').rstrip("/")
     link_pattern = rf'^{re.escape(base_url)}/f/[0-9A-Fa-f-%\$]+$'
+    previous = context.previous_clipboard_content
+    result, clipboard_content, last_error = FileExplorer.wait_for_new_clipboard_text(
+        previous, link_pattern
+    )
 
     with ensure(
-        f'Clipboard content "{clipboard_content}" does not match the private link pattern "{link_pattern}"'
+        f'Clipboard content "{clipboard_content}" is not a new private link '
+        f'(pattern "{link_pattern}", previous value "{previous}", '
+        f'last clipboard error: {last_error})'
     ):
-        (re.fullmatch(link_pattern, clipboard_content)).should_not.be.none
+        result.should.be.true
