@@ -25,6 +25,20 @@ namespace {
     {
         return {{u"space"_s, id.space}, {u"fileId"_s, QString::fromUtf8(id.fileId)}};
     }
+
+    Optional<Vfs::LocalChangeKind> kindFromString(const QString &kind)
+    {
+        if (kind == "created"_L1) {
+            return Vfs::LocalChangeKind::Created;
+        } else if (kind == "modified"_L1) {
+            return Vfs::LocalChangeKind::Modified;
+        } else if (kind == "moved"_L1) {
+            return Vfs::LocalChangeKind::Moved;
+        } else if (kind == "removed"_L1) {
+            return Vfs::LocalChangeKind::Removed;
+        }
+        return {};
+    }
 }
 
 VfsChangeLog::VfsChangeLog(qsizetype capacity, QObject *parent)
@@ -299,4 +313,45 @@ VfsReply VfsAccount::changes(const QString &since) const
     return QJsonObject{{u"changed"_s, changed}, {u"removed"_s, removed}, {u"anchor"_s, changes->anchor}, {u"more"_s, changes->more}};
 }
 
+void VfsAccount::removeLeftover(const QString &spaceId)
+{
+    if (_leftovers.erase(spaceId) > 0) {
+        Q_EMIT leftoverRemoved(spaceId);
+    }
+}
+
+void VfsAccount::localChange(const QJsonObject &arguments, const VfsReplyCallback &callback)
+{
+    const auto kind = kindFromString(arguments.value("kind"_L1).toString());
+    if (!kind) {
+        callback(VfsError{VfsErrorCode::Rejected, tr("Unknown change kind %1").arg(arguments.value("kind"_L1).toString())});
+        return;
+    }
+    const QString spaceId = arguments.value("space"_L1).toString();
+    if (spaceId.isEmpty()) {
+        if (*kind == Vfs::LocalChangeKind::Created) {
+            callback(VfsError{VfsErrorCode::Excluded, tr("Items can't be created outside of a space")});
+        } else {
+            callback(VfsError{VfsErrorCode::Rejected, tr("The account folder can't be changed")});
+        }
+        return;
+    }
+    auto *s = space(spaceId);
+    if (!s) {
+        if (!_loaded) {
+            callback(VfsError{VfsErrorCode::Unavailable, tr("The account is still loading")});
+        } else if (*kind == Vfs::LocalChangeKind::Removed) {
+            callback(QJsonObject());
+        } else {
+            callback(VfsError{VfsErrorCode::NotFound, tr("Unknown space %1").arg(spaceId)});
+        }
+        return;
+    }
+    if (s->isLeftover() && *kind == Vfs::LocalChangeKind::Removed && arguments.value("fileId"_L1).toString() == spaceId) {
+        callback(QJsonObject());
+        removeLeftover(spaceId);
+        return;
+    }
+    s->localChange(*kind, arguments, callback);
+}
 }

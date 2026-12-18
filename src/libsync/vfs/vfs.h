@@ -94,6 +94,8 @@ public:
     Q_ENUM(Mode)
     enum class ConvertToPlaceholderResult : uint8_t { Ok, Locked };
     Q_ENUM(ConvertToPlaceholderResult)
+    enum class LocalChangeKind : uint8_t { Created, Modified, Moved, Removed };
+    Q_ENUM(LocalChangeKind)
 
     static Optional<Mode> modeFromString(const QString &str);
 
@@ -203,6 +205,9 @@ public:
      * Returns a QFuture<Result> void if successful and QFuture<Result> QString if an error occurs.
      */
     [[nodiscard]] virtual HydrationJob* hydrateFile(const QByteArray &fileId, const QString &targetPath);
+
+    // for a move, relativePath is the source of the move
+    virtual void localChangeReported(LocalChangeKind kind, const QString &relativePath);
 
 public Q_SLOTS:
     /** Update in-sync state based on SyncFileStatusTracker signal.

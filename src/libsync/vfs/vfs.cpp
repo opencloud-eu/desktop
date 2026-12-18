@@ -108,6 +108,8 @@ HydrationJob* Vfs::hydrateFile(const QByteArray&, const QString&)
     return nullptr;
 }
 
+void Vfs::localChangeReported(LocalChangeKind, const QString &) { }
+
 Q_LOGGING_CATEGORY(lcPlugin, "sync.plugins", QtInfoMsg)
 
 OCC::VfsPluginManager *OCC::VfsPluginManager::_instance = nullptr;
