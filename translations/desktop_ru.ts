@@ -2407,38 +2407,38 @@ Note that using any logging command line options will override the settings.</so
 <context>
     <name>OCC::SocketApi</name>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="496"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="475"/>
         <source>Share with %1</source>
         <comment>parameter is OpenCloud</comment>
         <translation>Предоставить совместный доступ для %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="594"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="573"/>
         <source>Confirm deletion</source>
         <translation>Подтвердить удаление</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="596"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="575"/>
         <source>Do you want to delete the directory »%1« and all its contents permanently?</source>
         <translation>Вы хотите удалить папку »%1« и все её содержимое без возможности восстановления?</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="597"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="576"/>
         <source>Do you want to delete the file »%1« permanently?</source>
         <translation>Вы хотите удалить файл »%1« без возможности восстановления?</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="639"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="618"/>
         <source>Select new location...</source>
         <translation>Выберите новое расположение...</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="649"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="628"/>
         <source>Error</source>
         <translation>Ошибка</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="650"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="629"/>
         <source>Moving file failed:
 
 %1</source>
@@ -2447,80 +2447,80 @@ Note that using any logging command line options will override the settings.</so
 %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="752"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="731"/>
         <source>I shared something with you</source>
         <translation>Я предоставил(-а) вам совместный доступ к ресурсу</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="765"/>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="799"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="744"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="777"/>
         <source>Share...</source>
         <translation>Предоставить совместный доступ...</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="767"/>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="803"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="746"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="781"/>
         <source>Copy private link to clipboard</source>
         <translation>Скопировать приватную ссылку в буфер обмена</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="768"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="747"/>
         <source>Send private link by email...</source>
         <translation>Отправить приватную ссылку по email...</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="797"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="775"/>
         <source>Resharing this file is not allowed</source>
         <translation>Повторный перевод данного файла в совместный доступ не разрешен</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="797"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="775"/>
         <source>Resharing this folder is not allowed</source>
         <translation>Повторный перевод данной папки в совместный доступ не разрешен</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="868"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="843"/>
         <source>Open in %1</source>
         <translation>Открыть в %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="879"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="854"/>
         <source>Show file versions in web browser</source>
         <translation>Показать версии файла в веб браузере</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="901"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="876"/>
         <source>Rename...</source>
         <translation>Переименовать...</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="904"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="879"/>
         <source>Rename and upload...</source>
         <translation>Переименовать и загрузить...</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="909"/>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="913"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="884"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="888"/>
         <source>Move and rename...</source>
         <translation>Переместить и переименовать...</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="916"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="891"/>
         <source>Move, rename and upload...</source>
         <translation>Переместить, переименовать и загрузить...</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="919"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="894"/>
         <source>Delete local changes</source>
         <translation>Удалить локальные изменения</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="924"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="899"/>
         <source>Move and upload...</source>
         <translation>Переместить и загрузить...</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="925"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="900"/>
         <source>Delete</source>
         <translation>Удалить</translation>
     </message>
