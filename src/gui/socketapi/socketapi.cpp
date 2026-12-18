@@ -45,6 +45,7 @@
 
 #include <QClipboard>
 
+using namespace Qt::Literals::StringLiterals;
 
 // This is the version that is returned when the client asks for the VERSION.
 // The first number should be changed if there is an incompatible change that breaks old clients.
@@ -63,13 +64,12 @@ const QLatin1Char RecordSeparator()
     return QLatin1Char('\x1e');
 }
 
-QStringList split(const QString &data)
+auto split(QStringView data)
 {
-    // TODO: string ref?
     return data.split(RecordSeparator());
 }
 
-static QString buildMessage(const QString &verb, const QString &path, const QString &status = QString())
+QString buildMessage(const QString &verb, const QString &path, const QString &status = QString())
 {
     QString msg(verb);
 
@@ -530,7 +530,7 @@ void SocketApi::copyUrlToClipboard(const QUrl &link)
 
 void SocketApi::command_MAKE_AVAILABLE_LOCALLY(const QString &filesArg, SocketListener *)
 {
-    const QStringList files = split(filesArg);
+    const auto files = split(filesArg);
 
     for (const auto &file : files) {
         auto data = FileData::get(file);
@@ -549,7 +549,7 @@ void SocketApi::command_MAKE_AVAILABLE_LOCALLY(const QString &filesArg, SocketLi
 /* Go over all the files and replace them by a virtual file */
 void SocketApi::command_MAKE_ONLINE_ONLY(const QString &filesArg, SocketListener *)
 {
-    const QStringList files = split(filesArg);
+    const auto files = split(filesArg);
 
     for (const auto &file : files) {
         auto data = FileData::get(file);
@@ -759,41 +759,39 @@ void SocketApi::command_GET_STRINGS(const QString &argument, SocketListener *lis
     listener->sendMessage(QStringLiteral("GET_STRINGS:END"));
 }
 
-void SocketApi::sendSharingContextMenuOptions(const FileData &fileData, SocketListener *listener)
+QList<SocketApi::MenuItem> SocketApi::sharingMenuItems(const FileData &fileData) const
 {
+    QList<MenuItem> items;
     const auto capabilities = fileData.folder->accountState()->account()->capabilities();
     if (!capabilities.shareAPI()) {
-        return;
+        return items;
     }
     auto record = fileData.journalRecord();
     bool isOnTheServer = record.isValid();
-    auto flagString = isOnTheServer ? QStringLiteral("::") : QStringLiteral(":d:");
-
 
     // If sharing is globally disabled, do not show any sharing entries.
     // If there is no permission to share for this file, add a disabled entry saying so
     if (isOnTheServer && !record.remotePerm().isNull() && !record.remotePerm().hasPermission(RemotePermissions::CanReshare)) {
-        listener->sendMessage(QStringLiteral("MENU_ITEM:DISABLED:d:") + (!record.isDirectory() ? tr("Resharing this file is not allowed") : tr("Resharing this folder is not allowed")));
+        items.append({u"DISABLED"_s, !record.isDirectory() ? tr("Resharing this file is not allowed") : tr("Resharing this folder is not allowed"), false});
     } else {
-        listener->sendMessage(QStringLiteral("MENU_ITEM:SHARE") + flagString + tr("Share..."));
+        items.append({u"SHARE"_s, tr("Share..."), isOnTheServer});
     }
 
     if (capabilities.privateLinkPropertyAvailable()) {
-        listener->sendMessage(QStringLiteral("MENU_ITEM:COPY_PRIVATE_LINK") + flagString + tr("Copy private link to clipboard"));
+        items.append({u"COPY_PRIVATE_LINK"_s, tr("Copy private link to clipboard"), isOnTheServer});
     }
+    return items;
 }
 
-SocketApi::FileData SocketApi::FileData::get(const QString &localFile)
+SocketApi::FileData SocketApi::FileData::get(QStringView localFile)
 {
     FileData data;
 
-    data.localPath = QDir::cleanPath(localFile);
+    data.localPath = QDir::cleanPath(localFile.toString());
     if (data.localPath.endsWith(QLatin1Char('/')))
         data.localPath.chop(1);
 
     data.folder = FolderMan::instance()->folderForPath(data.localPath, &data.folderRelativePath);
-    if (!data.folder)
-        return data;
     return data;
 }
 
@@ -827,10 +825,9 @@ bool SocketApi::FileData::isValid() const
     return folder;
 }
 
-void SocketApi::command_GET_MENU_ITEMS(const QString &argument, OCC::SocketListener *listener)
+QList<SocketApi::MenuItem> SocketApi::menuItems(const QList<QStringView> &files) const
 {
-    listener->sendMessage(QStringLiteral("GET_MENU_ITEMS:BEGIN"));
-    const QStringList files = split(argument);
+    QList<MenuItem> items;
 
     // Some options only show for single files
     if (files.size() == 1) {
@@ -840,22 +837,21 @@ void SocketApi::command_GET_MENU_ITEMS(const QString &argument, OCC::SocketListe
             if (!fileData.isSyncFolder()) {
                 const auto record = fileData.journalRecord();
                 const bool isOnTheServer = record.isValid();
-                const auto flagString = isOnTheServer ? QLatin1String("::") : QLatin1String(":d:");
 
                 const auto app = fileData.folder->accountState()->account()->appProvider().app(fileData.localPath);
                 if (!app.defaultApplication.isEmpty()) {
-                    listener->sendMessage(QStringLiteral("MENU_ITEM:OPEN_APP_LINK") + flagString + tr("Open in %1").arg(app.defaultApplication));
+                    items.append({u"OPEN_APP_LINK"_s, tr("Open in %1").arg(app.defaultApplication), isOnTheServer});
                 }
 
-                sendSharingContextMenuOptions(fileData, listener);
+                items.append(sharingMenuItems(fileData));
 
                 if (capabilities.privateLinkPropertyAvailable()) {
-                    listener->sendMessage(QLatin1String("MENU_ITEM:OPEN_PRIVATE_LINK") + flagString + CommonStrings::showInWebBrowser());
+                    items.append({u"OPEN_PRIVATE_LINK"_s, CommonStrings::showInWebBrowser(), isOnTheServer});
                 }
                 // Add link to versions pane if possible
                 if (capabilities.versioningEnabled() && isOnTheServer && !record.isDirectory()) {
                     if (capabilities.privateLinkDetailsParamAvailable() || capabilities.filesSharing().sharing_roles) {
-                        listener->sendMessage(QLatin1String("MENU_ITEM:OPEN_PRIVATE_LINK_VERSIONS") + flagString + tr("Show file versions in web browser"));
+                        items.append({u"OPEN_PRIVATE_LINK_VERSIONS"_s, tr("Show file versions in web browser"), isOnTheServer});
                     }
                 }
 
@@ -877,38 +873,38 @@ void SocketApi::command_GET_MENU_ITEMS(const QString &argument, OCC::SocketListe
                         if (canAddToDir) {
                             if (isOnTheServer) {
                                 // Conflict file that is already uploaded
-                                listener->sendMessage(QLatin1String("MENU_ITEM:MOVE_ITEM::") + tr("Rename..."));
+                                items.append({u"MOVE_ITEM"_s, tr("Rename...")});
                             } else {
                                 // Local-only conflict file
-                                listener->sendMessage(QLatin1String("MENU_ITEM:MOVE_ITEM::") + tr("Rename and upload..."));
+                                items.append({u"MOVE_ITEM"_s, tr("Rename and upload...")});
                             }
                         } else {
                             if (isOnTheServer) {
                                 // Uploaded conflict file in read-only directory
-                                listener->sendMessage(QLatin1String("MENU_ITEM:MOVE_ITEM::") + tr("Move and rename..."));
+                                items.append({u"MOVE_ITEM"_s, tr("Move and rename...")});
                             } else {
                                 if (isOnTheServer) {
                                     // Uploaded conflict file in read-only directory
-                                    listener->sendMessage(QLatin1String("MENU_ITEM:MOVE_ITEM::") + tr("Move and rename..."));
+                                    items.append({u"MOVE_ITEM"_s, tr("Move and rename...")});
                                 } else {
                                     // Local-only conflict file in a read-only dir
-                                    listener->sendMessage(QLatin1String("MENU_ITEM:MOVE_ITEM::") + tr("Move, rename and upload..."));
+                                    items.append({u"MOVE_ITEM"_s, tr("Move, rename and upload...")});
                                 }
                             }
-                            listener->sendMessage(QLatin1String("MENU_ITEM:DELETE_ITEM::") + tr("Delete local changes"));
+                            items.append({u"DELETE_ITEM"_s, tr("Delete local changes")});
                         }
 
                         // File in a read-only directory?
                         if (!isConflict && !isOnTheServer && !canAddToDir) {
-                            listener->sendMessage(QLatin1String("MENU_ITEM:MOVE_ITEM::") + tr("Move and upload..."));
-                            listener->sendMessage(QLatin1String("MENU_ITEM:DELETE_ITEM::") + tr("Delete"));
+                            items.append({u"MOVE_ITEM"_s, tr("Move and upload...")});
+                            items.append({u"DELETE_ITEM"_s, tr("Delete")});
                         }
                     }
                 }
             } else {
                 // we are a sync root
                 if (capabilities.privateLinkPropertyAvailable()) {
-                    listener->sendMessage(QLatin1String("MENU_ITEM:OPEN_PRIVATE_LINK::") + CommonStrings::showInWebBrowser());
+                    items.append({u"OPEN_PRIVATE_LINK"_s, CommonStrings::showInWebBrowser()});
                 }
             }
         }
@@ -917,7 +913,7 @@ void SocketApi::command_GET_MENU_ITEMS(const QString &argument, OCC::SocketListe
     // syncFolder will be null if files are in different folders.
     Folder *folder = nullptr;
     for (const auto &file : files) {
-        auto f = FolderMan::instance()->folderForPath(file);
+        auto f = FolderMan::instance()->folderForPath(file.toString());
         if (f != folder) {
             if (!folder) {
                 folder = f;
@@ -968,14 +964,10 @@ void SocketApi::command_GET_MENU_ITEMS(const QString &argument, OCC::SocketListe
 
         // TODO: Should be a submenu, should use icons
         auto makePinContextMenu = [&](bool makeAvailableLocally, bool freeSpace) {
-            listener->sendMessage(QStringLiteral("MENU_SEPARATOR:d::"));
-            listener->sendMessage(QStringLiteral("MENU_ITEM:CURRENT_PIN:d:") + Utility::enumToDisplayName(combined.get()));
-            listener->sendMessage(QStringLiteral("MENU_ITEM:MAKE_AVAILABLE_LOCALLY:")
-                + (makeAvailableLocally ? QStringLiteral(":") : QStringLiteral("d:"))
-                + Utility::vfsPinActionText());
-            listener->sendMessage(QStringLiteral("MENU_ITEM:MAKE_ONLINE_ONLY:")
-                + (freeSpace ? QStringLiteral(":") : QStringLiteral("d:"))
-                + Utility::vfsFreeSpaceActionText());
+            items.append({u"SEPARATOR"_s, QString(), false});
+            items.append({u"CURRENT_PIN"_s, Utility::enumToDisplayName(combined.get()), false});
+            items.append({u"MAKE_AVAILABLE_LOCALLY"_s, Utility::vfsPinActionText(), makeAvailableLocally});
+            items.append({u"MAKE_ONLINE_ONLY"_s, Utility::vfsFreeSpaceActionText(), freeSpace});
         };
 
         if (combined) {
@@ -995,7 +987,20 @@ void SocketApi::command_GET_MENU_ITEMS(const QString &argument, OCC::SocketListe
         }
     }
 
-    listener->sendMessage(QStringLiteral("GET_MENU_ITEMS:END"));
+    return items;
+}
+
+void SocketApi::command_GET_MENU_ITEMS(const QString &argument, OCC::SocketListener *listener)
+{
+    listener->sendMessage(u"GET_MENU_ITEMS:BEGIN"_s);
+    for (const auto &item : Utility::asConstRange(menuItems(split(argument)))) {
+        if (item.id == "SEPARATOR"_L1) {
+            listener->sendMessage(u"MENU_SEPARATOR:d::"_s);
+        } else {
+            listener->sendMessage(u"MENU_ITEM:%1%2%3"_s.arg(item.id, item.enabled ? u"::"_s : u":d:"_s, item.text));
+        }
+    }
+    listener->sendMessage(u"GET_MENU_ITEMS:END"_s);
 }
 
 QString SocketApi::buildRegisterPathMessage(const QString &path)

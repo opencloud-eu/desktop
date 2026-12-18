@@ -20,6 +20,8 @@
 #include <memory>
 #include <optional>
 #include <ranges>
+#include <type_traits>
+#include <utility>
 
 class QQuickWidget;
 
@@ -293,6 +295,34 @@ OPENCLOUD_SYNC_EXPORT Q_DECLARE_LOGGING_CATEGORY(lcUtility)
         auto it = container.constFind(key);
         return it == container.cend() ? std::nullopt : std::make_optional(it);
     }
+
+    static_assert(__cplusplus <= 202002L, "C++23: replace Utility::asConstRange with std::views::as_const");
+
+    template <typename T>
+    class ConstRange
+    {
+    public:
+        explicit ConstRange(T &&container)
+            : _container(std::move(container))
+        {
+        }
+
+        auto begin() const { return _container.cbegin(); }
+
+        auto end() const { return _container.cend(); }
+
+    private:
+        const T _container;
+    };
+
+    template <typename T>
+    ConstRange<T> asConstRange(T && container)
+    {
+        return ConstRange<T>(std::move(container));
+    }
+
+    template <typename T>
+    void asConstRange(T & container) = delete;
 
 
 #ifdef Q_OS_LINUX

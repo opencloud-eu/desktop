@@ -2407,38 +2407,38 @@ Merk at kommandolinjeval for logging overstyrer innstillingane.</translation>
 <context>
     <name>OCC::SocketApi</name>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="496"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="475"/>
         <source>Share with %1</source>
         <comment>parameter is OpenCloud</comment>
         <translation>Del med %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="594"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="573"/>
         <source>Confirm deletion</source>
         <translation>Stadfest sletting</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="596"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="575"/>
         <source>Do you want to delete the directory »%1« and all its contents permanently?</source>
         <translation>Vil du slette mappa «%1» og alt innhaldet permanent?</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="597"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="576"/>
         <source>Do you want to delete the file »%1« permanently?</source>
         <translation>Vil du slette fila «%1» permanent?</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="639"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="618"/>
         <source>Select new location...</source>
         <translation>Vel ny plassering …</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="649"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="628"/>
         <source>Error</source>
         <translation>Feil</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="650"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="629"/>
         <source>Moving file failed:
 
 %1</source>
@@ -2447,80 +2447,80 @@ Merk at kommandolinjeval for logging overstyrer innstillingane.</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="752"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="731"/>
         <source>I shared something with you</source>
         <translation>Eg delte noko med deg</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="765"/>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="799"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="744"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="777"/>
         <source>Share...</source>
         <translation>Del …</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="767"/>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="803"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="746"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="781"/>
         <source>Copy private link to clipboard</source>
         <translation>Kopier privat lenkje til utklippstavla</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="768"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="747"/>
         <source>Send private link by email...</source>
         <translation>Send privat lenkje på e-post …</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="797"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="775"/>
         <source>Resharing this file is not allowed</source>
         <translation>Det er ikkje tillate å dele denne fila vidare</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="797"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="775"/>
         <source>Resharing this folder is not allowed</source>
         <translation>Det er ikkje tillate å dele denne mappa vidare</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="868"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="843"/>
         <source>Open in %1</source>
         <translation>Opne i %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="879"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="854"/>
         <source>Show file versions in web browser</source>
         <translation>Vis filversjonar i nettlesaren</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="901"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="876"/>
         <source>Rename...</source>
         <translation>Endre namn …</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="904"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="879"/>
         <source>Rename and upload...</source>
         <translation>Endre namn og last opp …</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="909"/>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="913"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="884"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="888"/>
         <source>Move and rename...</source>
         <translation>Flytt og endre namn …</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="916"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="891"/>
         <source>Move, rename and upload...</source>
         <translation>Flytt, endre namn og last opp …</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="919"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="894"/>
         <source>Delete local changes</source>
         <translation>Slett lokale endringar</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="924"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="899"/>
         <source>Move and upload...</source>
         <translation>Flytt og last opp …</translation>
     </message>
     <message>
-        <location filename="../src/gui/socketapi/socketapi.cpp" line="925"/>
+        <location filename="../src/gui/socketapi/socketapi.cpp" line="900"/>
         <source>Delete</source>
         <translation>Slett</translation>
     </message>
