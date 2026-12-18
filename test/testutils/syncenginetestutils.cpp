@@ -7,6 +7,11 @@
 
 #include "syncenginetestutils.h"
 
+#ifdef Q_OS_MACOS
+#include "plugins/vfs/macfileprovider/fileproviderseam.h"
+#include "testutils/fakefileproviderd.h"
+#endif
+
 #include "accessmanager.h"
 #include "httplogger.h"
 #include "libsync/cookiejar.h"
@@ -60,13 +65,29 @@ void DiskFileModifier::insert(const QString &relativePath, quint64 size, char co
     _processArguments.append({"insert"_L1, relativePath, QString::number(size), QChar::fromLatin1(contentChar)});
 }
 
+void DiskFileModifier::addWriteTarget(const QString &relativePath)
+{
+    QString path = relativePath;
+    for (auto it = _pendingRenames.crbegin(); it != _pendingRenames.crend(); ++it) {
+        const auto &[from, to] = *it;
+        if (path == to) {
+            path = from;
+        } else if (path.startsWith(to + u'/')) {
+            path = from + path.mid(to.size());
+        }
+    }
+    _writeTargets.append(path);
+}
+
 void DiskFileModifier::setContents(const QString &relativePath, quint64 newSize, char contentChar)
 {
+    addWriteTarget(relativePath);
     _processArguments.append({"contents"_L1, relativePath, QString::number(newSize), QChar::fromLatin1(contentChar)});
 }
 
 void DiskFileModifier::appendByte(const QString &relativePath, char contentChar)
 {
+    addWriteTarget(relativePath);
     _processArguments.append({"appendbyte"_L1, relativePath, QChar::fromLatin1(contentChar)});
 }
 
@@ -77,6 +98,7 @@ void DiskFileModifier::mkdir(const QString &relativePath)
 
 void DiskFileModifier::rename(const QString &from, const QString &to)
 {
+    _pendingRenames.emplace_back(from, to);
     _processArguments.append({"rename"_L1, from, to});
 }
 
@@ -126,6 +148,16 @@ public:
 
 bool DiskFileModifier::applyModifications()
 {
+    const auto writeTargets = std::exchange(_writeTargets, {});
+    _pendingRenames.clear();
+    if (_beforeWrite) {
+        for (const auto &path : writeTargets) {
+            if (!_beforeWrite(path)) {
+                _processArguments.clear();
+                return false;
+            }
+        }
+    }
     if (_processArguments.isEmpty()) {
         return true;
     }
@@ -887,6 +919,17 @@ FakeFolder::FakeFolder(const FileInfo &fileTemplate, OCC::Vfs::Mode vfsMode, boo
     const auto pinState = filesAreDehydrated ? OCC::PinState::OnlineOnly : OCC::PinState::AlwaysLocal;
     OC_ENFORCE(vfs->setPinState(QString(), pinState));
 
+#ifdef Q_OS_MACOS
+    if (vfsMode == OCC::Vfs::Mode::MacFileProvider) {
+        _fileProvider = new FakeFileProviderD(*this, !filesAreDehydrated);
+        _fileProvider->attach();
+        if (auto *seam = qobject_cast<OCC::FileProviderSeam *>(vfs.data())) {
+            seam->setDatalessCheck([this](const QString &path) { return _fileProvider->isDataless(path); });
+        }
+        _localModifier.setBeforeWrite([this](const QString &path) { return _fileProvider->prepareWrite(path); });
+    }
+#endif
+
 
     // A new folder will update the local file state database on first sync.
     // To have a state matching what users will encounter, we have to a sync
@@ -894,7 +937,12 @@ FakeFolder::FakeFolder(const FileInfo &fileTemplate, OCC::Vfs::Mode vfsMode, boo
     OC_ENFORCE(syncOnce())
 }
 
-FakeFolder::~FakeFolder() { }
+FakeFolder::~FakeFolder()
+{
+#ifdef Q_OS_MACOS
+    delete _fileProvider;
+#endif
+}
 
 void FakeFolder::switchToVfs(QSharedPointer<OCC::Vfs> vfs, const QString &spaceId)
 {
@@ -1087,6 +1135,9 @@ bool FakeFolder::execUntilFinished()
     QSignalSpy spy(_syncEngine.get(), &OCC::SyncEngine::finished);
     bool ok = spy.wait(3600000);
     Q_ASSERT(ok && "Sync timed out");
+    if (_fileProvider) {
+        _fileProvider->afterSync();
+    }
     return spy[0][0].toBool();
 }
 
@@ -1100,7 +1151,11 @@ bool FakeFolder::syncOnce()
     connect(
         _syncEngine.get(), &OCC::SyncEngine::itemCompleted, &connectScope, [&result](const OCC::SyncFileItemPtr &item) { result.processCompletedItem(item); });
     scheduleSync();
-    const bool ok = execUntilFinished();
+    bool ok = execUntilFinished();
+    for (int round = 0; ok && _fileProvider && _fileProvider->needsAnotherSync() && round < 10; ++round) {
+        scheduleSync();
+        ok = execUntilFinished();
+    }
     if (!ok) {
         qWarning() << Q_FUNC_INFO << u"failed. Errors:" << errors << u"Another sync needed:" << _syncEngine->isAnotherSyncNeeded() << result.errorStrings();
     }

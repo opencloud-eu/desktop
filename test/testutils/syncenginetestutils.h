@@ -110,8 +110,14 @@ class DiskFileModifier : public FileModifier
 {
     QDir _rootDir;
     QStringList _processArguments;
+    std::function<bool(const QString &relativePath)> _beforeWrite;
+    QStringList _writeTargets;
+    std::vector<std::pair<QString, QString>> _pendingRenames;
+    void addWriteTarget(const QString &relativePath);
 
 public:
+    void setBeforeWrite(const std::function<bool(const QString &relativePath)> &hook) { _beforeWrite = hook; }
+
     DiskFileModifier(const QString &rootDirPath)
         : _rootDir(rootDirPath)
     {
@@ -551,6 +557,8 @@ private:
     QPointer<FakeAM> _am;
 };
 
+class FakeFileProviderD;
+
 class FakeFolder : public QObject
 {
     Q_OBJECT
@@ -561,6 +569,7 @@ class FakeFolder : public QObject
         OCC::TestUtils::TestUtilsPrivate::AccountStateRaii{nullptr, &OCC::TestUtils::TestUtilsPrivate::accountStateDeleter};
     std::unique_ptr<OCC::SyncJournalDb> _journalDb;
     std::unique_ptr<OCC::SyncEngine> _syncEngine;
+    FakeFileProviderD *_fileProvider = nullptr;
 
 public:
     FakeFolder(const FileInfo &fileTemplate, OCC::Vfs::Mode vfsMode = OCC::Vfs::Mode::Off, bool filesAreDehydrated = false);
@@ -618,6 +627,7 @@ public:
 
     bool isDehydratedPlaceholder(const QString &filePath);
     QSharedPointer<OCC::Vfs> vfs() const;
+    FakeFileProviderD *fileProvider() const { return _fileProvider; }
 
 private:
     static void toDisk(QDir &dir, const FileInfo &templateFi);

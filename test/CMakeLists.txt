@@ -64,6 +64,9 @@ opencloud_add_test(RemoteDiscovery)
 opencloud_add_test(Permissions)
 opencloud_add_test(DatabaseError)
 opencloud_add_test(LockedFiles)
+if(APPLE)
+    opencloud_add_test(MacFileProvider)
+endif()
 
 opencloud_add_test(FolderWatcher)
 
