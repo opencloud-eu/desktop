@@ -70,6 +70,7 @@ void SpacesManager::refresh()
             for (const QString &id : oldKeys) {
                 auto *oldSpace = _spacesMap.take(id);
                 oldSpace->deleteLater();
+                Q_EMIT spaceRemoved(id);
             }
             if (!_ready) {
                 _ready = true;

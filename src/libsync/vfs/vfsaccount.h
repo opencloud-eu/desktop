@@ -79,6 +79,9 @@ public:
 
     void addSpace(VfsSpace *space);
     void addLeftover(std::unique_ptr<VfsSpace> &&space);
+    void addPendingSpace(const QString &spaceId, const QString &folderName);
+    void removePendingSpace(const QString &spaceId);
+    QStringList folderNames() const;
     VfsSpace *space(const QString &spaceId) const;
     QList<VfsSpace *> spaces() const;
 
@@ -91,6 +94,7 @@ public:
     void localChange(const QJsonObject &arguments, const VfsReplyCallback &callback);
 
     static QJsonObject accountRootItem();
+    QString spaceIdForFolderName(const QString &folderName) const;
 
 Q_SIGNALS:
     void leftoverRemoved(const QString &spaceId);
@@ -110,6 +114,7 @@ private:
     QMap<QString, QPointer<VfsSpace>> _spaces;
     std::map<QString, std::unique_ptr<VfsSpace>> _leftovers;
     QMap<QString, Snapshot> _snapshots;
+    QMap<QString, QString> _pendingSpaces;
     bool _loaded = true;
 };
 

@@ -66,6 +66,12 @@ Pane {
             Item {}
 
             Button {
+                text: qsTr("Open System Settings")
+                visible: accountSettings.fileProviderDisabled
+                onClicked: accountSettings.openFileProviderSettings()
+            }
+
+            Button {
                 id: manageAccountButton
                 text: qsTr("Manage Account")
 
@@ -384,7 +390,7 @@ Pane {
                             OCMenuItem {
                                 text: qsTr("Choose what to sync")
                                 onTriggered: accountSettings.showSelectiveSyncDialog(folderDelegate.folder)
-                                visible: folderDelegate.folder.isReady && folderDelegate.folder.vfsMode !== 1
+                                visible: folderDelegate.folder.isReady && folderDelegate.folder.vfsMode !== 1 && folderDelegate.folder.vfsMode !== 3
                                 height: visible ? implicitHeight : 0
                                 enabled: visible
                             }

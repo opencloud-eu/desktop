@@ -42,6 +42,10 @@ void ProcessDirectoryJob::start()
         }
     }
 
+    if (_queryLocal == NormalQuery && _discoveryData->_syncOptions._vfs->isDatalessDirectory(_discoveryData->_localDir + _currentFolder._local)) {
+        _queryLocal = ParentNotChanged;
+    }
+
     if (_queryLocal == NormalQuery) {
         startAsyncLocalQuery();
     } else {
@@ -538,12 +542,23 @@ void ProcessDirectoryJob::processFileAnalyzeLocalInfo(
         recurseQueryServer = ParentDontExist;
     }
 
+    const auto &vfs = _discoveryData->_syncOptions._vfs;
+    const bool serverUnchanged = _queryServer == ParentNotChanged || (serverEntry.isValid() && serverEntry.etag() == dbEntry.etag());
+    if (dbEntry.isValid() && !localEntry.isValid() && serverUnchanged && _queryLocal != ParentNotChanged && vfs->isLocalItemMovedAway(path._original)
+        && !vfs->isLocalItemRemoved(path._original)) {
+        qCInfo(lcDisco) << u"Reported as moved away, handled at the destination" << path._original;
+        return;
+    }
+    // with external local changes a missing item is only removed if the platform reported it
+    const bool localUnchanged = dbEntry.isValid()
+        && (_queryLocal == ParentNotChanged || (!localEntry.isValid() && vfs->appliesLocalChangesExternally() && !vfs->isLocalItemRemoved(path._original)));
+
     const bool serverModified = [&] {
         bool modifiedOnServer =
             (item->instruction() & (CSYNC_INSTRUCTION_NEW | CSYNC_INSTRUCTION_SYNC | CSYNC_INSTRUCTION_RENAME | CSYNC_INSTRUCTION_TYPE_CHANGE));
 
         // Decay server modifications to UPDATE_METADATA if the local virtual exists
-        const bool hasLocalVirtual = localEntry.isVirtualFile() || (_queryLocal == ParentNotChanged && dbEntry.isVirtualFile());
+        const bool hasLocalVirtual = localEntry.isVirtualFile() || (localUnchanged && dbEntry.isVirtualFile());
         const bool virtualFileDownload = item->_type == ItemTypeVirtualFileDownload || item->instruction() == CSYNC_INSTRUCTION_TYPE_CHANGE;
         if (modifiedOnServer && !virtualFileDownload && hasLocalVirtual) {
             item->setInstruction(CSYNC_INSTRUCTION_UPDATE_METADATA);
@@ -560,7 +575,7 @@ void ProcessDirectoryJob::processFileAnalyzeLocalInfo(
 
     _childModified |= serverModified;
 
-    auto finalize = [item, localEntry, serverEntry, this](const PathTuple &path, QueryMode recurseQueryServer) {
+    auto finalize = [item, localEntry, serverEntry, localUnchanged, this](const PathTuple &path, QueryMode recurseQueryServer) {
         bool recurse = item->isDirectory() || localEntry.isDirectory() || serverEntry.isDirectory();
         // Even if we have a local directory: If the remote is a file that's propagated as a
         // conflict we don't need to recurse into it. (local c1.owncloud, c1/ ; remote: c1)
@@ -569,14 +584,14 @@ void ProcessDirectoryJob::processFileAnalyzeLocalInfo(
         if (_queryLocal != NormalQuery && _queryServer != NormalQuery)
             recurse = false;
 
-        auto recurseQueryLocal = _queryLocal == ParentNotChanged                          ? ParentNotChanged
+        auto recurseQueryLocal = _queryLocal == ParentNotChanged || localUnchanged        ? ParentNotChanged
             : localEntry.isDirectory() || item->instruction() == CSYNC_INSTRUCTION_RENAME ? NormalQuery
                                                                                           : ParentDontExist;
         processFileFinalize(item, path, recurse, recurseQueryLocal, recurseQueryServer);
     };
 
     if (!localEntry.isValid()) {
-        if (_queryLocal == ParentNotChanged && dbEntry.isValid()) {
+        if (localUnchanged) {
             // Not modified locally (ParentNotChanged)
             if (noServerEntry) {
                 // not on the server: Removed on the server, delete locally
@@ -615,6 +630,10 @@ void ProcessDirectoryJob::processFileAnalyzeLocalInfo(
                 item->setInstruction(CSYNC_INSTRUCTION_REMOVE);
                 item->_direction = SyncFileItem::Down;
             }
+        } else if (!typeChange && !localEntry.isDirectory() && !serverModified && vfs->appliesLocalChangesExternally()
+            && (dbEntry.modtime() != localEntry.modtime() || dbEntry.size() != localEntry.size()) && !vfs->isLocalItemReported(path._local)) {
+            qCInfo(lcDisco) << u"Change not reported by the file provider yet, skipping" << path._local;
+            return;
         } else if (!typeChange && ((dbEntry.modtime() == localEntry.modtime() && dbEntry.size() == localEntry.size()) || localEntry.isDirectory())) {
             // Local file unchanged.
             if (noServerEntry) {
@@ -686,6 +705,11 @@ void ProcessDirectoryJob::processFileAnalyzeLocalInfo(
         return;
     }
 
+    if (!_discoveryData->_syncOptions._vfs->isLocalItemReported(path._local)) {
+        qCInfo(lcDisco) << u"Not reported by the file provider yet, skipping" << path._local;
+        return;
+    }
+
     // New local file or rename
     item->setInstruction(CSYNC_INSTRUCTION_NEW);
     item->_direction = SyncFileItem::Up;
@@ -717,6 +741,9 @@ void ProcessDirectoryJob::processFileAnalyzeLocalInfo(
     }
     const auto originalPath = base.path();
 
+    const bool reportedMove = base.isValid() && _discoveryData->_syncOptions._vfs->appliesLocalChangesExternally()
+        && !_discoveryData->_syncOptions._vfs->isLocalItemRemoved(originalPath);
+
     // Function to gradually check conditions for accepting a move-candidate
     auto moveCheck = [&]() {
         if (!base.isValid()) {
@@ -728,7 +755,8 @@ void ProcessDirectoryJob::processFileAnalyzeLocalInfo(
             return false;
         }
         // Directories and virtual files don't need size/mtime equality
-        if (!localEntry.isDirectory() && !base.isVirtualFile() && (base.modtime() != localEntry.modtime() || base.size() != localEntry.size())) {
+        if (!reportedMove && !localEntry.isDirectory() && !base.isVirtualFile()
+            && (base.modtime() != localEntry.modtime() || base.size() != localEntry.size())) {
             qCInfo(lcDisco) << u"Not a move, mtime or size differs, " << u"modtime:" << base.modtime() << localEntry.modtime() << u", " << u"size:"
                             << base.size() << localEntry.size();
             return false;
@@ -746,7 +774,7 @@ void ProcessDirectoryJob::processFileAnalyzeLocalInfo(
         }
 
         // Verify the checksum where possible
-        if (!base.checksumHeader().isEmpty() && item->_type == ItemTypeFile && base.type() == ItemTypeFile) {
+        if (!reportedMove && !base.checksumHeader().isEmpty() && item->_type == ItemTypeFile && base.type() == ItemTypeFile) {
             if (computeLocalChecksum(base.checksumHeader(), _discoveryData->_localDir + path._original, item)) {
                 qCInfo(lcDisco) << u"checking checksum of potential rename " << path._original << item->_checksumHeader << base.checksumHeader();
                 if (item->_checksumHeader != base.checksumHeader()) {
@@ -774,6 +802,10 @@ void ProcessDirectoryJob::processFileAnalyzeLocalInfo(
     // Check local permission if we are allowed to put move the file here
     // Technically we should use the permissions from the server, but we'll assume it is the same
     auto movePerms = checkMovePermissions(base.remotePerm(), originalPath, item->isDirectory());
+    if (reportedMove && (!movePerms.sourceOk || !movePerms.destinationOk)) {
+        qCInfo(lcDisco) << u"Move without permission, leaving it to the file provider to revert" << originalPath << path._local;
+        return;
+    }
     if (!movePerms.sourceOk || !movePerms.destinationOk) {
         qCInfo(lcDisco) << u"Move without permission to rename base file, " << u"source:" << movePerms.sourceOk << u", target:" << movePerms.destinationOk
                         << u", targetNew:" << movePerms.destinationNewOk;
@@ -803,6 +835,16 @@ void ProcessDirectoryJob::processFileAnalyzeLocalInfo(
             _discoveryData->_forbiddenDeletes.insert(originalPath + QLatin1Char('/'));
         }
         return;
+    }
+
+    if (reportedMove) {
+        const auto deleted = _discoveryData->_deletedItem.value(originalPath);
+        if (deleted && deleted->instruction() == CSYNC_INSTRUCTION_REMOVE && deleted->_direction == SyncFileItem::Down) {
+            qCInfo(lcDisco) << u"Can't rename because the source is gone on the server" << originalPath;
+            postProcessLocalNew(path);
+            finalize(path, recurseQueryServer);
+            return;
+        }
     }
 
     auto wasDeletedOnClient = _discoveryData->findAndCancelDeletedJob(originalPath);

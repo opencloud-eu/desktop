@@ -28,6 +28,9 @@ AccountConfiguredWizardPage::AccountConfiguredWizardPage(const QString &defaultS
     if (Theme::instance()->wizardSkipAdvancedPage()) {
         _ui->advancedConfigGroupBox->setVisible(false);
     }
+    if (VfsPluginManager::instance().bestAvailableVfsMode() == Vfs::Mode::MacFileProvider) {
+        _ui->localDirectoryGroupBox->setVisible(false);
+    }
 
     connect(_ui->chooseLocalDirectoryButton, &QToolButton::clicked, this, [this]() {
         auto dialog = new QFileDialog(this, tr("Select the local folder"), _ui->localDirectoryLineEdit->text());

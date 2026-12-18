@@ -20,6 +20,7 @@ namespace OCC {
 
 class FolderMan;
 class VfsAccount;
+class FileProviderFolders;
 namespace TestUtils {
     // prototype for test friend
     FolderMan *folderMan();
@@ -159,6 +160,14 @@ public:
 
     VfsAccount *vfsAccount(const QUuid &accountUuid);
 
+    static bool usesFileProvider();
+    void startFileProvider();
+    void reimportFileProviderSpace(Folder *folder);
+    QString fileProviderWarning() const;
+#ifdef Q_OS_MACOS
+    FileProviderFolders *fileProvider();
+#endif
+
     /**
      * Check if @a path is a valid path for a new folder considering the already sync'ed items.
      * Make sure that this folder, or any subfolder is not sync'ed already.
@@ -231,6 +240,7 @@ Q_SIGNALS:
      */
     void folderListChanged();
     void folderRemoved(OCC::Folder *folder);
+    void fileProviderWarningChanged();
 
 public Q_SLOTS:
 
@@ -296,11 +306,13 @@ private:
     std::unique_ptr<SocketApi> _socketApi;
 
     QHash<QUuid, VfsAccount *> _vfsAccounts;
+    FileProviderFolders *_fileProvider = nullptr;
 
     mutable QMap<QString, Result<void, QString>> _unsupportedConfigurationError;
 
     static FolderMan *_instance;
     friend class OCC::Application;
+    friend class OCC::FileProviderFolders;
     friend class ::TestFolderMigration;
 };
 

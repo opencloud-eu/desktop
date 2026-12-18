@@ -42,6 +42,8 @@ Optional<Vfs::Mode> Vfs::modeFromString(const QString &str)
         return Mode::WindowsCfApi;
     } else if (str == QLatin1String("openvfs")) {
         return Mode::OpenVFS;
+    } else if (str == QLatin1String("macfileprovider")) {
+        return Mode::MacFileProvider;
     }
     return {};
 }
@@ -58,6 +60,8 @@ QString Utility::enumToString(Vfs::Mode mode)
         return QStringLiteral("off");
     case Vfs::Mode::OpenVFS:
         return QStringLiteral("openvfs");
+    case Vfs::Mode::MacFileProvider:
+        return QStringLiteral("macfileprovider");
     }
     Q_UNREACHABLE();
 }
@@ -108,7 +112,9 @@ HydrationJob* Vfs::hydrateFile(const QByteArray&, const QString&)
     return nullptr;
 }
 
-void Vfs::localChangeReported(LocalChangeKind, const QString &) { }
+void Vfs::localChangeReported(LocalChangeKind, const QString &, const QString &) { }
+
+void Vfs::localChangeAbandoned(LocalChangeKind, const QString &) { }
 
 Q_LOGGING_CATEGORY(lcPlugin, "sync.plugins", QtInfoMsg)
 
@@ -123,6 +129,8 @@ Vfs::Mode OCC::VfsPluginManager::bestAvailableVfsMode() const
 {
     if (isVfsPluginAvailable(Vfs::Mode::WindowsCfApi)) {
         return Vfs::Mode::WindowsCfApi;
+    } else if (isVfsPluginAvailable(Vfs::Mode::MacFileProvider)) {
+        return Vfs::Mode::MacFileProvider;
     } else if (isVfsPluginAvailable(Vfs::Mode::OpenVFS)) {
         return Vfs::Mode::OpenVFS;
     } else if (isVfsPluginAvailable(Vfs::Mode::Off)) {

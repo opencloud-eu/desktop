@@ -2,9 +2,13 @@
 // SPDX-FileCopyrightText: 2026 Hannah von Reth <h.vonreth@opencloud.eu>
 
 #include "libsync/vfs/vfsspace.h"
+#include "libsync/account.h"
+#include "libsync/capabilities.h"
+#include "libsync/common/utility.h"
 
 #include "libsync/common/syncjournaldb.h"
 #include "libsync/filesystem.h"
+#include "libsync/graphapi/space.h"
 #include "libsync/localinfo.h"
 #include "libsync/syncengine.h"
 #include "libsync/vfs/hydrationjob.h"
@@ -128,22 +132,32 @@ QString VfsSpace::localPath(const QString &relativePath) const
     return base + relativePath;
 }
 
-QJsonObject VfsSpace::rootItem() const
+QJsonObject VfsSpace::rootItemJson(const QString &spaceId, const QString &folderName, const QString &permissions)
 {
     return {
-        {u"space"_s, _spaceId},
-        {u"fileId"_s, _spaceId},
+        {u"space"_s, spaceId},
+        {u"fileId"_s, spaceId},
         {u"parentId"_s, QString()},
-        {u"name"_s, _folderName},
-        {u"path"_s, _folderName},
+        {u"name"_s, folderName},
+        {u"path"_s, folderName},
         {u"type"_s, u"dir"_s},
         {u"size"_s, 0},
         {u"mtime"_s, 0},
         {u"etag"_s, QString()},
-        {u"permissions"_s, isLeftover() ? u"D"_s : u"CK"_s},
+        {u"permissions"_s, permissions},
         {u"isShared"_s, false},
         {u"actions"_s, QJsonArray()},
     };
+}
+
+QJsonObject VfsSpace::rootItem() const
+{
+    return rootItemJson(_spaceId, _folderName, isLeftover() ? u"D"_s : u"CK"_s);
+}
+
+void VfsSpace::setBlockedReason(const QString &reason)
+{
+    _blockedReason = reason;
 }
 
 QString VfsSpace::permissionsFor(const SyncJournalFileRecord &record) const
@@ -173,6 +187,7 @@ QJsonObject VfsSpace::itemJson(const SyncJournalFileRecord &record, const QByteA
         {u"etag"_s, record.etag()},
         {u"permissions"_s, permissionsFor(record)},
         {u"isShared"_s, record.isShared()},
+        {u"sharedWithMe"_s, GraphApi::Space::isShareJail(_spaceId)},
         {u"actions"_s, _host ? QJsonArray::fromStringList(_host->itemActions(record)) : QJsonArray()},
     };
 }
@@ -253,7 +268,27 @@ bool VfsSpace::isExcluded(const QString &relativePath, ItemType type) const
         return false;
     }
     const QString path = localPath(relativePath);
-    return QFileInfo::exists(path) ? _engine->isExcluded(path) : _engine->isExcludedRemote(path, type);
+    const bool excluded = QFileInfo::exists(path) ? _engine->isExcluded(path) : _engine->isExcludedRemote(path, type);
+    if (excluded && Utility::isConflictFile(relativePath) && _engine->account()->capabilities().uploadConflictFiles()) {
+        return false;
+    }
+    return excluded;
+}
+
+QString VfsSpace::withPendingMoves(const QString &relativePath) const
+{
+    QString path = relativePath;
+    for (const auto &change : _pending) {
+        if (change->kind != Vfs::LocalChangeKind::Moved || change->oldPath.isEmpty()) {
+            continue;
+        }
+        if (path == change->oldPath) {
+            path = change->path;
+        } else if (path.startsWith(change->oldPath + u'/')) {
+            path = change->path + path.mid(change->oldPath.size());
+        }
+    }
+    return path;
 }
 
 void VfsSpace::refreshInode(const QString &relativePath, uint64_t inode)
@@ -290,6 +325,10 @@ void VfsSpace::localChange(Vfs::LocalChangeKind kind, const QJsonObject &argumen
         callback(VfsError{VfsErrorCode::Unavailable, tr("The folder is not ready")});
         return;
     }
+    if (!_blockedReason.isEmpty()) {
+        callback(VfsError{VfsErrorCode::CannotSync, _blockedReason});
+        return;
+    }
 
     const QString name = arguments.value("name"_L1).toString();
     const QByteArray fileId = arguments.value("fileId"_L1).toString().toUtf8();
@@ -321,14 +360,16 @@ void VfsSpace::localChange(Vfs::LocalChangeKind kind, const QJsonObject &argumen
             callback(VfsError{VfsErrorCode::Rejected, tr("Invalid name %1").arg(name)});
             return;
         }
-        const QString path = joinPath(*parent, name);
+        const QString path = joinPath(withPendingMoves(*parent), name);
         if (isExcluded(path, arguments.value("type"_L1).toString() == "dir"_L1 ? ItemTypeDirectory : ItemTypeFile)) {
             callback(VfsError{VfsErrorCode::Excluded, tr("%1 is excluded from synchronization").arg(path)});
             return;
         }
         const uint64_t inode = inodeOf(localPath(path));
         const auto existing = _journal->getFileRecord(path);
-        if (existing.isValid()) {
+        const bool replacing = std::any_of(_pending.cbegin(), _pending.cend(),
+            [&path](const auto &pending) { return pending->kind == Vfs::LocalChangeKind::Removed && pending->path == path; });
+        if (existing.isValid() && !replacing) {
             if (existing.inode() == inode || arguments.value("mayAlreadyExist"_L1).toBool()) {
                 refreshInode(path, inode);
                 callback(itemReply(itemJson(existing)));
@@ -382,10 +423,10 @@ void VfsSpace::localChange(Vfs::LocalChangeKind kind, const QJsonObject &argumen
                 callback(VfsError{VfsErrorCode::Rejected, tr("Invalid name %1").arg(newName)});
                 return;
             }
-            const QString newPath = joinPath(*parent, newName);
+            const QString newPath = joinPath(withPendingMoves(*parent), newName);
             if (isExcluded(newPath)) {
                 if (auto *vfs = _host->spaceVfs()) {
-                    vfs->localChangeReported(Vfs::LocalChangeKind::Removed, record.path());
+                    vfs->localChangeReported(Vfs::LocalChangeKind::Removed, record.path(), {});
                 }
                 _host->requestSync({record.path()});
                 callback(VfsError{VfsErrorCode::Excluded, tr("%1 is excluded from synchronization").arg(newPath)});
@@ -393,6 +434,7 @@ void VfsSpace::localChange(Vfs::LocalChangeKind kind, const QJsonObject &argumen
             }
             change->oldPath = record.path();
             change->path = newPath;
+            reportedPath = newPath;
             change->inode = inodeOf(localPath(newPath));
             refreshInode(record.path(), change->inode);
             touched.insert(record.path());
@@ -414,13 +456,15 @@ void VfsSpace::localChange(Vfs::LocalChangeKind kind, const QJsonObject &argumen
         }
         auto expired = std::move(*it);
         _pending.erase(it);
+        abandon(*expired);
         expired->callback(VfsError{VfsErrorCode::Unavailable, tr("The change was not synchronized in time")});
     });
     change->timeout->start();
+    const QString oldPath = change->oldPath;
     _pending.push_back(std::move(change));
 
     if (auto *vfs = _host->spaceVfs()) {
-        vfs->localChangeReported(kind, reportedPath);
+        vfs->localChangeReported(kind, reportedPath, oldPath);
     }
     _host->requestSync(touched);
 }
@@ -477,30 +521,84 @@ void VfsSpace::slotItemCompleted(const SyncFileItemPtr &item)
         if (change->minGeneration > _generation) {
             continue;
         }
-        const bool matches =
-            item->localName() == change->path || item->destination() == change->path || (!change->oldPath.isEmpty() && item->localName() == change->oldPath);
+        const bool matches = item->localName() == change->path || item->destination() == change->path
+            || (!change->oldPath.isEmpty() && item->localName() == change->oldPath) || (!change->fileId.isEmpty() && item->_fileId == change->fileId);
         if (!matches) {
             continue;
         }
-        if (item->_direction == SyncFileItem::Down || item->instruction() == CSYNC_INSTRUCTION_CONFLICT) {
+        const bool content = item->instruction() == CSYNC_INSTRUCTION_NEW || item->instruction() == CSYNC_INSTRUCTION_SYNC
+            || item->instruction() == CSYNC_INSTRUCTION_TYPE_CHANGE;
+        if ((item->_direction == SyncFileItem::Down && content) || item->instruction() == CSYNC_INSTRUCTION_CONFLICT) {
             change->downloaded = true;
         }
     }
 }
 
+bool VfsSpace::createNotUploadedYet(const PendingChange &change) const
+{
+    if (change.kind != Vfs::LocalChangeKind::Created || change.followUps >= maxFollowUpSyncs || _journal->getFileRecord(change.path).isValid()
+        || (change.inode != 0 && _journal->getFileRecordByInode(change.inode).isValid())) {
+        return false;
+    }
+    const QFileInfo info(localPath(change.path));
+    return info.exists() && !isExcluded(change.path, info.isDir() ? ItemTypeDirectory : ItemTypeFile) && !_journal->errorBlacklistEntry(change.path).isValid();
+}
+
+void VfsSpace::abandon(const PendingChange &change)
+{
+    if (auto *vfs = _host->spaceVfs()) {
+        vfs->localChangeAbandoned(change.kind, change.path);
+    }
+}
+
+bool VfsSpace::contentNotUploadedYet(const PendingChange &change) const
+{
+    if (change.kind != Vfs::LocalChangeKind::Modified || change.downloaded || change.followUps >= maxFollowUpSyncs) {
+        return false;
+    }
+    const auto record = recordForFileId(change.fileId);
+    if (!record.isValid() || record.isDirectory() || _journal->errorBlacklistEntry(record.path()).isValid()) {
+        return false;
+    }
+    const QFileInfo info(localPath(record.path()));
+    return info.isFile() && (info.size() != record.size() || FileSystem::getModTime(info.absoluteFilePath()) != record.modtime());
+}
+
 void VfsSpace::slotSyncFinished()
 {
     std::vector<std::unique_ptr<PendingChange>> ready;
+    QSet<QString> followUp;
     for (auto it = _pending.begin(); it != _pending.end();) {
-        if ((*it)->minGeneration <= _generation) {
+        if ((*it)->minGeneration > _generation) {
+            ++it;
+        } else if (contentNotUploadedYet(**it)) {
+            ++(*it)->followUps;
+            (*it)->minGeneration = _generation + 1;
+            followUp.insert(recordForFileId((*it)->fileId).path());
+            ++it;
+        } else if (createNotUploadedYet(**it)) {
+            const QString parent = QFileInfo((*it)->path).path();
+            if (parent == "."_L1 || _journal->getFileRecord(parent).isValid()) {
+                ++(*it)->followUps;
+            }
+            (*it)->minGeneration = _generation + 1;
+            followUp.insert((*it)->path);
+            ++it;
+        } else {
             ready.push_back(std::move(*it));
             it = _pending.erase(it);
-        } else {
-            ++it;
         }
     }
     for (const auto &change : ready) {
         resolve(*change);
+    }
+    if (followUp.isEmpty()) {
+        return;
+    }
+    if (SyncEngine::minimumFileAgeForUpload == std::chrono::seconds::zero()) {
+        _host->requestSync(followUp);
+    } else {
+        QTimer::singleShot(SyncEngine::minimumFileAgeForUpload, this, [this, followUp] { _host->requestSync(followUp); });
     }
 }
 
@@ -533,7 +631,11 @@ void VfsSpace::resolve(PendingChange &change)
         if (record.isValid()) {
             change.callback(itemReply(itemJson(record), change.downloaded));
         } else {
-            change.callback(failure());
+            const auto error = failure();
+            if (error.code == VfsErrorCode::Unavailable) {
+                abandon(change);
+            }
+            change.callback(error);
         }
         return;
     }
@@ -558,6 +660,9 @@ Result<HydrationJob *, VfsError> VfsSpace::hydrate(const QByteArray &fileId, std
 {
     if (isLeftover()) {
         return VfsError{VfsErrorCode::CannotSync, tr("The space %1 is no longer synchronized").arg(_folderName)};
+    }
+    if (!_blockedReason.isEmpty()) {
+        return VfsError{VfsErrorCode::CannotSync, _blockedReason};
     }
     const auto record = recordForFileId(fileId);
     if (!record.isValid()) {

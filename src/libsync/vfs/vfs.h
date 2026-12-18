@@ -90,7 +90,7 @@ public:
      * Currently plugins and modes are one-to-one but that's not required.
      * The raw integer values are used in Qml
      */
-    enum class Mode : uint8_t { Off = 0, WindowsCfApi = 1, OpenVFS = 2 };
+    enum class Mode : uint8_t { Off = 0, WindowsCfApi = 1, OpenVFS = 2, MacFileProvider = 3 };
     Q_ENUM(Mode)
     enum class ConvertToPlaceholderResult : uint8_t { Ok, Locked };
     Q_ENUM(ConvertToPlaceholderResult)
@@ -135,6 +135,32 @@ public:
      * context menu actions redundant.
      */
     virtual bool socketApiPinStateActionsShown() const = 0;
+
+    virtual bool appliesLocalChangesExternally() const { return false; }
+
+    virtual bool isLocalItemRemoved(const QString &relativePath) const
+    {
+        Q_UNUSED(relativePath);
+        return true;
+    }
+
+    virtual bool isLocalItemReported(const QString &relativePath) const
+    {
+        Q_UNUSED(relativePath);
+        return true;
+    }
+
+    virtual bool isLocalItemMovedAway(const QString &relativePath) const
+    {
+        Q_UNUSED(relativePath);
+        return false;
+    }
+
+    virtual bool isDatalessDirectory(const QString &absolutePath) const
+    {
+        Q_UNUSED(absolutePath);
+        return false;
+    }
 
     /// Create a new dehydrated placeholder. Called from PropagateDownload.
     [[nodiscard]] virtual Result<void, QString> createPlaceholder(const SyncFileItem &item) = 0;
@@ -207,7 +233,8 @@ public:
     [[nodiscard]] virtual HydrationJob* hydrateFile(const QByteArray &fileId, const QString &targetPath);
 
     // for a move, relativePath is the source of the move
-    virtual void localChangeReported(LocalChangeKind kind, const QString &relativePath);
+    virtual void localChangeReported(LocalChangeKind kind, const QString &relativePath, const QString &oldRelativePath);
+    virtual void localChangeAbandoned(LocalChangeKind kind, const QString &relativePath);
 
 public Q_SLOTS:
     /** Update in-sync state based on SyncFileStatusTracker signal.

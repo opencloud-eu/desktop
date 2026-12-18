@@ -60,7 +60,7 @@ FolderWizardPrivate::FolderWizardPrivate(FolderWizard *q, const AccountStatePtr 
     , _account(account)
     , _spacesPage(new SpacesPage(account->account(), q))
 {
-    if (!_account->account()->hasDefaultSyncRoot()) {
+    if (!_account->account()->hasDefaultSyncRoot() && !FolderMan::usesFileProvider()) {
         _folderWizardSourcePage = new FolderWizardLocalPath(this);
         q->setPage(FolderWizard::Page_Source, _folderWizardSourcePage);
     }

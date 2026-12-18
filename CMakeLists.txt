@@ -134,6 +134,10 @@ add_feature_info(AppImageUpdate WITH_APPIMAGEUPDATER "Built-in libappimageupdate
 ## openvfs: Virtual files for Linux, currently in an experimental state
 ## -DVIRTUAL_FILE_SYSTEM_PLUGINS="off;cfapi;openvfs"
 set(VIRTUAL_FILE_SYSTEM_PLUGINS off cfapi CACHE STRING "Name of internal plugin in src/plugins/vfs or the locations of virtual file plugins")
+if(APPLE)
+    list(APPEND VIRTUAL_FILE_SYSTEM_PLUGINS macfileprovider)
+    list(REMOVE_DUPLICATES VIRTUAL_FILE_SYSTEM_PLUGINS)
+endif()
 
 
 if (WITH_AUTO_UPDATER)

@@ -22,4 +22,9 @@ foreach(executable IN LISTS executables)
     oc_codesign("${executable}")
 endforeach()
 
+file(GLOB extensions "${BUNDLE}/Contents/PlugIns/*.appex")
+foreach(extension IN LISTS extensions)
+    oc_codesign(--entitlements "${EXTENSION_ENTITLEMENTS}" "${extension}")
+endforeach()
+
 oc_codesign(--entitlements "${ENTITLEMENTS}" "${BUNDLE}")
