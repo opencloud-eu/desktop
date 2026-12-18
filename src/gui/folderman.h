@@ -19,6 +19,7 @@ class TestFolderMigration;
 namespace OCC {
 
 class FolderMan;
+class VfsAccount;
 namespace TestUtils {
     // prototype for test friend
     FolderMan *folderMan();
@@ -156,6 +157,8 @@ public:
 
     SocketApi *socketApi();
 
+    VfsAccount *vfsAccount(const QUuid &accountUuid);
+
     /**
      * Check if @a path is a valid path for a new folder considering the already sync'ed items.
      * Make sure that this folder, or any subfolder is not sync'ed already.
@@ -291,6 +294,8 @@ private:
     SyncScheduler *_scheduler;
 
     std::unique_ptr<SocketApi> _socketApi;
+
+    QHash<QUuid, VfsAccount *> _vfsAccounts;
 
     mutable QMap<QString, Result<void, QString>> _unsupportedConfigurationError;
 
