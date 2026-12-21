@@ -12,7 +12,7 @@ from helpers.SetupClientHelper import (
     set_current_user_sync_path,
 )
 from helpers.SyncHelper import listen_sync_status_for_item
-from helpers.AppHelper import app
+from helpers.AppHelper import app, app_session
 
 
 class AccountConnectionWizard:
@@ -84,7 +84,7 @@ class AccountConnectionWizard:
 
     @staticmethod
     def accept_certificate():
-        buttons = app().find_elements_with_wait(
+        buttons = app_session().find_elements_with_wait(
             AccountConnectionWizard.ACCEPT_CERTIFICATE_YES.by,
             AccountConnectionWizard.ACCEPT_CERTIFICATE_YES.selector,
         )
@@ -117,14 +117,14 @@ class AccountConnectionWizard:
         login_url = ""
         try:
             AccountConnectionWizard.copy_login_url()
-            login_url = app().get_native_clipboard_text()
+            login_url = app_session().get_native_clipboard_text()
             if not login_url.startswith("https://"):
                 raise WebDriverException(f"Invalid clipboard text: {login_url}")
         except WebDriverException:
             # retry once upon failure
             time.sleep(0.5)
             AccountConnectionWizard.copy_login_url()
-            login_url = app().get_native_clipboard_text()
+            login_url = app_session().get_native_clipboard_text()
         except Exception as e:
             print(f"[Error] Failed to get login URL. Clipboard value: {login_url}")
             raise e
@@ -154,13 +154,13 @@ class AccountConnectionWizard:
 
         dir_input_selector = AccountConnectionWizard.get_native_directory_path_edit()
 
-        dir_location_input = app().find_element(
+        dir_location_input = app_session().find_element(
             dir_input_selector.by, dir_input_selector.selector, timeout=get_config('max_timeout')
         )
         dir_location_input.clear()
         dir_location_input.send_keys(sync_path)
         choose_button_selector = AccountConnectionWizard.get_native_choose_folder_button()
-        app().find_element(
+        app_session().find_element(
             choose_button_selector.by,
             choose_button_selector.selector,
         ).click()
@@ -254,7 +254,7 @@ class AccountConnectionWizard:
 
             # wait for local directory dialog to be visible
             dir_input_selector = AccountConnectionWizard.get_native_directory_path_edit()
-            dir_input = app().find_elements_with_wait(
+            dir_input = app_session().find_elements_with_wait(
                 dir_input_selector.by,
                 dir_input_selector.selector,
             )[0]
@@ -262,7 +262,7 @@ class AccountConnectionWizard:
 
             choose_button_selector = AccountConnectionWizard.get_native_choose_folder_button()
             can_change = (
-                app()
+                app_session()
                 .find_element(choose_button_selector.by, choose_button_selector.selector)
                 .is_enabled()
             )
