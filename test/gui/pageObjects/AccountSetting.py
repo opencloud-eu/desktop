@@ -4,7 +4,7 @@ from appium.webdriver.common.appiumby import AppiumBy as By
 from pageObjects.Toolbar import Toolbar
 from helpers.UserHelper import get_displayname_for_user
 from helpers.SetupClientHelper import substitute_inline_codes
-from helpers.AppHelper import app, app_session
+from helpers.AppHelper import app
 from helpers.Utils import wait_for
 from helpers.ConfigHelper import get_config
 
@@ -43,7 +43,7 @@ class AccountSetting:
     @staticmethod
     def remove_account_connection():
         AccountSetting.account_action("Remove")
-        app_session().find_element(
+        app().find_element(
             AccountSetting.CONFIRM_REMOVE_CONNECTION_BUTTON.by,
             AccountSetting.CONFIRM_REMOVE_CONNECTION_BUTTON.selector,
         ).click()

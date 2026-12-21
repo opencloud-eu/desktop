@@ -52,6 +52,24 @@ def native_send_keys(self, key):
     pyautogui.press(get_key(key))
 
 
+def find_single_element(driver, by, selector, timeout=None):
+    elements = driver.find_elements(by, selector)
+    elements_count = len(elements)
+    if elements_count > 1:
+        visible_elements = [el for el in elements if el.is_displayed()]
+        if len(visible_elements) == 1:
+            return visible_elements.pop()
+
+        if isinstance(driver, Remote):
+            # Try again with scoped app frame if multiple elements are found
+            return find_single_element(app_frame, by, selector, timeout)
+
+        raise WebDriverException(f'Found {elements_count} elements using "{by}={selector}"')
+    if elements_count == 0:
+        raise NoSuchElementException(f'No element found for "{by}={selector}"')
+    return elements[0]
+
+
 def find_element(self, by, selector, timeout=None):
     """
     Returns a visible element.
@@ -61,16 +79,7 @@ def find_element(self, by, selector, timeout=None):
         set_implicit_wait(timeout)
 
     try:
-        elements = self.find_elements(by, selector)
-        elements_count = len(elements)
-        if elements_count > 1:
-            visible_elements = [el for el in elements if el.is_displayed()]
-            if len(visible_elements) == 1:
-                return visible_elements.pop()
-            raise WebDriverException(f'Found {elements_count} elements using "{by}={selector}"')
-        if elements_count == 0:
-            raise NoSuchElementException(f'No element found for "{by}={selector}"')
-        return elements[0]
+        return find_single_element(self, by, selector, timeout)
     finally:
         # reset implicit wait to default value
         if timeout is not None:
@@ -143,24 +152,15 @@ WebElement.is_checked = is_checked
 WebElement.get_name = get_name
 
 app_driver = None
-app = None
+app_frame = None
 
 
-# INFO: app returns WebElement representing the app main frame.
-# It is used to interact with the elements inside the main app frame.
-# Cannot access elements outside the main app frame like popup dialogs.
 def app():
-    return app
-
-
-# INFO: app_session returns the WebDriver session (Remote).
-# It is used to interact with the elements outside the main app frame.
-def app_session():
     return app_driver
 
 
 def create_app_session():
-    global app_driver, app
+    global app_driver, app_frame
 
     options = AppiumOptions()
 
@@ -183,14 +183,14 @@ def create_app_session():
     options.set_capability('appium:environ', get_app_env())
     options.set_capability('timeouts', {'implicit': get_config('min_timeout') * 1000})
     app_driver = Remote(command_executor=get_config('webdriver_url'), options=options)
-    app = get_app_frame(app_driver)
+    app_frame = get_app_frame(app_driver)
     # NOTE: these methods to set implicit wait are not working:
     # app_driver.implicitly_wait(5)
     # app_driver.implicitly_wait = 5
 
 
-def get_app_frame(app_driver):
-    return app_driver.find_element(
+def get_app_frame(app):
+    return app.find_element(
         By.XPATH,
         f"//frame[contains(@name,'{get_config('app_display_name')}')]",
     )
@@ -201,7 +201,7 @@ def close_and_kill_app():
     Close Appium session and kill the desktop client process.
     Use this for both mid-scenario and end-of-scenario cleanup.
     """
-    global app_driver, app
+    global app_driver, app_frame
     # Quit Appium session
     if app_driver is not None:
         app_driver.quit()
@@ -221,7 +221,7 @@ def close_and_kill_app():
 
     # Reset driver for reuse
     app_driver = None
-    app = None
+    app_frame = None
 
 
 def wait_until_app_terminated():
@@ -254,7 +254,7 @@ def set_implicit_wait(timeout):
     """
     Set the implicit wait time for the current session.
     """
-    session_id = app_session().session_id
+    session_id = app().session_id
     endpoint = f'{get_config("webdriver_url")}/session/{session_id}/timeouts'
     timeout_ms = int(timeout * 1000)
 
