@@ -190,7 +190,7 @@ Pane {
                         }
 
                         Keys.onSpacePressed: {
-                            contextMenu.popup();
+                            contextMenu.popup(0, moreButton.height);
                         }
 
                         MouseArea {
@@ -199,7 +199,10 @@ Pane {
 
                             onClicked: mouse => {
                                 if (mouse.button === Qt.RightButton) {
-                                    contextMenu.popup();
+                                    // WORKAROUND: Qt >= 6.12 places a parameterless popup() at an offset in a QQuickWidget
+                                    // https://qt-project.atlassian.net/browse/QTBUG-151948
+                                    const pos = mapToItem(contextMenu.parent, mouse.x, mouse.y);
+                                    contextMenu.popup(pos.x, pos.y);
                                 } else {
                                     folderDelegate.ListView.view.currentIndex = folderDelegate.index;
                                     folderDelegate.forceActiveFocus(Qt.TabFocusReason);
@@ -323,7 +326,12 @@ Pane {
 
                         MouseArea {
                             anchors.fill: parent
-                            onClicked: contextMenu.popup()
+                            // WORKAROUND: Qt >= 6.12 places a parameterless popup() at an offset in a QQuickWidget
+                            // https://qt-project.atlassian.net/browse/QTBUG-151948
+                            onClicked: mouse => {
+                                const pos = mapToItem(contextMenu.parent, mouse.x, mouse.y);
+                                contextMenu.popup(pos.x, pos.y);
+                            }
                         }
 
                         Menu {
