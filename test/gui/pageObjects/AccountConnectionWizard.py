@@ -84,7 +84,7 @@ class AccountConnectionWizard:
 
     @staticmethod
     def accept_certificate():
-        buttons = app().find_elements_with_wait(
+        buttons = app().find_elements(
             AccountConnectionWizard.ACCEPT_CERTIFICATE_YES.by,
             AccountConnectionWizard.ACCEPT_CERTIFICATE_YES.selector,
         )
@@ -103,7 +103,7 @@ class AccountConnectionWizard:
     @staticmethod
     def copy_login_url():
         # wait for copy button to be visible and enable
-        app().find_elements_with_wait(
+        app().find_elements(
             AccountConnectionWizard.COPY_URL_TO_CLIPBOARD_BUTTON.by,
             AccountConnectionWizard.COPY_URL_TO_CLIPBOARD_BUTTON.selector,
         )
@@ -254,7 +254,7 @@ class AccountConnectionWizard:
 
             # wait for local directory dialog to be visible
             dir_input_selector = AccountConnectionWizard.get_native_directory_path_edit()
-            dir_input = app().find_elements_with_wait(
+            dir_input = app().find_elements(
                 dir_input_selector.by,
                 dir_input_selector.selector,
             )[0]
