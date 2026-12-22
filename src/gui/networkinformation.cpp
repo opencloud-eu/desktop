@@ -3,6 +3,8 @@
 
 #include "networkinformation.h"
 
+#include "libsync/configfile.h"
+
 #include <QLoggingCategory>
 
 using namespace OCC;
@@ -32,8 +34,13 @@ void loadQNetworkInformationBackend()
 
     if (auto qni = QNetworkInformation::instance()) {
         QObject::connect(qni, &QNetworkInformation::reachabilityChanged, qni, [qni](QNetworkInformation::Reachability reachability) {
-            qCInfo(lcNetInfo) << u"Connection Status changed to:" << reachability << u"captive portal status:" << qni->isBehindCaptivePortal();
+            qCInfo(lcNetInfo) << u"Connection Status changed to:" << reachability << u"captive portal status:" << qni->isBehindCaptivePortal() << u"metered:"
+                              << qni->isMetered();
         });
+        QObject::connect(qni, &QNetworkInformation::isMeteredChanged, qni,
+            [](bool isMetered) { qCInfo(lcNetInfo) << u"Metered connection status changed to:" << isMetered; });
+        qCInfo(lcNetInfo) << u"Initial network status: reachability:" << qni->reachability() << u"captive portal:" << qni->isBehindCaptivePortal()
+                          << u"metered:" << qni->isMetered();
     }
 }
 
@@ -60,11 +67,37 @@ NetworkInformation *NetworkInformation::instance()
 
 bool NetworkInformation::isMetered()
 {
+    if (_forcedMetered) {
+        return true;
+    }
+
     if (auto *qNetInfo = QNetworkInformation::instance()) {
         return qNetInfo->isMetered();
     }
 
     return false;
+}
+
+bool NetworkInformation::isSyncPausedByNetwork()
+{
+    return isBehindCaptivePortal() || (isMetered() && ConfigFile().pauseSyncWhenMetered());
+}
+
+bool NetworkInformation::isForcedMetered() const
+{
+    return _forcedMetered;
+}
+
+void NetworkInformation::setForcedMetered(bool onoff)
+{
+    if (_forcedMetered != onoff) {
+        const bool wasMetered = isMetered();
+        _forcedMetered = onoff;
+        qCDebug(lcNetInfo) << u"Switching forced metered connection to" << onoff;
+        if (wasMetered != isMetered()) {
+            Q_EMIT isMeteredChanged(isMetered());
+        }
+    }
 }
 
 bool NetworkInformation::supports(Features features) const
