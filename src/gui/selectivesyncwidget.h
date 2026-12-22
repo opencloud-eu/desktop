@@ -3,6 +3,7 @@
 
 #pragma once
 #include "accountfwd.h"
+#include "gui/opencloudguilib.h"
 #include <QDialog>
 #include <QTreeWidget>
 #include <QUrl>
@@ -16,12 +17,13 @@ class QLabel;
 namespace OCC {
 
 class Folder;
+class PropfindJob;
 
 /**
  * @brief The SelectiveSyncWidget contains a folder tree with labels
  * @ingroup gui
  */
-class SelectiveSyncWidget : public QWidget
+class OPENCLOUD_GUI_EXPORT SelectiveSyncWidget : public QWidget
 {
     Q_OBJECT
 public:
@@ -41,11 +43,20 @@ public:
     void setDavUrl(const QUrl &davUrl);
 
 private Q_SLOTS:
-    void slotUpdateDirectories(QStringList);
     void slotItemExpanded(QTreeWidgetItem *);
     void slotItemChanged(QTreeWidgetItem *, int);
 
 private:
+    /// An entry of a PROPFIND listing: the href and its properties
+    struct ListingEntry
+    {
+        QString href;
+        QMap<QString, QString> properties;
+    };
+
+    /// List the direct children of path, relative to the root of the folder
+    PropfindJob *listFolder(const QString &path);
+    void updateDirectories(const QList<ListingEntry> &entries);
     void refreshFolders();
     void recursiveInsert(QTreeWidgetItem *parent, QStringList pathTrail, QString path, qint64 size, bool showChildIndicator);
     QUrl davUrl() const;
