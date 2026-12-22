@@ -96,7 +96,7 @@
     <message>
         <location filename="../src/libsync/common/checksums.cpp" line="114"/>
         <source>The checksum header contained an unknown checksum type &apos;%1&apos;</source>
-        <translation>Kontrollsummans rubrik innehöll en okänd kontrollsumma av typen &apos;%1&apos;</translation>
+        <translation>Kontrollsummans rubrik innehöll en okänd typ av kontrollsumma &apos;%1&apos;</translation>
     </message>
 </context>
 <context>
@@ -482,7 +482,7 @@ Verktyg för filsynkronisering på skrivbordet.</translation>
     <message>
         <location filename="../src/gui/aboutdialog.ui" line="137"/>
         <source>&amp;Restart &amp;&amp; Update</source>
-        <translation>&amp;Starta om &amp;&amp; Uppdatera</translation>
+        <translation>&amp;Starta om &amp;&amp; &amp;uppdatera</translation>
     </message>
     <message>
         <location filename="../src/gui/aboutdialog.ui" line="148"/>
@@ -688,7 +688,7 @@ Verktyg för filsynkronisering på skrivbordet.</translation>
     <message>
         <location filename="../src/gui/accountsettings.cpp" line="454"/>
         <source>&lt;p&gt;Do you really want to remove the connection to the account %1«?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Note:&lt;/b&gt; This will &lt;b&gt;not&lt;/b&gt; delete any files.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Vill du verkligen ta bort kopplingen till kontot %1«?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Obs!&lt;/b&gt; Detta raderar &lt;b&gt;inga&lt;/b&gt; filer.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Vill du verkligen ta bort kopplingen till kontot »%1«?&lt;/p&gt;&lt;p&gt;&lt;b&gt;Obs!&lt;/b&gt; Detta raderar &lt;b&gt;inga&lt;/b&gt; filer.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/accountsettings.cpp" line="458"/>
@@ -959,7 +959,7 @@ Uppdateringen genomförs i bakgrunden och skriver över den aktuella AppImage-fi
         <location filename="../src/gui/folder.cpp" line="445"/>
         <source>»%1« has been renamed to »%2«.</source>
         <comment>%1 and %2 name files.</comment>
-        <translation>»%1« har bytt namn till »%2«.</translation>
+        <translation>Namnet på »%1« har ändrats till »%2«.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/gui/folder.cpp" line="450"/>
@@ -1483,7 +1483,7 @@ Eftersom loggfiler kan bli stora skapar klienten en ny fil vid varje synkroniser
     <message>
         <location filename="../src/gui/logbrowser.ui" line="91"/>
         <source>C:/log</source>
-        <translation>C:/logg</translation>
+        <translation>C:/log</translation>
     </message>
     <message>
         <location filename="../src/gui/logbrowser.ui" line="123"/>
@@ -1874,7 +1874,7 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
     <message>
         <location filename="../src/libsync/discovery.cpp" line="202"/>
         <source>Conflict: Server version downloaded, local copy renamed and not uploaded.</source>
-        <translation>Konflikt: Serverversionen har hämtats. Den lokala kopian har bytt namn och har inte laddats upp.</translation>
+        <translation>Konflikt: Serverversionen har hämtats. Den lokala kopian har fått ett nytt namn och har inte laddats upp.</translation>
     </message>
     <message>
         <location filename="../src/libsync/discovery.cpp" line="206"/>
@@ -2546,7 +2546,7 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
     <message>
         <location filename="../src/libsync/syncengine.cpp" line="758"/>
         <source>Disk space is low: Downloads that would reduce free space below %1 were skipped.</source>
-        <translation>Diskutrymmet är lågt: nedladdningar som skulle minska det lediga utrymmet under %1 hoppades över.</translation>
+        <translation>Ont om diskutrymme. Hämtningar som skulle minska det lediga utrymmet till under %1 hoppades över.</translation>
     </message>
     <message>
         <location filename="../src/libsync/syncengine.cpp" line="765"/>
@@ -2940,7 +2940,7 @@ Observera att kommandoradsalternativ för loggning åsidosätter inställningarn
     <message>
         <location filename="../src/libsync/theme.cpp" line="120"/>
         <source>%1 %2%7%8Libraries Qt %3, %4%7Using virtual files plugin: %5%7%6</source>
-        <translation>%1 %2%7%8Bibliotek Qt %3, %4%7Använder insticksmodulen för virtuella filer: %5%7%6</translation>
+        <translation>%1 %2%7%8Qt-bibliotek %3, %4%7Insticksmodul för virtuella filer: %5%7%6</translation>
     </message>
 </context>
 <context>
