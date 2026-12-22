@@ -1,4 +1,3 @@
-import re
 import pyautogui
 import psutil
 import threading
@@ -8,8 +7,6 @@ from appium.webdriver import Remote, WebElement
 from appium.options.common.base import AppiumOptions
 from appium.webdriver.common.appiumby import AppiumBy as By
 from selenium.common.exceptions import WebDriverException, NoSuchElementException
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
 
 import helpers.api.http_helper as request
 from helpers.ConfigHelper import get_config, get_app_env, is_linux, is_windows
@@ -52,6 +49,26 @@ def native_send_keys(self, key):
     pyautogui.press(get_key(key))
 
 
+def find_single_element(driver, by, selector, timeout=None):
+    elements = driver.find_elements(by, selector)
+    elements_count = len(elements)
+    if elements_count > 1:
+        visible_elements = [el for el in elements if el.is_displayed()]
+        if len(visible_elements) == 1:
+            return visible_elements.pop()
+
+        if isinstance(driver, Remote):
+            # Sometimes depending on Qt version,
+            # duplicate layers can be found in the app root level.
+            # Try again with scoped app frame if multiple elements are found.
+            return find_single_element(app_frame, by, selector, timeout)
+
+        raise WebDriverException(f'Found {elements_count} elements using "{by}={selector}"')
+    if elements_count == 0:
+        raise NoSuchElementException(f'No element found for "{by}={selector}"')
+    return elements[0]
+
+
 def find_element(self, by, selector, timeout=None):
     """
     Returns a visible element.
@@ -61,30 +78,11 @@ def find_element(self, by, selector, timeout=None):
         set_implicit_wait(timeout)
 
     try:
-        elements = self.find_elements(by, selector)
-        elements_count = len(elements)
-        if elements_count > 1:
-            visible_elements = [el for el in elements if el.is_displayed()]
-            if len(visible_elements) == 1:
-                return visible_elements.pop()
-            raise WebDriverException(f'Found {elements_count} elements using "{by}={selector}"')
-        if elements_count == 0:
-            raise NoSuchElementException(f'No element found for "{by}={selector}"')
-        return elements[0]
+        return find_single_element(self, by, selector, timeout)
     finally:
         # reset implicit wait to default value
         if timeout is not None:
             set_implicit_wait(get_config('min_timeout'))
-
-
-def find_elements_with_wait(self, by, selector, timeout=get_config('min_timeout')):
-    wait = WebDriverWait(self, timeout)
-    try:
-        wait.until(EC.element_to_be_clickable((by, selector)))
-    except WebDriverException as e:
-        if not re.search(r"Found \d+ elements using", str(e)):
-            raise
-    return self.find_elements(by, selector)
 
 
 def is_checked(self):
@@ -131,18 +129,17 @@ def pause(self):
 # bind custom element methods
 Remote.find_element = find_element
 Remote.pause = pause
-Remote.find_elements_with_wait = find_elements_with_wait
 Remote.get_native_clipboard_text = get_native_clipboard_text
 WebElement.native_click = native_click
 WebElement.native_double_click = native_double_click
 WebElement.native_checkbox_toggle = native_checkbox_toggle
 WebElement.native_send_keys = native_send_keys
 WebElement.find_element = find_element
-WebElement.find_elements_with_wait = find_elements_with_wait
 WebElement.is_checked = is_checked
 WebElement.get_name = get_name
 
 app_driver = None
+app_frame = None
 
 
 def app():
@@ -150,7 +147,7 @@ def app():
 
 
 def create_app_session():
-    global app_driver
+    global app_driver, app_frame
 
     options = AppiumOptions()
 
@@ -173,9 +170,17 @@ def create_app_session():
     options.set_capability('appium:environ', get_app_env())
     options.set_capability('timeouts', {'implicit': get_config('min_timeout') * 1000})
     app_driver = Remote(command_executor=get_config('webdriver_url'), options=options)
+    app_frame = get_app_frame(app_driver)
     # NOTE: these methods to set implicit wait are not working:
     # app_driver.implicitly_wait(5)
     # app_driver.implicitly_wait = 5
+
+
+def get_app_frame(app):
+    return app.find_element(
+        By.XPATH,
+        f"/application/frame[contains(@name,'{get_config('app_display_name')}')]",
+    )
 
 
 def close_and_kill_app():
@@ -183,7 +188,7 @@ def close_and_kill_app():
     Close Appium session and kill the desktop client process.
     Use this for both mid-scenario and end-of-scenario cleanup.
     """
-    global app_driver
+    global app_driver, app_frame
     # Quit Appium session
     if app_driver is not None:
         app_driver.quit()
@@ -203,6 +208,7 @@ def close_and_kill_app():
 
     # Reset driver for reuse
     app_driver = None
+    app_frame = None
 
 
 def wait_until_app_terminated():
