@@ -1,4 +1,3 @@
-import re
 import pyautogui
 import psutil
 import threading
@@ -8,8 +7,6 @@ from appium.webdriver import Remote, WebElement
 from appium.options.common.base import AppiumOptions
 from appium.webdriver.common.appiumby import AppiumBy as By
 from selenium.common.exceptions import WebDriverException, NoSuchElementException
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
 
 import helpers.api.http_helper as request
 from helpers.ConfigHelper import get_config, get_app_env, is_linux, is_windows
@@ -61,7 +58,9 @@ def find_single_element(driver, by, selector, timeout=None):
             return visible_elements.pop()
 
         if isinstance(driver, Remote):
-            # Try again with scoped app frame if multiple elements are found
+            # Sometimes depending on Qt version,
+            # duplicate layers can be found in the app root level.
+            # Try again with scoped app frame if multiple elements are found.
             return find_single_element(app_frame, by, selector, timeout)
 
         raise WebDriverException(f'Found {elements_count} elements using "{by}={selector}"')
@@ -84,16 +83,6 @@ def find_element(self, by, selector, timeout=None):
         # reset implicit wait to default value
         if timeout is not None:
             set_implicit_wait(get_config('min_timeout'))
-
-
-def find_elements_with_wait(self, by, selector, timeout=get_config('min_timeout')):
-    wait = WebDriverWait(self, timeout)
-    try:
-        wait.until(EC.element_to_be_clickable((by, selector)))
-    except WebDriverException as e:
-        if not re.search(r"Found \d+ elements using", str(e)):
-            raise NoSuchElementException(f'No element found for "{by}={selector}"')
-    return self.find_elements(by, selector)
 
 
 def is_checked(self):
@@ -140,14 +129,12 @@ def pause(self):
 # bind custom element methods
 Remote.find_element = find_element
 Remote.pause = pause
-Remote.find_elements_with_wait = find_elements_with_wait
 Remote.get_native_clipboard_text = get_native_clipboard_text
 WebElement.native_click = native_click
 WebElement.native_double_click = native_double_click
 WebElement.native_checkbox_toggle = native_checkbox_toggle
 WebElement.native_send_keys = native_send_keys
 WebElement.find_element = find_element
-WebElement.find_elements_with_wait = find_elements_with_wait
 WebElement.is_checked = is_checked
 WebElement.get_name = get_name
 
@@ -192,7 +179,7 @@ def create_app_session():
 def get_app_frame(app):
     return app.find_element(
         By.XPATH,
-        f"//frame[contains(@name,'{get_config('app_display_name')}')]",
+        f"/application/frame[contains(@name,'{get_config('app_display_name')}')]",
     )
 
 
