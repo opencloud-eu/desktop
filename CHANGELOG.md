@@ -4,7 +4,7 @@
 
 ### ❤️ Thanks to all contributors! ❤️
 
-@Bardan2, @Scafir, @TheOneRing, @fracturehill, @prashant-gurung899, @shribisha613, @treee111
+@Bardan2, @Scafir, @TheOneRing, @fracturehill, @prashant-gurung899, @saw-jan, @shribisha613, @treee111
 
 ### 💥 Breaking changes
 
