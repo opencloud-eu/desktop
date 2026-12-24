@@ -13,6 +13,10 @@
 
 #include <QTest>
 
+#ifndef Q_OS_WIN
+#include <unistd.h>
+#endif
+
 using namespace OCC;
 using namespace std::chrono_literals;
 using namespace Qt::StringLiterals;
@@ -22,6 +26,43 @@ class TestLocalDiscovery : public QObject
     Q_OBJECT
 
 private Q_SLOTS:
+#ifndef Q_OS_WIN
+    void testInaccessibleFilesAreNotDeleted()
+    {
+        if (geteuid() == 0) {
+            QSKIP("root can access every file");
+        }
+        FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12());
+        // more than the number of parallel jobs
+        for (int i = 0; i < 20; ++i) {
+            const QString dir = u"dir%1"_s.arg(i);
+            fakeFolder.remoteModifier().mkdir(dir);
+            fakeFolder.remoteModifier().insert(dir + "/file"_L1);
+        }
+        QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+
+        // the directories can be listed, but the files can't be accessed
+        const auto setAccessible = [&](bool accessible) {
+            const auto permissions = QFile::ReadOwner | QFile::WriteOwner | (accessible ? QFile::ExeOwner : QFile::Permissions{});
+            for (int i = 0; i < 20; ++i) {
+                QVERIFY(QFile::setPermissions(fakeFolder.localPath() + u"dir%1"_s.arg(i), permissions));
+            }
+        };
+        const auto remoteState = fakeFolder.currentRemoteState();
+        setAccessible(false);
+        fakeFolder.remoteModifier().insert("B/new"_L1);
+        fakeFolder.syncEngine().setLocalDiscoveryOptions(LocalDiscoveryStyle::FilesystemOnly);
+        std::ignore = fakeFolder.applyLocalModificationsAndSync();
+        setAccessible(true);
+        for (int i = 0; i < 20; ++i) {
+            QVERIFY(fakeFolder.currentRemoteState().find(u"dir%1/file"_s.arg(i)));
+        }
+
+        QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+        QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
+    }
+#endif
+
     void initTestCase_data()
     {
         QTest::addColumn<Vfs::Mode>("vfsMode");
