@@ -8,6 +8,7 @@
 
 #include "libsync/owncloudpropagator.h"
 #include "libsync/syncengine.h"
+#include "libsync/vfs/hydrationjob.h"
 #include "testutils/syncenginetestutils.h"
 
 #include <QTest>
@@ -46,6 +47,23 @@ public:
         std::fill_n(data, len, payload);
         size -= len;
         fakeSize -= len;
+        return len;
+    }
+};
+
+/** A BrokenFakeGetReply that reports a closed connection once 'fakeSize' bytes were read */
+class DisconnectingFakeGetReply : public BrokenFakeGetReply
+{
+    Q_OBJECT
+public:
+    using BrokenFakeGetReply::BrokenFakeGetReply;
+
+    qint64 readData(char *data, qint64 maxlen) override
+    {
+        const auto len = BrokenFakeGetReply::readData(data, maxlen);
+        if (fakeSize == 0) {
+            setError(RemoteHostClosedError, u"Connection closed"_s);
+        }
         return len;
     }
 };
@@ -335,6 +353,101 @@ private Q_SLOTS:
         // now the local write will succeed
         fakeFolder.localModifier().appendByte(u"A/a1"_s);
         QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+    }
+
+    void testHydration_data()
+    {
+        QTest::addColumn<bool>("connectionLost");
+        QTest::addColumn<bool>("syncWhileHydrating");
+
+        QTest::newRow("success") << false << false;
+        QTest::newRow("success, sync while hydrating") << false << true;
+        QTest::newRow("connection lost") << true << false;
+        QTest::newRow("connection lost, sync while hydrating") << true << true;
+    }
+
+    void testHydration()
+    {
+        QFETCH_GLOBAL(Vfs::Mode, vfsMode);
+        QFETCH_GLOBAL(bool, filesAreDehydrated);
+        QFETCH(bool, connectionLost);
+        QFETCH(bool, syncWhileHydrating);
+        if (vfsMode != Vfs::Mode::OpenVFS || !filesAreDehydrated) {
+            QSKIP("Only applies to dehydrated OpenVFS files");
+        }
+
+        FakeFolder fakeFolder(FileInfo(), vfsMode, filesAreDehydrated);
+        const auto name = u"a0"_s;
+        const auto path = fakeFolder.localPath() + name;
+        fakeFolder.remoteModifier().insert(name, 30_MiB);
+        QVERIFY(fakeFolder.vfs()->setPinState({}, PinState::Unspecified));
+        QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+        QVERIFY(fakeFolder.isDehydratedPlaceholder(path));
+        const auto remoteState = fakeFolder.currentRemoteState();
+        const auto modTime = FileSystem::getModTime(FileSystem::toFilesystemPath(path));
+
+        OperationCounter counter;
+        fakeFolder.setServerOverride([&](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *device) -> QNetworkReply * {
+            counter.serverOverride(op, request, device);
+            if (connectionLost && op == QNetworkAccessManager::GetOperation) {
+                return new DisconnectingFakeGetReply(fakeFolder.remoteModifier(), op, request, this);
+            }
+            return nullptr;
+        });
+
+        const auto record = fakeFolder.syncJournal().getFileRecord(name);
+        QVERIFY(record.isValid());
+        auto *job = fakeFolder.vfs()->hydrateFile(record.fileId(), path);
+        QVERIFY(job);
+        if (syncWhileHydrating) {
+            QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+        }
+        QSignalSpy finishedSpy(job, &HydrationJob::finished);
+        QSignalSpy errorSpy(job, &HydrationJob::error);
+        job->start();
+        QTRY_COMPARE(finishedSpy.count() + errorSpy.count(), 1);
+        QCOMPARE(errorSpy.count(), connectionLost ? 1 : 0);
+
+        QCOMPARE(fakeFolder.isDehydratedPlaceholder(path), connectionLost);
+        QCOMPARE(FileSystem::getModTime(FileSystem::toFilesystemPath(path)), modTime);
+
+        QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+        QCOMPARE(counter.nPUT, 0);
+        QCOMPARE(fakeFolder.currentRemoteState(), remoteState);
+        QCOMPARE(fakeFolder.isDehydratedPlaceholder(path), connectionLost);
+        if (!connectionLost) {
+            QCOMPARE(fakeFolder.currentLocalState(), remoteState);
+        }
+    }
+
+    void testInterruptedHydration()
+    {
+        QFETCH_GLOBAL(Vfs::Mode, vfsMode);
+        QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode != Vfs::Mode::OpenVFS || !filesAreDehydrated) {
+            QSKIP("Only applies to dehydrated OpenVFS files");
+        }
+
+        FakeFolder fakeFolder(FileInfo(), vfsMode, filesAreDehydrated);
+        const auto name = u"a0"_s;
+        const auto path = fakeFolder.localPath() + name;
+        fakeFolder.remoteModifier().insert(name);
+        QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+        const auto remoteState = fakeFolder.currentRemoteState();
+
+        // the client is terminated while the file is incomplete
+        std::unique_ptr<HydrationJob> job(fakeFolder.vfs()->hydrateFile(fakeFolder.syncJournal().getFileRecord(name).fileId(), path));
+        QVERIFY(job);
+        QFile file(path);
+        QVERIFY(file.open(QFile::WriteOnly));
+        QVERIFY(file.write("a") == 1);
+        file.close();
+        QVERIFY(!fakeFolder.isDehydratedPlaceholder(path));
+        fakeFolder.switchToVfs(QSharedPointer<Vfs>(VfsPluginManager::instance().createVfsFromPlugin(vfsMode).release()));
+
+        QVERIFY(fakeFolder.isDehydratedPlaceholder(path));
+        QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+        QCOMPARE(fakeFolder.currentRemoteState(), remoteState);
     }
 
     void testMakeAvailableLocally()

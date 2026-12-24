@@ -97,6 +97,25 @@ OCC::Result<void, QString> setPlaceholderAttributes(const OpenVFS::PlaceHolderAt
     return {};
 }
 
+// Discards the content of an incomplete hydration, so that the file is requested again on the next access
+void resetIncompleteHydration(const std::filesystem::path &path, time_t modtime)
+{
+    auto attributes = placeHolderAttributes(path);
+    if (!attributes || attributes.state != OpenVFS::Constants::States::Hydrating) {
+        return;
+    }
+    std::error_code ec;
+    std::filesystem::resize_file(path, 0, ec);
+    if (ec) {
+        qCWarning(lcOpenVFS) << u"Failed to discard the incomplete content of" << path.native() << ec.message();
+        return;
+    }
+    attributes.state = OpenVFS::Constants::States::DeHydrated;
+    if (const auto result = setPlaceholderAttributes(attributes, modtime); !result) {
+        qCWarning(lcOpenVFS) << u"Failed to reset the placeholder" << path.native() << result.error();
+    }
+}
+
 OpenVFS::Constants::PinStates convertPinState(OCC::PinState pState)
 {
     switch (pState) {
@@ -205,6 +224,14 @@ void OpenVFS::startImpl(const VfsSetupParams &params)
         Q_EMIT error(tr("Unable to retrieve registration info. Error: %1").arg(info.error()));
         return;
     }
+
+    // hydrations that were interrupted when the client was terminated
+    params.journal->getFilesBelowPath({}, [&params](const SyncJournalFileRecord &record) {
+        const auto path = params.root() / record.path();
+        if (record.isVirtualFile() && path.exists()) {
+            resetIncompleteHydration(path, record.modtime());
+        }
+    });
 
     qCDebug(lcOpenVFS) << "Mounting" << openVFSExePath().toString() << params.root().toString();
     _openVfsProcess = new QProcess(this);
@@ -370,7 +397,10 @@ OCC::Result<OCC::Vfs::ConvertToPlaceholderResult, QString> OpenVFS::updateMetada
             [[fallthrough]];
         case ItemTypeVirtualFileDehydration:
             qCDebug(lcOpenVFS) << "updateMetadata for virtual file " << syncItem._type;
-            attributes.state = ::OpenVFS::Constants::States::DeHydrated;
+            // a running hydration sets the final state itself
+            if (attributes.state != ::OpenVFS::Constants::States::Hydrating) {
+                attributes.state = ::OpenVFS::Constants::States::DeHydrated;
+            }
             break;
         case ItemTypeVirtualFileDownload:
             // the download is already complete
@@ -415,6 +445,10 @@ void OpenVFS::slotHydrateJobFinished()
             item->_inode = inode.value();
         } else {
             qCWarning(lcOpenVFS) << u"Failed to get inode for" << targetPath.native();
+        }
+        // mark the file as hydrated and restore the mtime, or the next sync detects a local change and uploads it
+        if (const auto result = updateMetadata(*item, hydration->targetFileName(), {}); !result) {
+            qCWarning(lcOpenVFS) << u"Failed to update the metadata of" << targetPath.native() << result.error();
         }
         // Update the client sync journal database if the file modifications have been successful
         const auto result = this->params().journal->setFileRecord(SyncJournalFileRecord::fromSyncFileItem(*item));
@@ -469,13 +503,15 @@ HydrationJob *OpenVFS::hydrateFile(const QByteArray &fileId, const QString &targ
         qCWarning(lcOpenVFS) << u"Failed to get attributes for" << targetPath;
         return nullptr;
     }
+    const auto path = FileSystem::toFilesystemPath(targetPath);
     HydrationJob *hydration = new HydrationJob(this, fileId, std::make_unique<QFile>(targetPath), nullptr);
     hydration->setTargetFile(targetPath);
     _hydrationJobs.insert(fileId, hydration);
 
     connect(hydration, &HydrationJob::finished, this, &OpenVFS::slotHydrateJobFinished);
-    connect(hydration, &HydrationJob::error, this, [this, hydration](const QString &error) {
+    connect(hydration, &HydrationJob::error, this, [path, modtime = FileSystem::getModTime(path), this, hydration](const QString &error) {
         qCWarning(lcOpenVFS) << u"Hydration failed" << error;
+        resetIncompleteHydration(path, modtime);
         this->_hydrationJobs.remove(hydration->fileId());
         hydration->deleteLater();
     });
@@ -502,7 +538,10 @@ LocalInfo OpenVFS::statTypeVirtualFile(LocalInfo &&fileInfo)
 {
     if (fileInfo.type() == ItemTypeFile) {
         const auto attribs = placeHolderAttributes(fileInfo.path());
-        if (attribs.state == ::OpenVFS::Constants::States::DeHydrated) {
+        if (attribs.state == ::OpenVFS::Constants::States::Hydrating) {
+            // the content is incomplete, it must not be mistaken for a local change
+            fileInfo.setType(ItemTypeVirtualFile);
+        } else if (attribs.state == ::OpenVFS::Constants::States::DeHydrated) {
             fileInfo.setType(ItemTypeVirtualFile);
             if (attribs.pinState == convertPinState(PinState::AlwaysLocal)) {
                 fileInfo.setType(ItemTypeVirtualFileDownload);
