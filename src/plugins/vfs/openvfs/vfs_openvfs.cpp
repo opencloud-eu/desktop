@@ -18,10 +18,13 @@
 
 #include <openvfs/openvfs.h>
 
+#include <QCoreApplication>
 #include <QDir>
 #include <QFile>
 #include <QLoggingCategory>
+#include <QStandardPaths>
 #include <QString>
+#include <QTimer>
 #include <QUuid>
 
 
