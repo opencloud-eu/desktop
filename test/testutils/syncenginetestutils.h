@@ -17,6 +17,8 @@
 
 
 #include <QDir>
+#include <QLocalServer>
+#include <QLocalSocket>
 #include <QMap>
 #include <QNetworkReply>
 #include <QRandomGenerator>
@@ -561,6 +563,9 @@ class FakeFolder : public QObject
         OCC::TestUtils::TestUtilsPrivate::AccountStateRaii{nullptr, &OCC::TestUtils::TestUtilsPrivate::accountStateDeleter};
     std::unique_ptr<OCC::SyncJournalDb> _journalDb;
     std::unique_ptr<OCC::SyncEngine> _syncEngine;
+    // the part of the socket API that is used by OpenVFS
+    const QTemporaryDir _socketDir = OCC::TestUtils::createTempDir();
+    QLocalServer _socketApi;
 
 public:
     FakeFolder(const FileInfo &fileTemplate, OCC::Vfs::Mode vfsMode = OCC::Vfs::Mode::Off, bool filesAreDehydrated = false);
@@ -620,6 +625,8 @@ public:
     QSharedPointer<OCC::Vfs> vfs() const;
 
 private:
+    void handleSocketApiMessage(QLocalSocket *socket, const QByteArray &message);
+
     static void toDisk(QDir &dir, const FileInfo &templateFi);
 
     void fromDisk(QDir &dir, FileInfo &templateFi);
