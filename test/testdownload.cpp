@@ -337,6 +337,36 @@ private Q_SLOTS:
         QVERIFY(fakeFolder.applyLocalModificationsAndSync());
     }
 
+    void testMakeAvailableLocally()
+    {
+        QFETCH_GLOBAL(Vfs::Mode, vfsMode);
+        QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode != Vfs::Mode::OpenVFS || !filesAreDehydrated) {
+            QSKIP("Only applies to dehydrated OpenVFS files");
+        }
+
+        FakeFolder fakeFolder(FileInfo(), vfsMode, filesAreDehydrated);
+        const auto name = u"a0"_s;
+        fakeFolder.remoteModifier().insert(name);
+        QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+        QVERIFY(fakeFolder.isDehydratedPlaceholder(fakeFolder.localPath() + name));
+
+        const auto remoteState = fakeFolder.currentRemoteState();
+        QVERIFY(fakeFolder.vfs()->setPinState(name, PinState::AlwaysLocal));
+        const auto downloaded = fakeFolder.applyLocalModificationsAndSync();
+        fakeFolder.syncJournal().wipeErrorBlacklist();
+        QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+        QCOMPARE(fakeFolder.currentRemoteState(), remoteState);
+        QCOMPARE(fakeFolder.currentLocalState(), remoteState);
+        QVERIFY(downloaded);
+
+        // local changes are still detected
+        fakeFolder.localModifier().appendByte(name);
+        QVERIFY(fakeFolder.applyLocalModificationsAndSync());
+        QCOMPARE(fakeFolder.currentRemoteState().find(name)->contentSize, FileModifier::DefaultFileSize + 1);
+        QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
+    }
+
     void testTooEarlyRediscoversParent()
     {
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);

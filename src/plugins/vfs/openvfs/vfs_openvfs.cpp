@@ -341,7 +341,9 @@ OCC::Result<OCC::Vfs::ConvertToPlaceholderResult, QString> OpenVFS::updateMetada
         ::OpenVFS::PlaceHolderAttributes attributes = [&] {
             // load the previous attributes
             if (!replacesFile.isEmpty()) {
-                if (const auto attr = placeHolderAttributes(replacesFile)) {
+                if (auto attr = placeHolderAttributes(replacesFile)) {
+                    // only take over the attributes, replacesFile itself must not be modified
+                    attr.absolutePath = FileSystem::toFilesystemPath(filePath);
                     return attr;
                 }
             }
@@ -364,15 +366,15 @@ OCC::Result<OCC::Vfs::ConvertToPlaceholderResult, QString> OpenVFS::updateMetada
         qCDebug(lcOpenVFS) << attributes.absolutePath.native() << syncItem._type;
 
         switch (syncItem._type) {
-        case ItemTypeVirtualFileDownload:
-            attributes.state = ::OpenVFS::Constants::States::Hydrating;
-            break;
         case ItemTypeVirtualFile:
             [[fallthrough]];
         case ItemTypeVirtualFileDehydration:
             qCDebug(lcOpenVFS) << "updateMetadata for virtual file " << syncItem._type;
             attributes.state = ::OpenVFS::Constants::States::DeHydrated;
             break;
+        case ItemTypeVirtualFileDownload:
+            // the download is already complete
+            [[fallthrough]];
         case ItemTypeFile:
             // hydrated files must not have a size attribute != 0
             attributes.size = 0;
