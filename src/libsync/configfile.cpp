@@ -76,6 +76,22 @@ const QString pauseSyncWhenMeteredC()
     return QStringLiteral("pauseWhenMetered");
 }
 const QString moveToTrashC() { return QStringLiteral("moveToTrash"); }
+const QString releaseMaxDaysC()
+{
+    return QStringLiteral("ReleaseUnchanged/maxDays");
+}
+const QString releaseLargeFileSizeC()
+{
+    return QStringLiteral("ReleaseUnchanged/largeFileSize");
+}
+const QString releaseMaxDaysLargeC()
+{
+    return QStringLiteral("ReleaseUnchanged/maxDaysLarge");
+}
+const QString releaseEnabledSinceC()
+{
+    return QStringLiteral("ReleaseUnchanged/enabledSince");
+}
 
 const QString issuesWidgetFilterC()
 {
@@ -414,6 +430,28 @@ bool ConfigFile::moveToTrash() const
 void ConfigFile::setMoveToTrash(bool isChecked)
 {
     setValue(moveToTrashC(), isChecked);
+}
+
+ReleasePolicy ConfigFile::releasePolicy() const
+{
+    return {
+        .maxAge = std::chrono::days(getValue(releaseMaxDaysC(), 0).toInt()),
+        .largeFileSize = getValue(releaseLargeFileSizeC(), 0).toLongLong(),
+        .maxAgeLarge = std::chrono::days(getValue(releaseMaxDaysLargeC(), 0).toInt()),
+        .enabledSince = getValue(releaseEnabledSinceC()).toDateTime(),
+    };
+}
+
+void ConfigFile::setReleasePolicy(const ReleasePolicy &policy)
+{
+    const bool wasEnabled = releasePolicy().isEnabled();
+    setValue(releaseMaxDaysC(), static_cast<int>(policy.maxAge.count()));
+    setValue(releaseLargeFileSizeC(), policy.largeFileSize);
+    setValue(releaseMaxDaysLargeC(), static_cast<int>(policy.maxAgeLarge.count()));
+    if (!wasEnabled) {
+        // start with a full grace period
+        setValue(releaseEnabledSinceC(), QDateTime::currentDateTimeUtc());
+    }
 }
 
 bool ConfigFile::crashReporter() const

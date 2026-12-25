@@ -26,6 +26,7 @@
 
 #include <QDir>
 #include <QMessageBox>
+#include <QTimer>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace std::chrono;
@@ -105,6 +106,15 @@ FolderMan::FolderMan()
             f->slotWatchedPathsChanged({path}, Folder::ChangeReason::UnLock);
         }
     });
+
+    auto *releaseUnchangedTimer = new QTimer(this);
+    releaseUnchangedTimer->setInterval(1h);
+    connect(releaseUnchangedTimer, &QTimer::timeout, this, [this] {
+        for (auto *f : std::as_const(_folders)) {
+            f->releaseUnchangedFiles();
+        }
+    });
+    releaseUnchangedTimer->start();
 }
 
 FolderMan *FolderMan::instance()

@@ -54,6 +54,7 @@ public:
 
     bool setPinState(const QString &folderPath, PinState state) override;
     Optional<PinState> pinState(const QString &folderPath) override;
+    QDateTime unchangedSince(const QString &relFilePath) override;
     AvailabilityResult availability(const QString &folderPath) override;
 
     void cancelHydration(const OCC::CfApiWrapper::CallBackContext &context);

@@ -9,11 +9,14 @@
 #include "libsync/common/version.h"
 #include "libsync/filesystem.h"
 #include "libsync/syncengine.h"
+#include "libsync/vfs/releasepolicy.h"
 
 #include <QApplication>
 #include <QCoreApplication>
 #include <QLoggingCategory>
 #include <QPluginLoader>
+
+#include <algorithm>
 
 #ifdef Q_OS_WIN
 #include <qt_windows.h>
@@ -68,6 +71,70 @@ void Vfs::start(const VfsSetupParams &params)
     startImpl(this->params());
 }
 
+
+QDateTime Vfs::unchangedSince(const QString &)
+{
+    return {};
+}
+
+bool Vfs::isKeptLocal(const QString &relFilePath)
+{
+    QString path = relFilePath;
+    while (!path.isEmpty()) {
+        const auto state = pinState(path);
+        if (!state) {
+            // don't touch what we don't know
+            return true;
+        }
+        switch (*state) {
+        case PinState::AlwaysLocal:
+        case PinState::Excluded:
+            return true;
+        case PinState::OnlineOnly:
+            return false;
+        case PinState::Inherited:
+        case PinState::Unspecified:
+            break;
+        }
+        path.truncate(std::max<qsizetype>(path.lastIndexOf('/'_L1), 0));
+    }
+    const auto rootState = pinState(path);
+    return rootState && *rootState == PinState::AlwaysLocal;
+}
+
+QStringList Vfs::releaseUnchangedFiles(const ReleasePolicy &policy, const QDateTime &now)
+{
+    if (!policy.isEnabled()) {
+        return {};
+    }
+
+    QStringList unchanged;
+    const bool ok = params().journal->getFilesBelowPath(QString(), [&](const SyncJournalFileRecord &record) {
+        // the modification time is a cheap way to skip most of the recent files
+        if (record.isFile() && policy.shouldRelease(record.size(), record.modDateTime(), now)
+            && policy.shouldRelease(record.size(), unchangedSince(record.path()), now)
+            && !FileSystem::fileChanged(params().root() / record.path(), FileSystem::FileChangedInfo::fromSyncJournalFileRecord(record))) {
+            unchanged.append(record.path());
+        }
+    });
+    if (!ok) {
+        qCWarning(lcVfs) << u"Failed to look up unchanged files in" << params().filesystemPath();
+        return {};
+    }
+
+    QStringList released;
+    for (const auto &path : std::as_const(unchanged)) {
+        if (isKeptLocal(path) || FileSystem::isFileLocked(params().filesystemPath() + path, FileSystem::LockMode::Exclusive)) {
+            continue;
+        }
+        qCInfo(lcVfs) << u"Releasing the unchanged file" << path;
+        // the same as "Free up space"
+        if (setPinState(path, PinState::OnlineOnly)) {
+            released.append(path);
+        }
+    }
+    return released;
+}
 
 void Vfs::wipeDehydratedVirtualFiles()
 {

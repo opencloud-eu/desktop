@@ -5,6 +5,7 @@
 #define CONFIGFILE_H
 
 #include "libsync/settings.h"
+#include "libsync/vfs/releasepolicy.h"
 #include "opencloudsynclib.h"
 
 #include <chrono>
@@ -102,6 +103,11 @@ public:
     /** If we should move the files deleted on the server in the trash  */
     bool moveToTrash() const;
     void setMoveToTrash(bool);
+
+    /** When the local content of unchanged virtual files is released, disabled by default */
+    ReleasePolicy releasePolicy() const;
+    /// ReleasePolicy::enabledSince is managed by the config
+    void setReleasePolicy(const ReleasePolicy &policy);
 
     /// Used for testing, so we do not change the user's config file.
     static bool setConfDir(const QString &value);
