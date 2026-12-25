@@ -97,6 +97,15 @@ namespace CfApiWrapper {
 
     bool isDehydratedPlaceholder(const FileSystem::Path &path);
 
+    /** Stores the time of the download as last access time.
+     *
+     * The modification time is the one of the server, without this a file would look unused right after it was downloaded.
+     */
+    void markDownloaded(const FileSystem::Path &path);
+
+    /// The latest of the creation, access and modification time, an invalid date on error or if the file is not in sync
+    QDateTime unchangedSince(const Utility::Handle &handle);
+
     /**
      * The placeholder info can have a dynamic size, by default we don't query FileIdentity
      * If FileIdentity is required withFileIdentity must be set to true.

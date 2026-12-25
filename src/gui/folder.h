@@ -261,6 +261,9 @@ public Q_SLOTS:
      */
     void schedulePathForLocalDiscovery(const QString &relativePath);
 
+    /// Releases the local content of files that were not changed or downloaded recently, see Vfs::releaseUnchangedFiles
+    void releaseUnchangedFiles();
+
     /// Reloads the excludes, used when changing the user-defined excludes after saving them to disk.
     void reloadExcludes();
 

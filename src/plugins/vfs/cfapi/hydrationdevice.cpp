@@ -41,6 +41,7 @@ CfApiHydrationJob *CfApiWrapper::HydrationDevice::requestHydration(const CfApiWr
             auto item = OCC::SyncFileItem::fromSyncJournalFileRecord(hydration->record());
             // the file is now downloaded
             item->_type = ItemTypeFile;
+            CfApiWrapper::markDownloaded(FileSystem::toFilesystemPath(hydration->context().path));
             if (auto inode = FileSystem::getInode(FileSystem::toFilesystemPath(hydration->context().path))) {
                 item->_inode = inode.value();
             } else {

@@ -298,6 +298,16 @@ Optional<PinState> VfsCfApi::pinState(const QString &folderPath)
     return info.pinState();
 }
 
+QDateTime VfsCfApi::unchangedSince(const QString &relFilePath)
+{
+    const auto handle = OCC::Utility::Handle::createHandle(params().root() / relFilePath);
+    if (!handle) {
+        qCWarning(lcCfApi) << u"Couldn't create handle for" << handle.path().native() << u"Error:" << handle.errorMessage();
+        return {};
+    }
+    return cfapi::unchangedSince(handle);
+}
+
 Vfs::AvailabilityResult VfsCfApi::availability(const QString &folderPath)
 {
     const auto basePinState = pinState(folderPath);

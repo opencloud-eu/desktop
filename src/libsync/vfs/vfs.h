@@ -13,8 +13,10 @@
 #include "libsync/opencloudsynclib.h"
 #include "libsync/path.h"
 
+#include <QDateTime>
 #include <QObject>
 #include <QSharedPointer>
+#include <QStringList>
 #include <QUrl>
 #include <QVersionNumber>
 
@@ -29,6 +31,7 @@ class SyncFileItem;
 class SyncEngine;
 class HydrationJob;
 class PluginFactory;
+struct ReleasePolicy;
 
 /** Collection of parameters for initializing a Vfs instance. */
 struct OPENCLOUD_SYNC_EXPORT VfsSetupParams
@@ -178,6 +181,22 @@ public:
      */
     [[nodiscard]] virtual Optional<PinState> pinState(const QString &relFilePath) = 0;
 
+    /** Returns since when the local content of a file was neither changed nor downloaded.
+     *
+     * relFilePath is relative to the sync folder.
+     *
+     * Returns an invalid date if unknown, if the content was changed since the last sync or if not supported by the plugin.
+     */
+    [[nodiscard]] virtual QDateTime unchangedSince(const QString &relFilePath);
+
+    /** Marks files as online-only that should be released according to the policy.
+     *
+     * Their content is released by the next sync. Files that are pinned, in use or not yet uploaded are kept.
+     *
+     * Returns the paths of the files, relative to the sync folder.
+     */
+    [[nodiscard]] QStringList releaseUnchangedFiles(const ReleasePolicy &policy, const QDateTime &now);
+
     /** Returns availability status of an item at a path.
      *
      * The availability is a condensed user-facing version of PinState. See
@@ -244,6 +263,9 @@ protected:
     virtual void startImpl(const VfsSetupParams &params) = 0;
 
 private:
+    /// Whether the file or the closest folder with an explicit pin state is always kept on this device
+    bool isKeptLocal(const QString &relFilePath);
+
     // the parameters passed to start()
     std::unique_ptr<VfsSetupParams> _setupParams;
 

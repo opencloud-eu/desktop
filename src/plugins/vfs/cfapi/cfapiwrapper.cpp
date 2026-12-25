@@ -15,10 +15,12 @@
 #include "vfs_cfapi.h"
 
 #include <QCoreApplication>
+#include <QDateTime>
 #include <QDir>
 #include <QFileInfo>
 #include <QLocalSocket>
 #include <QLoggingCategory>
+#include <QTimeZone>
 #include <QUuid>
 #include <QVersionNumber>
 
@@ -29,6 +31,7 @@
 #include <winrt/Windows.Foundation.h>
 #include <winrt/windows.storage.provider.h>
 
+#include <algorithm>
 #include <chrono>
 #include <thread>
 
@@ -538,6 +541,45 @@ OCC::Result<void, QString> OCC::CfApiWrapper::disconnectSyncRoot(CF_CONNECTION_K
         return {};
     }
 }
+
+void OCC::CfApiWrapper::markDownloaded(const FileSystem::Path &path)
+{
+    const auto handle = Utility::Handle::createHandle(path, {.accessMode = FILE_WRITE_ATTRIBUTES});
+    if (!handle) {
+        qCWarning(lcCfApiWrapper) << u"Failed to mark as downloaded" << path << handle.errorMessage();
+        return;
+    }
+    FILETIME now;
+    GetSystemTimeAsFileTime(&now);
+    if (!SetFileTime(handle, nullptr, &now, nullptr)) {
+        qCWarning(lcCfApiWrapper) << u"Failed to mark as downloaded" << path << Utility::formatWinError(GetLastError());
+    }
+}
+
+QDateTime OCC::CfApiWrapper::unchangedSince(const Utility::Handle &handle)
+{
+    // Windows also notices changes that preserve the size and modification time
+    const auto info = findPlaceholderInfo<CF_PLACEHOLDER_BASIC_INFO>(handle);
+    if (!info || info->InSyncState != CF_IN_SYNC_STATE_IN_SYNC) {
+        return {};
+    }
+    FILETIME created;
+    FILETIME accessed;
+    FILETIME written;
+    if (!GetFileTime(handle, &created, &accessed, &written)) {
+        qCWarning(lcCfApiWrapper) << u"Failed to get the file times of" << handle.path().native() << OCC::Utility::formatWinError(GetLastError());
+        return {};
+    }
+    const auto toDateTime = [](const FILETIME &time) {
+        // FILETIME counts 100ns intervals since 1601-01-01
+        constexpr qint64 unixEpoch = 116444736000000000;
+        const qint64 value = (static_cast<qint64>(time.dwHighDateTime) << 32) | time.dwLowDateTime;
+        return QDateTime::fromMSecsSinceEpoch((value - unixEpoch) / 10000, QTimeZone::UTC);
+    };
+    const auto times = {toDateTime(created), toDateTime(accessed), toDateTime(written)};
+    return *std::max_element(times.begin(), times.end());
+}
+
 bool OCC::CfApiWrapper::isDehydratedPlaceholder(const FileSystem::Path &path)
 {
     const auto handle = OCC::Utility::Handle::createHandle(path);

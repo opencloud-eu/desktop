@@ -71,6 +71,7 @@ endif(UNIX AND NOT APPLE)
 
 
 opencloud_add_test(LongPath)
+opencloud_add_test(ReleasePolicy)
 
 opencloud_add_test(FolderMan)
 

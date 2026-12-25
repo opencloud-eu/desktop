@@ -994,6 +994,22 @@ void Folder::schedulePathForLocalDiscovery(const QString &relativePath)
     _localDiscoveryTracker->addTouchedPath(relativePath);
 }
 
+void Folder::releaseUnchangedFiles()
+{
+    // canSync: only release files if we are able to download them again
+    if (!virtualFilesEnabled() || !canSync() || isSyncRunning()) {
+        return;
+    }
+    const auto released = _vfs->releaseUnchangedFiles(ConfigFile().releasePolicy(), QDateTime::currentDateTimeUtc());
+    if (released.isEmpty()) {
+        return;
+    }
+    for (const auto &relativePath : released) {
+        schedulePathForLocalDiscovery(relativePath);
+    }
+    FolderMan::instance()->scheduler()->enqueueFolder(this);
+}
+
 void Folder::slotFolderConflicts(Folder *folder, const QStringList &conflictPaths)
 {
     if (folder != this)
