@@ -44,6 +44,7 @@ public:
     explicit SocketApi(QObject *parent = nullptr);
     ~SocketApi() override;
 
+    void setSocketPath(const QString &socketPath);
     void startShellIntegration();
 
 public Q_SLOTS:

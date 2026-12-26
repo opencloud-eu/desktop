@@ -139,6 +139,11 @@ SocketApi::~SocketApi()
     _listeners.clear();
 }
 
+void SocketApi::setSocketPath(const QString &socketPath)
+{
+    _socketPath = socketPath;
+}
+
 void SocketApi::startShellIntegration()
 {
     if (!Utility::prepareSocketApiDirectory(_socketPath)) {
@@ -223,10 +228,9 @@ void SocketApi::slotReadSocket()
             }
             Q_ASSERT(staticMetaObject.normalizedSignature(functionWithArguments.constData()) == functionWithArguments);
             const auto out = staticMetaObject.indexOfMethod(functionWithArguments.constData());
-            if (out == -1) {
+            if (out == -1 && !command.startsWith("V2/"_L1)) {
                 listener->sendError(QStringLiteral("Function %1 not found").arg(QString::fromUtf8(functionWithArguments)));
             }
-            OC_ASSERT(out != -1);
             return out;
         }();
 
@@ -235,7 +239,7 @@ void SocketApi::slotReadSocket()
             auto arguments = argument.split(QLatin1Char('|'));
             if (arguments.size() != 2) {
                 listener->sendError(QStringLiteral("argument count is wrong"));
-                return;
+                continue;
             }
 
             auto json = QJsonDocument::fromJson(arguments[1].toUtf8()).object();
@@ -257,7 +261,12 @@ void SocketApi::slotReadSocket()
             if (error.error != QJsonParseError::NoError) {
                 qCWarning(lcSocketApi()) << u"Invalid json" << argument << error.errorString();
                 listener->sendError(error.errorString());
-                return;
+                continue;
+            }
+            if (!json.value(u"id"_s).isString() || json.value(u"id"_s).toString().isEmpty()) {
+                qCWarning(lcSocketApi()) << u"V2 message without id" << argument;
+                listener->sendError(u"%1 without id"_s.arg(command));
+                continue;
             }
             auto socketApiJob = QSharedPointer<SocketApiJobV2>::create(listener, command, json);
             if (indexOfMethod != -1) {
@@ -1032,7 +1041,6 @@ SocketApiJobV2::SocketApiJobV2(const QSharedPointer<SocketListener> &socketListe
     , _jobId(arguments[QStringLiteral("id")].toString())
     , _arguments(arguments[QStringLiteral("arguments")].toObject())
 {
-    OC_ASSERT(!_jobId.isEmpty());
 }
 
 void SocketApiJobV2::success(const QJsonObject &response) const
