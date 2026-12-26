@@ -11,6 +11,10 @@
 #include "syncfileitem.h"
 
 #include <QLocalServer>
+#include <QPointer>
+#include <QTimer>
+
+#include <memory>
 
 class QUrl;
 class QLocalSocket;
@@ -22,6 +26,8 @@ class Folder;
 class SocketListener;
 class SocketApiJob;
 class SocketApiJobV2;
+class VfsAccount;
+class VfsSpace;
 
 Q_DECLARE_LOGGING_CATEGORY(lcSocketApi)
 
@@ -46,6 +52,8 @@ public:
 
     void setSocketPath(const QString &socketPath);
     void startShellIntegration();
+
+    static QStringList vfsItemActions(const AccountPtr &account, const SyncJournalFileRecord &record);
 
 public Q_SLOTS:
     void registerAccount(const OCC::AccountPtr &a);
@@ -111,6 +119,19 @@ private:
 
     Q_INVOKABLE void command_V2_HYDRATE_FILE(const QSharedPointer<OCC::SocketApiJobV2> &job) const;
 
+    Q_INVOKABLE void command_V2_VFS_HELLO(const QSharedPointer<SocketApiJobV2> &job) const;
+    Q_INVOKABLE void command_V2_VFS_GET_ITEM(const QSharedPointer<SocketApiJobV2> &job) const;
+    Q_INVOKABLE void command_V2_VFS_LIST_ITEMS(const QSharedPointer<SocketApiJobV2> &job) const;
+    Q_INVOKABLE void command_V2_VFS_GET_CHANGES(const QSharedPointer<SocketApiJobV2> &job) const;
+    Q_INVOKABLE void command_V2_VFS_LOCAL_CHANGE(const QSharedPointer<SocketApiJobV2> &job) const;
+    Q_INVOKABLE void command_V2_VFS_HYDRATE_FILE(const QSharedPointer<SocketApiJobV2> &job);
+    Q_INVOKABLE void command_V2_VFS_GET_ACTIONS(const QSharedPointer<SocketApiJobV2> &job) const;
+    Q_INVOKABLE void command_V2_VFS_RUN_ACTION(const QSharedPointer<SocketApiJobV2> &job);
+
+    VfsAccount *vfsAccountForJob(const QSharedPointer<SocketApiJobV2> &job) const;
+    QStringList localPathsForVfsItems(VfsAccount *account, const QJsonArray &items) const;
+    void handleStreamConnection(QLocalSocket *socket, const QString &token);
+
     // Sends the id and the client icon as PNG image (base64 encoded) in Json key "png"
     // e.g. { "id" : "1", "arguments" : { "png" : "hswehs343dj8..." } } or an error message in key "error"
     //
@@ -143,5 +164,14 @@ private:
     QSet<AccountPtr> _registeredAccounts;
     QMap<QLocalSocket *, QSharedPointer<SocketListener>> _listeners;
     QLocalServer _localServer;
+
+    struct PendingStream
+    {
+        QSharedPointer<SocketApiJobV2> job;
+        QPointer<VfsSpace> space;
+        QByteArray fileId;
+        std::shared_ptr<QTimer> expiry;
+    };
+    QHash<QString, PendingStream> _pendingStreams;
 };
 }

@@ -20,6 +20,7 @@
 #include "guiutility.h"
 #include "libsync/graphapi/spacesmanager.h"
 #include "libsync/vfs/vfs.h"
+#include "libsync/vfs/vfsaccount.h"
 #include "localdiscoverytracker.h"
 #include "resources/jsontheme.h"
 #include "scheduling/syncscheduler.h"
@@ -78,6 +79,10 @@ Folder::Folder(const FolderDefinition &definition, const AccountStatePtr &accoun
         _engine.reset(new SyncEngine(_accountState->account(), webDavUrl(), path(), {}, &_journal));
         // pass the setting if hidden files are to be ignored, will be read in csync_update
         _engine->setIgnoreHiddenFiles(_definition.ignoreHiddenFiles);
+        _vfsSpace = std::make_unique<VfsSpace>(_definition.spaceId(), QDir(path()).dirName(), _engine.data(), &_journal, this);
+        if (auto *folderMan = FolderMan::instance()) {
+            folderMan->vfsAccount(_accountState->account()->uuid())->addSpace(_vfsSpace.get());
+        }
         if (!_engine->loadDefaultExcludes()) {
             qCWarning(lcFolder, "Could not read system exclude file");
             _syncResult.appendErrorString(tr("Failed to load excludes"));
@@ -139,6 +144,7 @@ Folder::~Folder()
         _vfs->stop();
     }
 
+    _vfsSpace.reset();
     // Reset then engine first as it will abort and try to access members of the Folder
     _engine.reset();
 }
@@ -992,6 +998,24 @@ void Folder::slotNextSyncFullLocalDiscovery()
 void Folder::schedulePathForLocalDiscovery(const QString &relativePath)
 {
     _localDiscoveryTracker->addTouchedPath(relativePath);
+}
+
+void Folder::requestSync(const QSet<QString> &relativePaths)
+{
+    for (const auto &path : relativePaths) {
+        _localDiscoveryTracker->addTouchedPath(path);
+    }
+    FolderMan::instance()->scheduler()->enqueueFolder(this, SyncScheduler::Priority::High);
+}
+
+QStringList Folder::itemActions(const SyncJournalFileRecord &record) const
+{
+    return SocketApi::vfsItemActions(_accountState->account(), record);
+}
+
+Vfs *Folder::spaceVfs() const
+{
+    return _vfs.data();
 }
 
 void Folder::slotFolderConflicts(Folder *folder, const QStringList &conflictPaths)
