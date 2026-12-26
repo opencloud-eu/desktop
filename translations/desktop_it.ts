@@ -501,7 +501,8 @@ Utilità desktop per la sincronizazione dei file.</translation>
     <message>
         <location filename="../src/gui/aboutdialog.cpp" line="142"/>
         <source>&lt;html&gt;The update channel determines which client updates will be offered for installation.&lt;ul&gt;&lt;li&gt;&quot;stable&quot; contains only upgrades that are considered reliable&lt;/li&gt;&lt;/ul&gt;&lt;br&gt;⚠️Downgrades are not supported. If you switch to a stable channel this change will only be applied with the next major release.&lt;/html&gt;</source>
-        <translation type="unfinished"/>
+        <translation>&lt;html&gt;Il canale di aggiornamento determina quali aggiornamenti dei client verranno offerti per l&apos;installazione.&lt;ul&gt;&lt;li&gt;&quot;stabile&quot; contiene solo gli aggiornamenti considerati affidabili
+&lt;/li&gt;%1&lt;/ul&gt;&lt;br&gt;⚠️I downgrade non sono supportati. Se passi a un canale stabile, questa modifica verrà applicata solo con la prossima versione principale.&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/aboutdialog.cpp" line="147"/>
@@ -519,7 +520,7 @@ Utilità desktop per la sincronizazione dei file.</translation>
     <message>
         <location filename="../src/libsync/abstractnetworkjob.cpp" line="37"/>
         <source>Operation canceled</source>
-        <translation type="unfinished"/>
+        <translation>Operazione annullata</translation>
     </message>
     <message>
         <location filename="../src/libsync/abstractnetworkjob.cpp" line="268"/>
@@ -555,7 +556,7 @@ Utilità desktop per la sincronizazione dei file.</translation>
     <message>
         <location filename="../src/libsync/creds/oauth.cpp" line="853"/>
         <source>The token response did not contain an access token</source>
-        <translation type="unfinished"/>
+        <translation>La risposta al token non contiene un token di accesso</translation>
     </message>
 </context>
 <context>
@@ -771,7 +772,7 @@ L&apos;aggiornamento verrà eseguito in background e sovrascriverà il file AppI
     <message>
         <location filename="../src/plugins/vfs/cfapi/vfs_cfapi.cpp" line="140"/>
         <source>The Virtual filesystem feature does not support a drive as sync root</source>
-        <translation type="unfinished"/>
+        <translation>La funzionalità del file system virtuale non supporta un&apos;unità come root di sincronizzazione</translation>
     </message>
     <message>
         <location filename="../src/plugins/vfs/cfapi/vfs_cfapi.cpp" line="144"/>
@@ -2847,7 +2848,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/newwizard/states/oauthcredentialssetupwizardstate.cpp" line="57"/>
         <source>Server returned empty list of instances</source>
-        <translation type="unfinished"/>
+        <translation>Il server ha restituito un lista vuota di istanze</translation>
     </message>
 </context>
 <context>
@@ -2864,7 +2865,7 @@ Note that using any logging command line options will override the settings.</so
     <message>
         <location filename="../src/gui/newwizard/states/serverurlsetupwizardstate.cpp" line="41"/>
         <source>Invalid server URL</source>
-        <translation type="unfinished"/>
+        <translation>URL del server non valido</translation>
     </message>
 </context>
 <context>
