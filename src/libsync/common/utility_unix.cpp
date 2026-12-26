@@ -297,7 +297,7 @@ void Utility::setLaunchOnStartup(const QString &appName, const QString &guiName,
         ts << QStringLiteral("[Desktop Entry]\n" //
                              "Name=%1\n" //
                              "GenericName=File Synchronizer\n" //
-                             "Exec=%2\n" //
+                             "Exec=%2 --no-show\n" //
                              "Terminal=false\n" //
                              "Icon=%3\n" //
                              "Categories=Network\n" //
