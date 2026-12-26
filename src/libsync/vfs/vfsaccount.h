@@ -88,8 +88,12 @@ public:
     VfsReply item(const QString &space, const QByteArray &fileId) const;
     VfsReply listItems(const QString &space, const QByteArray &parentId, const QString &cursor);
     VfsReply changes(const QString &since) const;
+    void localChange(const QJsonObject &arguments, const VfsReplyCallback &callback);
 
     static QJsonObject accountRootItem();
+
+Q_SIGNALS:
+    void leftoverRemoved(const QString &spaceId);
 
 private:
     struct Snapshot
@@ -99,6 +103,7 @@ private:
     };
 
     VfsReply page(const QJsonArray &items, qsizetype offset, const QString &token);
+    void removeLeftover(const QString &spaceId);
 
     QUuid _uuid;
     VfsChangeLog _changeLog;

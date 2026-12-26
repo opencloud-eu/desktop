@@ -55,6 +55,8 @@ public:
 
     bool hasDirtyPlaceholder() const;
     void setDirtyPlaceholder(bool b);
+    void setInode(uint64_t inode);
+    void setEtag(const QString &etag);
     bool serverHasIgnoredFiles() const;
 
     QString error() const;

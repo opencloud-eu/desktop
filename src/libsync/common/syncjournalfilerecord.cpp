@@ -214,6 +214,18 @@ void SyncJournalFileRecord::setDirtyPlaceholder(bool b)
     d->_hasDirtyPlaceholder = b;
 }
 
+void SyncJournalFileRecord::setInode(uint64_t inode)
+{
+    d.detach();
+    d->_inode = inode;
+}
+
+void SyncJournalFileRecord::setEtag(const QString &etag)
+{
+    d.detach();
+    d->_etag = etag;
+}
+
 bool SyncJournalFileRecord::serverHasIgnoredFiles() const
 {
     return d->_serverHasIgnoredFiles;
