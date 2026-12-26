@@ -188,10 +188,18 @@ void DiscoverySingleLocalDirectoryJob::run() {
     QVector<LocalInfo> results;
     for (const auto &dirent : std::filesystem::directory_iterator{localPath, ec}) {
         auto info = _vfs->statTypeVirtualFile(dirent);
-        if (info.type() == ItemTypeUnsupported) {
-            continue;
-        }
         if (!info.isValid()) {
+            std::error_code statError;
+            if (std::filesystem::symlink_status(dirent.path(), statError).type() == std::filesystem::file_type::not_found) {
+                // removed since the directory was opened
+                continue;
+            }
+            // the entry exists, if it was skipped the discovery would assume that it was deleted
+            qCCritical(lcDiscovery) << u"Failed to access" << dirent.path().native() << statError.message();
+            Q_EMIT finishedNonFatalError(tr("»%1« is not accessible").arg(FileSystem::fromFilesystemPath(dirent.path())));
+            return;
+        }
+        if (info.type() == ItemTypeUnsupported) {
             continue;
         }
         results.push_back(std::move(info));
