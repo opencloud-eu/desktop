@@ -223,6 +223,10 @@ void Systray::computeContextMenu()
         connect(captivePortalCheckbox, &QAction::triggered, this, [](bool checked) { NetworkInformation::instance()->setForcedCaptivePortal(checked); });
         connect(NetworkInformation::instance(), &NetworkInformation::isBehindCaptivePortalChanged, captivePortalCheckbox,
             [captivePortalCheckbox] { captivePortalCheckbox->setChecked(NetworkInformation::instance()->isForcedCaptivePortal()); });
+        auto meteredCheckbox = debugMenu->addAction(QStringLiteral("Metered connection"));
+        meteredCheckbox->setCheckable(true);
+        meteredCheckbox->setChecked(NetworkInformation::instance()->isForcedMetered());
+        connect(meteredCheckbox, &QAction::triggered, this, [](bool checked) { NetworkInformation::instance()->setForcedMetered(checked); });
     }
 
     menu->addSeparator();
