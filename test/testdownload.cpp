@@ -178,12 +178,19 @@ private Q_SLOTS:
         } else if (Utility::isWindows()) {
             qWarning("Skipping Vfs::Mode::WindowsCfApi");
         }
+        if (VfsPluginManager::instance().isVfsPluginAvailable(Vfs::Mode::MacFileProvider)) {
+            QTest::newRow("Vfs::Mode::MacFileProvider dehydrated") << Vfs::Mode::MacFileProvider << true;
+            QTest::newRow("Vfs::Mode::MacFileProvider hydrated") << Vfs::Mode::MacFileProvider << false;
+        }
     }
 
     void testResume()
     {
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider && !filesAreDehydrated) {
+            QSKIP("Content is fetched by fileproviderd, not during the sync");
+        }
 
         FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12(), vfsMode, filesAreDehydrated);
         fakeFolder.syncEngine().setIgnoreHiddenFiles(true);
@@ -242,6 +249,9 @@ private Q_SLOTS:
          */
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider && !filesAreDehydrated) {
+            QSKIP("Content is fetched by fileproviderd, not during the sync");
+        }
 
         FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12(), vfsMode, filesAreDehydrated);
         fakeFolder.syncEngine().setIgnoreHiddenFiles(true);
@@ -286,6 +296,9 @@ private Q_SLOTS:
 
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider && !filesAreDehydrated) {
+            QSKIP("Content is fetched by fileproviderd, not during the sync");
+        }
 
         FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12(), vfsMode, filesAreDehydrated);
         fakeFolder.syncEngine().setIgnoreHiddenFiles(true);
@@ -330,6 +343,9 @@ private Q_SLOTS:
 
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider && !filesAreDehydrated) {
+            QSKIP("Content is fetched by fileproviderd, not during the sync");
+        }
 
         FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12(), vfsMode, filesAreDehydrated);
         fakeFolder.remoteModifier().insert("A/broken"_L1);
@@ -360,6 +376,9 @@ private Q_SLOTS:
     {
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider && !filesAreDehydrated) {
+            QSKIP("Content is fetched by fileproviderd, not during the sync");
+        }
 
         FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12(), vfsMode, filesAreDehydrated);
         fakeFolder.remoteModifier().insert("A/resendme"_L1, 300_B);
@@ -504,6 +523,9 @@ private Q_SLOTS:
     {
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider && !filesAreDehydrated) {
+            QSKIP("Content is fetched by fileproviderd, not during the sync");
+        }
         if (filesAreDehydrated) {
             QSKIP("Dehydrated files are not downloaded");
         }

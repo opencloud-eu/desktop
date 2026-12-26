@@ -39,6 +39,10 @@ private Q_SLOTS:
         } else if (Utility::isWindows()) {
             qWarning("Skipping Vfs::Mode::WindowsCfApi");
         }
+        if (VfsPluginManager::instance().isVfsPluginAvailable(Vfs::Mode::MacFileProvider)) {
+            QTest::newRow("Vfs::Mode::MacFileProvider dehydrated") << Vfs::Mode::MacFileProvider << true;
+            QTest::newRow("Vfs::Mode::MacFileProvider hydrated") << Vfs::Mode::MacFileProvider << false;
+        }
     }
 
     void testBlacklistBasic_data()
@@ -85,7 +89,7 @@ private Q_SLOTS:
         modifier.insert(testFileName);
         fakeFolder.serverErrorPaths().append(testFileName, 500); // will be blacklisted
         const bool syncResult = fakeFolder.applyLocalModificationsAndSync();
-        if (filesAreDehydrated && remote) {
+        if ((filesAreDehydrated || vfsMode == Vfs::Mode::MacFileProvider) && remote) {
             // With dehydrated files, only a PROPFIND is done, but not a GET request.
             // And it is the GET request that fails, and causes a blacklist entry, all "syncs" will succeed.
             QVERIFY(syncResult);

@@ -35,6 +35,10 @@ private Q_SLOTS:
         } else if (Utility::isWindows()) {
             qWarning("Skipping Vfs::Mode::WindowsCfApi");
         }
+        if (VfsPluginManager::instance().isVfsPluginAvailable(Vfs::Mode::MacFileProvider)) {
+            QTest::newRow("Vfs::Mode::MacFileProvider dehydrated") << Vfs::Mode::MacFileProvider << true;
+            QTest::newRow("Vfs::Mode::MacFileProvider hydrated") << Vfs::Mode::MacFileProvider << false;
+        }
     }
 
     void testDatabaseError() {
@@ -48,6 +52,9 @@ private Q_SLOTS:
 
         if (filesAreDehydrated) {
             QSKIP("Appending to a virtual file the client doesn't know about can never work");
+        }
+        if (vfsMode == Vfs::Mode::MacFileProvider) {
+            QSKIP("The injected journal failures also hit the requests of fileproviderd");
         }
 
         FileInfo finalState;

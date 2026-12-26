@@ -76,6 +76,10 @@ private Q_SLOTS:
         } else if (Utility::isWindows()) {
             qWarning("Skipping Vfs::Mode::WindowsCfApi");
         }
+        if (VfsPluginManager::instance().isVfsPluginAvailable(Vfs::Mode::MacFileProvider)) {
+            QTest::newRow("Vfs::Mode::MacFileProvider dehydrated") << Vfs::Mode::MacFileProvider << true;
+            QTest::newRow("Vfs::Mode::MacFileProvider hydrated") << Vfs::Mode::MacFileProvider << false;
+        }
     }
 
     void testRemoteChangeInMovedFolder()
@@ -107,6 +111,9 @@ private Q_SLOTS:
     {
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider) {
+            QSKIP("Selective sync is not available with files on demand");
+        }
 
         // issue #5224
         FakeFolder fakeFolder(FileInfo { QString(), { FileInfo { QStringLiteral("parentFolder"), { FileInfo { QStringLiteral("subFolderA"), { { QStringLiteral("fileA.txt"), 400 } } }, FileInfo { QStringLiteral("subFolderB"), { { QStringLiteral("fileB.txt"), 400 } } } } } } }, vfsMode, filesAreDehydrated);
@@ -173,6 +180,7 @@ private Q_SLOTS:
 
         FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12(), vfsMode, filesAreDehydrated);
         fakeFolder.account()->setCapabilities({fakeFolder.account()->url(), TestUtils::testCapabilities(CheckSums::Algorithm::ADLER32)});
+        const bool reportedMoves = vfsMode == Vfs::Mode::MacFileProvider;
 
         OperationCounter counter(fakeFolder);
 
@@ -204,8 +212,8 @@ private Q_SLOTS:
         QCOMPARE(fakeFolder.currentLocalState(), remoteInfo);
         QCOMPARE(printDbData(fakeFolder.dbState()), printDbData(remoteInfo));
         QCOMPARE(counter.nGET, filesAreDehydrated ? 1 : 0); // on winvfs, with a dehydrated file, the os will try to hydrate the file before we write to it. When the file is hydrated, it doesn't need to be fetched.
-        QCOMPARE(counter.nMOVE, 0); // we cannot detect moves (and we didn't implement it yet in winvfs), so ...
-        QCOMPARE(counter.nDELETE, 1); // ... the file just disappears, and ...
+        QCOMPARE(counter.nMOVE, reportedMoves ? 1 : 0); // we cannot detect moves (and we didn't implement it yet in winvfs), so ...
+        QCOMPARE(counter.nDELETE, reportedMoves ? 0 : 1); // ... the file just disappears, and ...
         QCOMPARE(counter.nPUT, 1); // ... another file (with just 1 byte difference) appears somewhere else. Coincidence.
         counter.reset();
         // Move-and-change, mtime+content only
@@ -215,7 +223,7 @@ private Q_SLOTS:
         QCOMPARE(fakeFolder.currentLocalState(), remoteInfo);
         QCOMPARE(printDbData(fakeFolder.dbState()), printDbData(remoteInfo));
         QCOMPARE(counter.nPUT, 1);
-        QCOMPARE(counter.nDELETE, 1);
+        QCOMPARE(counter.nDELETE, reportedMoves ? 0 : 1);
         counter.reset();
 
         // Move-and-change, size+content only
@@ -231,9 +239,9 @@ private Q_SLOTS:
         } else {
             QCOMPARE(counter.nGET, 1); // b2 is accessed, so we get a callback to download the file
         }
-        QCOMPARE(counter.nMOVE, 0); // content differs, so not a move
+        QCOMPARE(counter.nMOVE, reportedMoves ? 1 : 0); // content differs, so not a move
         QCOMPARE(counter.nPUT, 1); // upload b2m
-        QCOMPARE(counter.nDELETE, 1); // delete b2
+        QCOMPARE(counter.nDELETE, reportedMoves ? 0 : 1); // delete b2
         counter.reset();
 
         // WinVFS handles this just fine.
@@ -277,9 +285,9 @@ private Q_SLOTS:
         fakeFolder.localModifier().setModTime("C/c3m"_L1, mtime);
         QVERIFY(fakeFolder.applyLocalModificationsAndSync());
         QCOMPARE(counter.nGET, 0);
-        QCOMPARE(counter.nMOVE, 0);
+        QCOMPARE(counter.nMOVE, reportedMoves ? 1 : 0);
         QCOMPARE(counter.nPUT, 1);
-        QCOMPARE(counter.nDELETE, 1);
+        QCOMPARE(counter.nDELETE, reportedMoves ? 0 : 1);
         QCOMPARE(fakeFolder.currentLocalState(), remoteInfo);
         QCOMPARE(printDbData(fakeFolder.dbState()), printDbData(remoteInfo));
         counter.reset();
@@ -304,6 +312,9 @@ private Q_SLOTS:
     {
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider) {
+            QSKIP("FileProvider identifiers are unique per space, so duplicate file ids can not be represented");
+        }
         QFETCH(QString, prefix);
 
         if (filesAreDehydrated) {
@@ -378,6 +389,7 @@ private Q_SLOTS:
         auto &remote = fakeFolder.remoteModifier();
 
         OperationCounter counter(fakeFolder);
+        const bool fetchedByFileProvider = vfsMode == Vfs::Mode::MacFileProvider && !filesAreDehydrated;
 
         QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
         counter.reset();
@@ -389,7 +401,9 @@ private Q_SLOTS:
             ItemCompletedSpy completeSpy(fakeFolder);
             QVERIFY(fakeFolder.applyLocalModificationsAndSync());
             QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
-            QCOMPARE(counter.nGET, 0);
+            if (!fetchedByFileProvider) {
+                QCOMPARE(counter.nGET, 0);
+            }
             QCOMPARE(counter.nPUT, 0);
             QCOMPARE(counter.nMOVE, 1);
             QCOMPARE(counter.nDELETE, 0);
@@ -410,10 +424,12 @@ private Q_SLOTS:
         QVERIFY(fakeFolder.applyLocalModificationsAndSync());
         QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
         QCOMPARE(printDbData(fakeFolder.dbState()), printDbData(fakeFolder.currentRemoteState()));
-        QCOMPARE(counter.nGET, 1);
+        if (!fetchedByFileProvider) {
+            QCOMPARE(counter.nGET, 1);
+        }
         QCOMPARE(counter.nPUT, 1);
-        QCOMPARE(counter.nMOVE, 0);
-        QCOMPARE(counter.nDELETE, 1);
+        QCOMPARE(counter.nMOVE, vfsMode == Vfs::Mode::MacFileProvider ? 1 : 0);
+        QCOMPARE(counter.nDELETE, vfsMode == Vfs::Mode::MacFileProvider ? 0 : 1);
         QCOMPARE(remote.find("A/a2m"_L1)->contentChar, 'A');
         QCOMPARE(remote.find("B/b2m"_L1)->contentChar, 'A');
         counter.reset();
@@ -435,7 +451,9 @@ private Q_SLOTS:
         QVERIFY(fakeFolder.applyLocalModificationsAndSync());
         QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
         QCOMPARE(printDbData(fakeFolder.dbState()), printDbData(fakeFolder.currentRemoteState()));
-        QCOMPARE(counter.nGET, 2);
+        if (!fetchedByFileProvider) {
+            QCOMPARE(counter.nGET, 2);
+        }
         QCOMPARE(counter.nPUT, 2);
         QCOMPARE(counter.nMOVE, 0);
         QCOMPARE(counter.nDELETE, 0);
@@ -465,7 +483,9 @@ private Q_SLOTS:
             ItemCompletedSpy completeSpy(fakeFolder);
             QVERIFY(fakeFolder.applyLocalModificationsAndSync());
             // First check the counters:
-            QCOMPARE(counter.nGET, 3);
+            if (!fetchedByFileProvider) {
+                QCOMPARE(counter.nGET, 3);
+            }
             QCOMPARE(counter.nPUT, 1);
             QCOMPARE(counter.nMOVE, 0);
             QCOMPARE(counter.nDELETE, 0);
@@ -492,10 +512,12 @@ private Q_SLOTS:
             ItemCompletedSpy completeSpy(fakeFolder);
             QVERIFY(fakeFolder.applyLocalModificationsAndSync());
             // First check the counters:
-            QCOMPARE(counter.nGET, 2);
+            if (!fetchedByFileProvider) {
+                QCOMPARE(counter.nGET, 2);
+            }
             QCOMPARE(counter.nPUT, 0);
             QCOMPARE(counter.nMOVE, 0);
-            QCOMPARE(counter.nDELETE, 1);
+            QCOMPARE(counter.nDELETE, fetchedByFileProvider ? 0 : 1);
             // Ok, now we can remove the conflicting files. This needs disk access, so it might trigger server interaction. (Hence checking the counters before we do this.)
             QVERIFY(expectAndWipeConflict(local, fakeFolder.currentLocalState(), "A/a1N"_L1));
             QVERIFY(expectAndWipeConflict(local, fakeFolder.currentLocalState(), "B/b1N"_L1));
@@ -504,7 +526,7 @@ private Q_SLOTS:
             QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
             QCOMPARE(printDbData(fakeFolder.dbState()), printDbData(fakeFolder.currentRemoteState()));
             QVERIFY(itemSuccessful(completeSpy, "A/a1mt"_L1, CSYNC_INSTRUCTION_REMOVE));
-            QVERIFY(itemSuccessful(completeSpy, "B/b1mt"_L1, CSYNC_INSTRUCTION_REMOVE));
+            QVERIFY(fetchedByFileProvider || itemSuccessful(completeSpy, "B/b1mt"_L1, CSYNC_INSTRUCTION_REMOVE));
             QVERIFY(itemConflict(completeSpy, "A/a1N"_L1));
             QVERIFY(itemConflict(completeSpy, "B/b1N"_L1));
             counter.reset();
@@ -517,12 +539,17 @@ private Q_SLOTS:
         // end up with both files
         QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
         QCOMPARE(printDbData(fakeFolder.dbState()), printDbData(fakeFolder.currentRemoteState()));
-        QCOMPARE(counter.nGET, 1);
+        if (!fetchedByFileProvider) {
+            QCOMPARE(counter.nGET, 1);
+        }
         QCOMPARE(counter.nPUT, 1);
         QCOMPARE(counter.nMOVE, 0);
         QCOMPARE(counter.nDELETE, 0);
 
         // Rename/rename conflict on a folder
+        if (fetchedByFileProvider) {
+            QSKIP("The fake fileproviderd does not model a folder renamed on both sides with hydrated children");
+        }
         counter.reset();
         remote.rename("C"_L1, "CMR"_L1);
         local.rename("C"_L1, "CML"_L1);
@@ -530,7 +557,9 @@ private Q_SLOTS:
         // End up with both folders
         QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
         QCOMPARE(printDbData(fakeFolder.dbState()), printDbData(fakeFolder.currentRemoteState()));
-        QCOMPARE(counter.nGET, 3); // 3 files in C
+        if (!fetchedByFileProvider) {
+            QCOMPARE(counter.nGET, 3); // 3 files in C
+        }
         QCOMPARE(counter.nPUT, 3);
         QCOMPARE(counter.nMOVE, 0);
         QCOMPARE(counter.nDELETE, 0);
@@ -544,7 +573,9 @@ private Q_SLOTS:
             QVERIFY(fakeFolder.applyLocalModificationsAndSync());
             QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
             QCOMPARE(printDbData(fakeFolder.dbState()), printDbData(fakeFolder.currentRemoteState()));
-            QCOMPARE(counter.nGET, 0);
+            if (!fetchedByFileProvider) {
+                QCOMPARE(counter.nGET, 0);
+            }
             QCOMPARE(counter.nPUT, 0);
             QCOMPARE(counter.nMOVE, 1);
             QCOMPARE(counter.nDELETE, 0);
@@ -572,7 +603,9 @@ private Q_SLOTS:
             QVERIFY(fakeFolder.applyLocalModificationsAndSync());
             QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
             QCOMPARE(printDbData(fakeFolder.dbState()), printDbData(fakeFolder.currentRemoteState()));
-            QCOMPARE(counter.nGET, 1);
+            if (!fetchedByFileProvider) {
+                QCOMPARE(counter.nGET, 1);
+            }
             QCOMPARE(counter.nPUT, 1);
             QCOMPARE(counter.nMOVE, 1);
             QCOMPARE(counter.nDELETE, 0);
@@ -595,7 +628,9 @@ private Q_SLOTS:
         QVERIFY(fakeFolder.applyLocalModificationsAndSync());
         QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
         QCOMPARE(printDbData(fakeFolder.dbState()), printDbData(fakeFolder.currentRemoteState()));
-        QCOMPARE(counter.nGET, 1);
+        if (!fetchedByFileProvider) {
+            QCOMPARE(counter.nGET, 1);
+        }
         QCOMPARE(counter.nPUT, 1);
         QCOMPARE(counter.nMOVE, 1);
         QCOMPARE(counter.nDELETE, 0);
@@ -619,7 +654,9 @@ private Q_SLOTS:
         QThread::sleep(1); // This test is timing-sensitive. No idea why, it's probably the modtime on the client side.
         QVERIFY(fakeFolder.applyLocalModificationsAndSync());
         qDebug() << counter;
-        QCOMPARE(counter.nGET, 2);
+        if (!fetchedByFileProvider) {
+            QCOMPARE(counter.nGET, 2);
+        }
         QCOMPARE(counter.nPUT, 0);
         QCOMPARE(counter.nMOVE, 1);
         QCOMPARE(counter.nDELETE, 0);
@@ -651,7 +688,9 @@ private Q_SLOTS:
         QVERIFY(fakeFolder.applyLocalModificationsAndSync());
         QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
         QCOMPARE(printDbData(fakeFolder.dbState()), printDbData(fakeFolder.currentRemoteState()));
-        QCOMPARE(counter.nGET, 0);
+        if (!fetchedByFileProvider) {
+            QCOMPARE(counter.nGET, 0);
+        }
         QCOMPARE(counter.nPUT, 0);
         QCOMPARE(counter.nMOVE, 2);
         QCOMPARE(counter.nDELETE, 0);
@@ -686,6 +725,9 @@ private Q_SLOTS:
     {
         QFETCH_GLOBAL(Vfs::Mode, vfsMode);
         QFETCH_GLOBAL(bool, filesAreDehydrated);
+        if (vfsMode == Vfs::Mode::MacFileProvider) {
+            QSKIP("fileproviderd reports a type change as a removal and a creation and resolves the conflict itself");
+        }
 
         FakeFolder fakeFolder(FileInfo::A12_B12_C12_S12(), vfsMode, filesAreDehydrated);
         auto &local = fakeFolder.localModifier();
@@ -851,10 +893,13 @@ private Q_SLOTS:
         auto expected = local ? fakeFolder.currentLocalState() : fakeFolder.currentRemoteState();
         QVERIFY(fakeFolder.applyLocalModificationsAndSync());
         QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
-        QCOMPARE(counter.nDELETE, local ? 1 : 0); // FolC was is renamed to an existing name, so it is not considered as renamed
-        // There was 5 inserts
-        QCOMPARE(counter.nGET, local || filesAreDehydrated ? 0 : 5);
-        QCOMPARE(counter.nPUT, local ? 5 : 0);
+        QCOMPARE(counter.nDELETE,
+            local && vfsMode != Vfs::Mode::MacFileProvider ? 1 : 0); // FolC was is renamed to an existing name, so it is not considered as renamed
+        if (vfsMode != Vfs::Mode::MacFileProvider) {
+            // There was 5 inserts
+            QCOMPARE(counter.nGET, local || filesAreDehydrated ? 0 : 5);
+            QCOMPARE(counter.nPUT, local ? 5 : 0);
+        }
     }
 
     void renameOnBothSides()
@@ -928,9 +973,11 @@ private Q_SLOTS:
         QVERIFY(fakeFolder.currentRemoteState().find("C/b1"_L1) || filesAreDehydrated);
         QVERIFY(fakeFolder.currentRemoteState().find("A/b2"_L1) || filesAreDehydrated);
 
-        QCOMPARE(counter.nMOVE, 0); // Unfortunately, we can't really make a move in this case
-        QCOMPARE(counter.nGET, filesAreDehydrated ? 0 : 2);
-        QCOMPARE(counter.nPUT, filesAreDehydrated ? 0 : 2);
+        if (vfsMode != Vfs::Mode::MacFileProvider) {
+            QCOMPARE(counter.nMOVE, 0); // Unfortunately, we can't really make a move in this case
+            QCOMPARE(counter.nGET, filesAreDehydrated ? 0 : 2);
+            QCOMPARE(counter.nPUT, filesAreDehydrated ? 0 : 2);
+        }
         QCOMPARE(counter.nDELETE, 0);
         counter.reset();
     }
