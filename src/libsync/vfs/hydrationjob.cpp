@@ -46,6 +46,7 @@ void HydrationJob::start()
     Q_ASSERT(!_job);
     _job = new GETFileJob(_vfs->params().account, _vfs->params().baseUrl(), _record.path(), _device.get(), {}, {}, 0, this);
     _job->setExpectedContentLength(_record.size());
+    _job->setMaxPendingDeviceBytes(_maxPendingDeviceBytes);
     _job->setPriority(QNetworkRequest::HighPriority);
     connect(_job, &GETFileJob::finishedSignal, this, [this] {
         QString errorMsg;
@@ -53,19 +54,26 @@ void HydrationJob::start()
             errorMsg = _job->reply()->errorString();
         }
 
-        if (_job->contentLength() != -1) {
-            const auto size = _job->resumeStart() + _job->contentLength();
+        const auto checkSize = [this, &errorMsg](qint64 size) {
             if (size != _record.size()) {
                 errorMsg = tr("Unexpected file size transferred. Expected %1 received %2").arg(QString::number(_record.size()), QString::number(size));
                 // assume that the local and the remote metadata are out of sync
                 Q_EMIT _vfs->needSync();
             }
+        };
+
+        if (_job->contentLength() != -1) {
+            checkSize(_job->resumeStart() + _job->contentLength());
         } else if (_job->httpStatusCode() == 404) {
             errorMsg = tr("File not found");
             // assume the file was renamed or deleted
             Q_EMIT _vfs->needSync();
         } else if (_job->aborted()) {
             errorMsg = tr("Aborted.");
+        }
+
+        if (errorMsg.isEmpty()) {
+            checkSize(_job->resumeStart() + _job->writtenBytes());
         }
 
         if (!errorMsg.isEmpty()) {
@@ -76,6 +84,28 @@ void HydrationJob::start()
         Q_EMIT finished();
     });
     _job->start();
+}
+
+bool HydrationJob::serverUnreachable() const
+{
+    if (!_job || !_job->reply() || _job->aborted()) {
+        return false;
+    }
+    switch (_job->reply()->error()) {
+    case QNetworkReply::ConnectionRefusedError:
+    case QNetworkReply::RemoteHostClosedError:
+    case QNetworkReply::HostNotFoundError:
+    case QNetworkReply::TimeoutError:
+    case QNetworkReply::TemporaryNetworkFailureError:
+    case QNetworkReply::NetworkSessionFailedError:
+    case QNetworkReply::UnknownNetworkError:
+    case QNetworkReply::ProxyConnectionRefusedError:
+    case QNetworkReply::ProxyNotFoundError:
+    case QNetworkReply::ProxyTimeoutError:
+        return true;
+    default:
+        return false;
+    }
 }
 
 void HydrationJob::abort()
