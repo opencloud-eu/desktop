@@ -176,8 +176,8 @@ void sync(const SyncCTX &ctx, const QUrl &spaceUrl)
                 qWarning() << u"Another sync is needed, but not done because restart count is exceeded" << *restartCount;
             } else {
                 qInfo() << u"Sync succeeded";
-                qApp->quit();
             }
+            qApp->quit();
         }
     });
     QObject::connect(engine, &SyncEngine::syncError, engine, [](const QString &error) { qWarning() << u"Sync error:" << error; });
