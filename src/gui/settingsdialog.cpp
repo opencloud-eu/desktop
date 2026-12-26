@@ -22,8 +22,10 @@
 #include <QMessageBox>
 #include <QPainter>
 #include <QPainterPath>
+#include <QQuickItem>
 #include <QScreen>
 #include <QWindow>
+#include <QtMath>
 
 #ifdef Q_OS_MAC
 #include "settingsdialog_mac.h"
@@ -103,10 +105,14 @@ SettingsDialog::SettingsDialog(QWidget *parent)
     // People perceive this as a Window, so also make Ctrl+W work
     addAction(tr("Hide"), Qt::CTRL | Qt::Key_W, this, &SettingsDialog::hide);
 
-    // TODO: fix sizing
-    _ui->quickWidget->setFixedHeight(minimumHeight() * 0.13);
     _ui->quickWidget->engine()->addImageProvider(QStringLiteral("avatar"), new AvatarImageProvider);
     _ui->quickWidget->setOCContext(QUrl(QStringLiteral("qrc:/qt/qml/eu/OpenCloud/gui/qml/AccountBar.qml")), this);
+    // Size the bar to its content instead of the window, so the labels fit with every style, font and screen size.
+    if (auto *accountBar = _ui->quickWidget->rootObject()) {
+        const auto updateHeight = [this, accountBar] { _ui->quickWidget->setFixedHeight(qCeil(accountBar->implicitHeight())); };
+        connect(accountBar, &QQuickItem::implicitHeightChanged, this, updateHeight);
+        updateHeight();
+    }
     connect(
         _ui->quickWidget->engine(), &QQmlEngine::quit, QApplication::instance(),
         [this] {
