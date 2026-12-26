@@ -12,11 +12,14 @@
 #include "libsync/cookiejar.h"
 #include "libsync/filesystem.h"
 #include "libsync/syncresult.h"
+#include "libsync/vfs/hydrationjob.h"
 #include "testutils.h"
 
 #include <thread>
 
 #include <QBuffer>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QProcess>
 #include <QXmlStreamWriter>
 
@@ -856,6 +859,18 @@ FakeFolder::FakeFolder(const FileInfo &fileTemplate, OCC::Vfs::Mode vfsMode, boo
     // Needs to be done once
     OCC::SyncEngine::minimumFileAgeForUpload = 0s;
 
+    if (vfsMode == OCC::Vfs::Mode::OpenVFS) {
+        connect(&_socketApi, &QLocalServer::newConnection, this, [this] {
+            auto *socket = _socketApi.nextPendingConnection();
+            connect(socket, &QLocalSocket::readyRead, this, [socket, this] {
+                while (socket->canReadLine()) {
+                    handleSocketApiMessage(socket, socket->readLine());
+                }
+            });
+        });
+        OC_ENFORCE(_socketApi.listen(_socketDir.filePath(u"socket"_s)));
+    }
+
     QDir rootDir { _tempDir.path() };
     qDebug() << u"FakeFolder operating on" << rootDir;
     toDisk(rootDir, filesAreDehydrated ? FileInfo() : fileTemplate);
@@ -896,6 +911,30 @@ FakeFolder::FakeFolder(const FileInfo &fileTemplate, OCC::Vfs::Mode vfsMode, boo
 
 FakeFolder::~FakeFolder() { }
 
+void FakeFolder::handleSocketApiMessage(QLocalSocket *socket, const QByteArray &message)
+{
+    const auto separator = message.indexOf(':');
+    const auto command = message.first(separator);
+    if (command == "VERSION") {
+        // identify ourselves, so that our own access does not trigger a hydration
+        socket->write("VERSION:test:1.1:" + QByteArray::number(QCoreApplication::applicationPid()) + '\n');
+    } else if (command == "V2/HYDRATE_FILE") {
+        const auto request = QJsonDocument::fromJson(message.sliced(separator + 1)).object();
+        const auto arguments = request["arguments"_L1].toObject();
+        const auto reply = [socket, id = request["id"_L1]](const QString &status) {
+            const QJsonObject result{{"id"_L1, id}, {"arguments"_L1, QJsonObject{{"status"_L1, status}}}};
+            socket->write("V2/HYDRATE_FILE_RESULT:" + QJsonDocument(result).toJson(QJsonDocument::Compact) + '\n');
+        };
+        if (auto *job = vfs()->hydrateFile(arguments["fileId"_L1].toString().toUtf8(), arguments["file"_L1].toString())) {
+            connect(job, &OCC::HydrationJob::finished, socket, [reply] { reply(u"OK"_s); });
+            connect(job, &OCC::HydrationJob::error, socket, [reply] { reply(u"ERROR"_s); });
+            job->start();
+        } else {
+            reply(u"ERROR"_s);
+        }
+    }
+}
+
 void FakeFolder::switchToVfs(QSharedPointer<OCC::Vfs> vfs, const QString &spaceId)
 {
     auto opts = _syncEngine->syncOptions();
@@ -911,6 +950,7 @@ void FakeFolder::switchToVfs(QSharedPointer<OCC::Vfs> vfs, const QString &spaceI
     vfsParams.providerName = "OC-TEST"_L1;
     vfsParams.providerDisplayName = "OC-TEST"_L1;
     vfsParams.providerVersion = QVersionNumber(0, 1, 0);
+    vfsParams.socketPath = _socketApi.fullServerName();
     QObject::connect(_syncEngine.get(), &QObject::destroyed, vfs.data(), [vfs]() {
         vfs->stop();
         vfs->unregisterFolder();
