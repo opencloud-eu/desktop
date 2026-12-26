@@ -142,6 +142,42 @@ void VfsAccount::addLeftover(std::unique_ptr<VfsSpace> &&space)
     _leftovers[spaceId] = std::move(space);
 }
 
+void VfsAccount::addPendingSpace(const QString &spaceId, const QString &folderName)
+{
+    _pendingSpaces.insert(spaceId, folderName);
+    _changeLog.addChanged({spaceId, spaceId.toUtf8()});
+}
+
+void VfsAccount::removePendingSpace(const QString &spaceId)
+{
+    _pendingSpaces.remove(spaceId);
+}
+
+QString VfsAccount::spaceIdForFolderName(const QString &folderName) const
+{
+    const QString name = folderName.toCaseFolded();
+    for (auto *s : spaces()) {
+        if (s->folderName().toCaseFolded() == name) {
+            return s->spaceId();
+        }
+    }
+    for (auto it = _pendingSpaces.cbegin(); it != _pendingSpaces.cend(); ++it) {
+        if (it.value().toCaseFolded() == name) {
+            return it.key();
+        }
+    }
+    return {};
+}
+
+QStringList VfsAccount::folderNames() const
+{
+    QStringList out = _pendingSpaces.values();
+    for (auto *s : spaces()) {
+        out.append(s->folderName());
+    }
+    return out;
+}
+
 VfsSpace *VfsAccount::space(const QString &spaceId) const
 {
     if (const auto active = _spaces.value(spaceId)) {
@@ -199,6 +235,12 @@ VfsReply VfsAccount::item(const QString &spaceId, const QByteArray &fileId) cons
         return QJsonObject{{u"item"_s, accountRootItem()}};
     }
     auto *s = space(spaceId);
+    if (!s && _pendingSpaces.contains(spaceId)) {
+        if (fileId == spaceId.toUtf8()) {
+            return QJsonObject{{u"item"_s, VfsSpace::rootItemJson(spaceId, _pendingSpaces.value(spaceId), u"CK"_s)}};
+        }
+        return VfsError{VfsErrorCode::Unavailable, tr("The space %1 is being set up").arg(_pendingSpaces.value(spaceId))};
+    }
     if (!s) {
         if (!_loaded) {
             return VfsError{VfsErrorCode::Unavailable, tr("The account is still loading")};
@@ -262,6 +304,11 @@ VfsReply VfsAccount::listItems(const QString &spaceId, const QByteArray &parentI
         for (auto *s : spaces()) {
             s->appendAllItems(items);
         }
+        for (auto it = _pendingSpaces.cbegin(); it != _pendingSpaces.cend(); ++it) {
+            if (!space(it.key())) {
+                items.append(VfsSpace::rootItemJson(it.key(), it.value(), u"CK"_s));
+            }
+        }
     } else if (spaceId.isEmpty()) {
         if (!_loaded) {
             return VfsError{VfsErrorCode::Unavailable, tr("The account is still loading")};
@@ -269,10 +316,18 @@ VfsReply VfsAccount::listItems(const QString &spaceId, const QByteArray &parentI
         for (auto *s : spaces()) {
             items.append(s->rootItem());
         }
+        for (auto it = _pendingSpaces.cbegin(); it != _pendingSpaces.cend(); ++it) {
+            if (!space(it.key())) {
+                items.append(VfsSpace::rootItemJson(it.key(), it.value(), u"CK"_s));
+            }
+        }
     } else {
         auto *s = space(spaceId);
+        if (!s && _pendingSpaces.contains(spaceId) && (parentId.isEmpty() || parentId == spaceId.toUtf8())) {
+            return page(items, 0, {});
+        }
         if (!s) {
-            if (!_loaded) {
+            if (!_loaded || _pendingSpaces.contains(spaceId)) {
                 return VfsError{VfsErrorCode::Unavailable, tr("The account is still loading")};
             }
             return VfsError{VfsErrorCode::NotFound, tr("Unknown space %1").arg(spaceId)};
@@ -308,7 +363,11 @@ VfsReply VfsAccount::changes(const QString &since) const
         }
     }
     for (const auto &id : changes->removed) {
-        removed.append(idJson(id));
+        if (const auto result = item(id.space, id.fileId)) {
+            changed.append(result->value("item"_L1));
+        } else {
+            removed.append(idJson(id));
+        }
     }
     return QJsonObject{{u"changed"_s, changed}, {u"removed"_s, removed}, {u"anchor"_s, changes->anchor}, {u"more"_s, changes->more}};
 }
@@ -330,6 +389,12 @@ void VfsAccount::localChange(const QJsonObject &arguments, const VfsReplyCallbac
     const QString spaceId = arguments.value("space"_L1).toString();
     if (spaceId.isEmpty()) {
         if (*kind == Vfs::LocalChangeKind::Created) {
+            const QString existing =
+                arguments.value("type"_L1).toString() == "dir"_L1 ? spaceIdForFolderName(arguments.value("name"_L1).toString()) : QString();
+            if (!existing.isEmpty()) {
+                callback(item(existing, existing.toUtf8()));
+                return;
+            }
             callback(VfsError{VfsErrorCode::Excluded, tr("Items can't be created outside of a space")});
         } else {
             callback(VfsError{VfsErrorCode::Rejected, tr("The account folder can't be changed")});
@@ -337,6 +402,14 @@ void VfsAccount::localChange(const QJsonObject &arguments, const VfsReplyCallbac
         return;
     }
     auto *s = space(spaceId);
+    if (!s && _pendingSpaces.contains(spaceId)) {
+        if (*kind == Vfs::LocalChangeKind::Removed && arguments.value("fileId"_L1).toString() == spaceId) {
+            callback(VfsError{VfsErrorCode::Rejected, tr("Spaces can only be removed in the app")});
+        } else {
+            callback(VfsError{VfsErrorCode::Unavailable, tr("The space %1 is being set up").arg(_pendingSpaces.value(spaceId))});
+        }
+        return;
+    }
     if (!s) {
         if (!_loaded) {
             callback(VfsError{VfsErrorCode::Unavailable, tr("The account is still loading")});

@@ -142,7 +142,11 @@ IF( APPLE )
             notifications/macnotifications.mm
             settingsdialog_mac.mm
             guiutility_mac.mm
-            folderwatcher_mac.cpp)
+            folderwatcher_mac.cpp
+            macOS/fileproviderdomainmanager.h
+            macOS/fileproviderdomainmanager_mac.mm
+            macOS/fileproviderfolders.cpp)
+    target_link_libraries(OpenCloudGui PRIVATE "-framework FileProvider")
     set_source_files_properties(guiutility_mac.mm PROPERTIES COMPILE_DEFINITIONS "OC_CODESIGN_TEAM=\"${OC_CODESIGN_TEAM}\"")
     target_link_libraries(OpenCloudGui PRIVATE "-framework Security")
 elseif( WIN32 )

@@ -75,6 +75,19 @@ QString OPENCLOUD_SYNC_EXPORT createDownloadTmpFileName(const QString &previous)
     }
 }
 
+namespace {
+    bool isCollisionSafeHash(const QByteArray &checksum_header)
+    {
+        const bool safe = std::any_of(CheckSums::SafeAlgorithms.begin(), CheckSums::SafeAlgorithms.end(),
+            [checksum_header = checksum_header.toUpper()](auto &it) { return checksum_header.startsWith(it.second.data()); });
+        if (!safe) {
+            qWarning(lcPropagateDownload) << checksum_header << u"is considered unsave";
+            return false;
+        }
+        return true;
+    }
+}
+
 void PropagateDownloadFile::start()
 {
     if (propagator()->_abortRequested)
@@ -87,6 +100,19 @@ void PropagateDownloadFile::start()
 
 
     const QString fsPath = propagator()->fullLocalPath(_item->localName());
+    if (propagator()->localChangesAppliedExternally()) {
+        if (_item->instruction() == CSYNC_INSTRUCTION_CONFLICT && QFileInfo(fsPath).isFile() && _item->_size == _item->_previousSize
+            && !_item->_checksumHeader.isEmpty() && (isCollisionSafeHash(_item->_checksumHeader) || _item->_modtime == _item->_previousModtime)) {
+            auto computeChecksum = new ComputeChecksum(this);
+            computeChecksum->setChecksumType(ChecksumHeader::parseChecksumHeader(_item->_checksumHeader).type());
+            connect(computeChecksum, &ComputeChecksum::done, this, &PropagateDownloadFile::conflictChecksumComputed);
+            propagator()->_activeJobList.append(this);
+            computeChecksum->start(fsPath);
+            return;
+        }
+        applyExternally();
+        return;
+    }
     // For virtual files just dehydrate or create the file and be done
     if (_item->_type == ItemTypeVirtualFileDehydration) {
         if (FileSystem::fileChanged(FileSystem::toFilesystemPath(fsPath), FileSystem::FileChangedInfo::fromSyncFileItemPrevious(_item.data()))) {
@@ -149,19 +175,8 @@ void PropagateDownloadFile::start()
     // If the hashes are collision safe and identical, we assume the content is too.
     // For weak checksums, we only do that if the mtimes are also identical.
 
-    const auto csync_is_collision_safe_hash = [](const QByteArray &checksum_header) {
-        const bool safe = std::any_of(CheckSums::SafeAlgorithms.begin(), CheckSums::SafeAlgorithms.end(), [checksum_header = checksum_header.toUpper()](auto &it) {
-            return checksum_header.startsWith(it.second.data());
-        });
-        if (!safe) {
-            qWarning(lcPropagateDownload) << checksum_header << u"is considered unsave";
-            return false;
-        }
-        return true;
-    };
-
     if (_item->instruction() == CSYNC_INSTRUCTION_CONFLICT && _item->_size == _item->_previousSize && !_item->_checksumHeader.isEmpty()
-        && (csync_is_collision_safe_hash(_item->_checksumHeader) || _item->_modtime == _item->_previousModtime)) {
+        && (isCollisionSafeHash(_item->_checksumHeader) || _item->_modtime == _item->_previousModtime)) {
         qCDebug(lcPropagateDownload) << _item->localName() << u"may not need download, computing checksum";
         auto computeChecksum = new ComputeChecksum(this);
         const auto checksumHeader = ChecksumHeader::parseChecksumHeader(_item->_checksumHeader);
@@ -176,6 +191,25 @@ void PropagateDownloadFile::start()
     startDownload();
 }
 
+void PropagateDownloadFile::applyExternally()
+{
+    _item->_type = ItemTypeVirtualFile;
+    bool isConflict = false;
+    if (_item->instruction() == CSYNC_INSTRUCTION_CONFLICT && QFileInfo(propagator()->fullLocalPath(_item->localName())).isFile()) {
+        QString error;
+        if (!propagator()->createConflict(_item, _associatedComposite, &error)) {
+            done(SyncFileItem::SoftError, error);
+            return;
+        }
+        isConflict = true;
+    }
+    if (auto r = propagator()->syncOptions()._vfs->createPlaceholder(*_item); !r) {
+        done(SyncFileItem::NormalError, r.error());
+        return;
+    }
+    updateMetadata(isConflict);
+}
+
 void PropagateDownloadFile::conflictChecksumComputed(CheckSums::Algorithm checksumType, const QByteArray &checksum)
 {
     propagator()->_activeJobList.removeOne(this);
@@ -187,11 +221,15 @@ void PropagateDownloadFile::conflictChecksumComputed(CheckSums::Algorithm checks
         // Apply the server mtime locally if necessary, ensuring the journal
         // and local mtimes end up identical
         auto fn = propagator()->fullLocalPath(_item->localName());
-        if (_item->_modtime != _item->_previousModtime) {
+        if (_item->_modtime != _item->_previousModtime && !propagator()->localChangesAppliedExternally()) {
             FileSystem::setModTime(fn, _item->_modtime);
         }
         _item->_modtime = FileSystem::getModTime(fn);
         updateMetadata(/*isConflict=*/false);
+        return;
+    }
+    if (propagator()->localChangesAppliedExternally()) {
+        applyExternally();
         return;
     }
     startDownload();

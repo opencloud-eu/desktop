@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleDisplayName</key>
+    <string>OpenCloud</string>
+    <key>CFBundleExecutable</key>
+    <string>FileProviderExt</string>
+    <key>CFBundleIdentifier</key>
+    <string>@OC_FP_BUNDLE_ID@</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>FileProviderExt</string>
+    <key>CFBundlePackageType</key>
+    <string>XPC!</string>
+    <key>CFBundleShortVersionString</key>
+    <string>@MIRALL_VERSION_STRING@</string>
+    <key>CFBundleVersion</key>
+    <string>@MIRALL_VERSION_FULL@</string>
+    <key>CFBundleSupportedPlatforms</key>
+    <array>
+        <string>MacOSX</string>
+    </array>
+    <key>LSMinimumSystemVersion</key>
+    <string>13.3</string>
+    <key>OCAppGroupIdentifier</key>
+    <string>@OC_APP_GROUP@</string>
+    <key>NSExtension</key>
+    <dict>
+        <key>NSExtensionPointIdentifier</key>
+        <string>com.apple.fileprovider-nonui</string>
+        <key>NSExtensionPrincipalClass</key>
+        <string>OCFileProviderExtension</string>
+        <key>NSExtensionFileProviderDocumentGroup</key>
+        <string>@OC_APP_GROUP@</string>
+        <key>NSExtensionFileProviderSupportsEnumeration</key>
+        <true/>
+        <key>NSExtensionFileProviderActions</key>
+        <array>
+            <dict>
+                <key>NSExtensionFileProviderActionIdentifier</key>
+                <string>@OC_FP_BUNDLE_ID@.OPEN_APP_LINK</string>
+                <key>NSExtensionFileProviderActionName</key>
+                <string>Open in web app</string>
+                <key>NSExtensionFileProviderActionActivationRule</key>
+                <string>fileproviderItems.@count == 1 AND SUBQUERY(fileproviderItems, $item, $item.userInfo.OPEN_APP_LINK == YES).@count == 1</string>
+            </dict>
+            <dict>
+                <key>NSExtensionFileProviderActionIdentifier</key>
+                <string>@OC_FP_BUNDLE_ID@.SHARE</string>
+                <key>NSExtensionFileProviderActionName</key>
+                <string>Share…</string>
+                <key>NSExtensionFileProviderActionActivationRule</key>
+                <string>fileproviderItems.@count == 1 AND SUBQUERY(fileproviderItems, $item, $item.userInfo.SHARE == YES).@count == 1</string>
+            </dict>
+            <dict>
+                <key>NSExtensionFileProviderActionIdentifier</key>
+                <string>@OC_FP_BUNDLE_ID@.COPY_PRIVATE_LINK</string>
+                <key>NSExtensionFileProviderActionName</key>
+                <string>Copy private link to clipboard</string>
+                <key>NSExtensionFileProviderActionActivationRule</key>
+                <string>fileproviderItems.@count == 1 AND SUBQUERY(fileproviderItems, $item, $item.userInfo.COPY_PRIVATE_LINK == YES).@count == 1</string>
+            </dict>
+            <dict>
+                <key>NSExtensionFileProviderActionIdentifier</key>
+                <string>@OC_FP_BUNDLE_ID@.OPEN_PRIVATE_LINK</string>
+                <key>NSExtensionFileProviderActionName</key>
+                <string>Show in web browser</string>
+                <key>NSExtensionFileProviderActionActivationRule</key>
+                <string>fileproviderItems.@count == 1 AND SUBQUERY(fileproviderItems, $item, $item.userInfo.OPEN_PRIVATE_LINK == YES).@count == 1</string>
+            </dict>
+            <dict>
+                <key>NSExtensionFileProviderActionIdentifier</key>
+                <string>@OC_FP_BUNDLE_ID@.OPEN_PRIVATE_LINK_VERSIONS</string>
+                <key>NSExtensionFileProviderActionName</key>
+                <string>Show file versions in web browser</string>
+                <key>NSExtensionFileProviderActionActivationRule</key>
+                <string>fileproviderItems.@count == 1 AND SUBQUERY(fileproviderItems, $item, $item.userInfo.OPEN_PRIVATE_LINK_VERSIONS == YES).@count == 1</string>
+            </dict>
+        </array>
+    </dict>
+</dict>
+</plist>

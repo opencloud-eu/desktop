@@ -31,6 +31,8 @@
 #include <QTimer>
 #include <qmath.h>
 
+#include <limits>
+
 using namespace std::chrono_literals;
 
 namespace OCC {
@@ -519,6 +521,11 @@ void OwncloudPropagator::start(SyncFileItemSet &&items)
     scheduleNextJob();
 }
 
+bool OwncloudPropagator::localChangesAppliedExternally() const
+{
+    return syncOptions()._vfs->appliesLocalChangesExternally();
+}
+
 const SyncOptions &OwncloudPropagator::syncOptions() const
 {
     return _syncOptions;
@@ -722,7 +729,14 @@ bool OwncloudPropagator::createConflict(const SyncFileItemPtr &item,
         return false;
     }
 
-    if (!FileSystem::rename(fn, conflictFilePath, &renameError)) {
+    if (localChangesAppliedExternally()) {
+        // renaming the platform-owned item would rename it on the server
+        if (!QFile::copy(fn, conflictFilePath)) {
+            if (error)
+                *error = tr("Failed to create a conflict copy of »%1«").arg(fn);
+            return false;
+        }
+    } else if (!FileSystem::rename(fn, conflictFilePath, &renameError)) {
         // If the rename fails, don't replace it.
         if (error)
             *error = renameError;
@@ -791,7 +805,8 @@ Result<Vfs::ConvertToPlaceholderResult, QString> OwncloudPropagator::updatePlace
 Result<Vfs::ConvertToPlaceholderResult, QString> OwncloudPropagator::updateMetadata(const SyncFileItem &item)
 {
     const QString fsPath = fullLocalPath(item.destination());
-    if (!QFileInfo::exists(fsPath)) {
+    const bool exists = QFileInfo::exists(fsPath);
+    if (!exists && !localChangesAppliedExternally()) {
         qCWarning(lcPropagator) << u"Skipping updateMetadata on:" << fsPath << u"the file does no longer exist.";
         return Vfs::ConvertToPlaceholderResult::Ok;
     }
@@ -800,7 +815,13 @@ Result<Vfs::ConvertToPlaceholderResult, QString> OwncloudPropagator::updateMetad
         return result;
     }
     auto itemCopy = item;
-    if (auto inode = FileSystem::getInode(FileSystem::toFilesystemPath(fsPath))) {
+    if (!exists) {
+        if (itemCopy._inode == 0) {
+            const auto previous = _journal->getFileRecord(item._originalFile);
+            // the record requires a non-zero inode, the platform creates the item later
+            itemCopy._inode = previous.isValid() && previous.inode() != 0 ? previous.inode() : std::numeric_limits<quint64>::max();
+        }
+    } else if (auto inode = FileSystem::getInode(FileSystem::toFilesystemPath(fsPath))) {
         itemCopy._inode = inode.value();
     } else {
         qCWarning(lcPropagator) << u"Failed to get inode for" << fsPath;
@@ -1077,7 +1098,7 @@ void PropagateDirectory::slotSubJobsFinished(const SyncFileItem::Status status)
                 propagator()->_journal->deleteFileRecord(_item->_originalFile, true);
             }
 
-            if (_item->instruction() == CSYNC_INSTRUCTION_NEW && _item->_direction == SyncFileItem::Down) {
+            if (_item->instruction() == CSYNC_INSTRUCTION_NEW && _item->_direction == SyncFileItem::Down && !propagator()->localChangesAppliedExternally()) {
                 // special case for local MKDIR, set local directory mtime
                 // (it's not synced later at all, but can be nice to have it set initially)
                 OC_ASSERT(FileSystem::setModTime(propagator()->fullLocalPath(_item->destination()), _item->_modtime));

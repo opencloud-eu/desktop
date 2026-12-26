@@ -13,11 +13,13 @@ else()
     set(OC_APP_GROUP "${OC_ORG_DOMAIN}")
 endif()
 
+set(OC_FP_ENTITLEMENTS "${CMAKE_BINARY_DIR}/FileProviderExt.entitlements")
+
 function(oc_add_mac_codesign_target)
     set(entitlements "${CMAKE_BINARY_DIR}/opencloud.entitlements")
     configure_file("${PROJECT_SOURCE_DIR}/admin/osx/opencloud.entitlements.in" "${entitlements}" @ONLY)
 
-    set(dependencies opencloud "$<TARGET_FILE:opencloud>" "${entitlements}")
+    set(dependencies opencloud "$<TARGET_FILE:opencloud>" "$<TARGET_BUNDLE_CONTENT_DIR:opencloud>/Info.plist" "${entitlements}")
     foreach(plugin IN LISTS VIRTUAL_FILE_SYSTEM_PLUGINS)
         get_filename_component(pluginName "${plugin}" NAME)
         if(TARGET vfs_${pluginName})
@@ -28,6 +30,10 @@ function(oc_add_mac_codesign_target)
         list(APPEND dependencies cmd "$<TARGET_FILE:cmd>")
     endif()
 
+    if(TARGET FileProviderExt)
+        list(APPEND dependencies FileProviderExt "$<TARGET_FILE:FileProviderExt>" "$<TARGET_BUNDLE_CONTENT_DIR:FileProviderExt>/Info.plist" "${OC_FP_ENTITLEMENTS}")
+    endif()
+
     set(stamp "${CMAKE_BINARY_DIR}/opencloud_codesign.stamp")
     add_custom_command(OUTPUT "${stamp}"
         COMMAND "${CMAKE_COMMAND}"
@@ -35,6 +41,7 @@ function(oc_add_mac_codesign_target)
             "-DMAIN_EXECUTABLE=$<TARGET_FILE:opencloud>"
             "-DIDENTITY=${OC_CODESIGN_IDENTITY}"
             "-DENTITLEMENTS=${entitlements}"
+            "-DEXTENSION_ENTITLEMENTS=${OC_FP_ENTITLEMENTS}"
             -P "${PROJECT_SOURCE_DIR}/cmake/mac_codesign.cmake"
         COMMAND "${CMAKE_COMMAND}" -E touch "${stamp}"
         DEPENDS ${dependencies} "${PROJECT_SOURCE_DIR}/cmake/mac_codesign.cmake"

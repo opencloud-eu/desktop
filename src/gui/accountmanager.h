@@ -92,6 +92,7 @@ private:
 Q_SIGNALS:
     void accountAdded(OCC::AccountStatePtr account);
     void accountRemoved(OCC::AccountStatePtr account);
+    void accountDeleted(const QUuid &uuid);
     void accountsChanged();
 
 private:

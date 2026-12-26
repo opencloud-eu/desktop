@@ -35,7 +35,9 @@ void AccountConfiguredSetupWizardState::evaluatePage()
     auto accountConfiguredSetupWizardPage = qobject_cast<AccountConfiguredWizardPage *>(_page);
     Q_ASSERT(accountConfiguredSetupWizardPage != nullptr);
 
-    if (accountConfiguredSetupWizardPage->syncMode() != Wizard::SyncMode::ConfigureUsingFolderWizard) {
+    if (FolderMan::usesFileProvider()) {
+        _context->accountBuilder().setSyncTargetDir({});
+    } else if (accountConfiguredSetupWizardPage->syncMode() != Wizard::SyncMode::ConfigureUsingFolderWizard) {
         QString syncTargetDir = QDir::fromNativeSeparators(accountConfiguredSetupWizardPage->syncTargetDir());
 
         // make sure we remember it now so we can show it to the user again upon failures

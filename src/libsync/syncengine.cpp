@@ -628,14 +628,16 @@ void SyncEngine::finalize(bool success)
         _discoveryPhase.release()->deleteLater();
     }
     _syncRunning = false;
+    _localDiscoveryPaths.clear();
+    _localDiscoveryStyle = _syncOptions && _syncOptions->_vfs && _syncOptions->_vfs->appliesLocalChangesExternally()
+        ? LocalDiscoveryStyle::DatabaseAndFilesystem
+        : LocalDiscoveryStyle::FilesystemOnly;
     Q_EMIT finished(success);
 
     // Delete the propagator only after emitting the signal.
     _propagator.reset();
     _seenConflictFiles.clear();
     _uniqueErrors.clear();
-    _localDiscoveryPaths.clear();
-    _localDiscoveryStyle = LocalDiscoveryStyle::FilesystemOnly;
 }
 
 void SyncEngine::slotProgress(const SyncFileItem &item, qint64 current)

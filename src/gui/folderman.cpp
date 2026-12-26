@@ -3,6 +3,10 @@
 
 #include "gui/folderman.h"
 
+#ifdef Q_OS_MACOS
+#include "gui/macOS/fileproviderfolders.h"
+#endif
+
 #include "gui/accountmanager.h"
 #include "gui/accountstate.h"
 #include "gui/folder.h"
@@ -104,6 +108,13 @@ FolderMan::FolderMan()
             account->deleteLater();
         }
     });
+#ifdef Q_OS_MACOS
+    connect(AccountManager::instance(), &AccountManager::accountDeleted, this, [this](const QUuid &uuid) {
+        if (usesFileProvider()) {
+            fileProvider()->accountDeleted(uuid);
+        }
+    });
+#endif
 
     connect(_lockWatcher.data(), &LockWatcher::fileUnlocked, this, [this](const QString &path, FileSystem::LockMode) {
         if (Folder *f = folderForPath(path)) {
@@ -193,6 +204,12 @@ std::optional<qsizetype> FolderMan::loadFolders()
         settings.setArrayIndex(i);
         FolderDefinition folderDefinition = FolderDefinition::load(settings);
 
+#ifdef Q_OS_MACOS
+        if (folderDefinition.virtualFilesMode == Vfs::Mode::MacFileProvider) {
+            fileProvider()->deferDefinition(std::move(folderDefinition));
+            continue;
+        }
+#endif
         if (SyncJournalDb::dbIsTooNewForClient(folderDefinition.absoluteJournalPath())) {
             continue;
         }
@@ -219,7 +236,7 @@ void FolderMan::saveFolders()
 {
     auto settings = ConfigFile::makeSettings();
     settings.remove(foldersC());
-    settings.beginWriteArray(foldersC(), _folders.size());
+    settings.beginWriteArray(foldersC());
     int i = 0;
     for (const auto folder : std::as_const(_folders)) {
         settings.setArrayIndex(i++);
@@ -230,6 +247,14 @@ void FolderMan::saveFolders()
         definitionToSave.setDisplayName(folder->displayName());
         FolderDefinition::save(settings, definitionToSave);
     }
+#ifdef Q_OS_MACOS
+    if (_fileProvider) {
+        for (const auto &definition : _fileProvider->deferredDefinitions()) {
+            settings.setArrayIndex(i++);
+            FolderDefinition::save(settings, definition);
+        }
+    }
+#endif
     settings.endArray();
 }
 
@@ -261,8 +286,58 @@ VfsAccount *FolderMan::vfsAccount(const QUuid &accountUuid)
     auto &account = _vfsAccounts[accountUuid];
     if (!account) {
         account = new VfsAccount(accountUuid, this);
+#ifdef Q_OS_MACOS
+        if (_fileProvider) {
+            _fileProvider->vfsAccountCreated(account);
+        }
+#endif
     }
     return account;
+}
+
+bool FolderMan::usesFileProvider()
+{
+    return VfsPluginManager::instance().bestAvailableVfsMode() == Vfs::Mode::MacFileProvider;
+}
+
+#ifdef Q_OS_MACOS
+FileProviderFolders *FolderMan::fileProvider()
+{
+    if (!_fileProvider) {
+        _fileProvider = new FileProviderFolders(this);
+        connect(_fileProvider, &FileProviderFolders::warningChanged, this, &FolderMan::fileProviderWarningChanged);
+        for (auto *account : std::as_const(_vfsAccounts)) {
+            _fileProvider->vfsAccountCreated(account);
+        }
+    }
+    return _fileProvider;
+}
+#endif
+
+void FolderMan::startFileProvider()
+{
+#ifdef Q_OS_MACOS
+    if (usesFileProvider() || _fileProvider) {
+        fileProvider()->start();
+    }
+#endif
+}
+
+void FolderMan::reimportFileProviderSpace([[maybe_unused]] Folder *folder)
+{
+#ifdef Q_OS_MACOS
+    fileProvider()->reimport(folder);
+#endif
+}
+
+QString FolderMan::fileProviderWarning() const
+{
+#ifdef Q_OS_MACOS
+    if (_fileProvider) {
+        return _fileProvider->warning();
+    }
+#endif
+    return {};
 }
 
 void FolderMan::slotFolderCanSyncChanged()
@@ -458,6 +533,11 @@ void FolderMan::removeFolder(Folder *f)
     }
 
     f->setSyncPaused(true);
+#ifdef Q_OS_MACOS
+    if (_fileProvider) {
+        _fileProvider->folderAboutToBeRemoved(f);
+    }
+#endif
     f->wipeForRemoval();
 
     unloadFolder(f);
@@ -755,6 +835,18 @@ Folder *FolderMan::addFolderFromWizard(const AccountStatePtr &accountStatePtr, F
 
 Folder *FolderMan::addFolderFromFolderWizardResult(const AccountStatePtr &accountStatePtr, const SyncConnectionDescription &description)
 {
+#ifdef Q_OS_MACOS
+    if (usesFileProvider()) {
+        fileProvider()->addSpaceFolder(
+            accountStatePtr, {description.davUrl, description.spaceId, description.displayName, description.priority}, [this](Folder *folder) {
+                if (folder) {
+                    setSyncEnabled(true);
+                    scheduleAllFolders();
+                }
+            });
+        return nullptr;
+    }
+#endif
     FolderDefinition definition{accountStatePtr->account()->uuid(), description.davUrl, description.spaceId, description.displayName};
     definition.setLocalPath(description.localPath);
     auto f = addFolderFromWizard(accountStatePtr, std::move(definition), description.useVirtualFiles);

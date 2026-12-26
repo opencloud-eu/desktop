@@ -41,6 +41,7 @@ namespace GraphApi {
 
     Q_SIGNALS:
         void spaceChanged(OCC::GraphApi::Space *space) const;
+        void spaceRemoved(const QString &spaceId) const;
         void updated();
         void ready() const;
 

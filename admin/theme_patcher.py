@@ -136,6 +136,15 @@ class Patcher(object):
         content = Patcher.replaceAll(content, {
             "<string>OpenCloud Desktop</string>": f"<string>{self.applicationDisplayName}</string>",
             "<string>OpenCloud</string>": f"<string>{self.applicationName}</string>",
+            "<string>eu.opencloud.desktop</string>": f"<string>{self.organizationDomain}</string>",
+        })
+        infoPlist.write_text(content)
+
+        infoPlist = self.bundleRoot / "Contents/PlugIns/FileProviderExt.appex/Contents/Info.plist"
+        content = infoPlist.read_text()
+        content = Patcher.replaceAll(content, {
+            "<string>OpenCloud</string>": f"<string>{self.applicationName}</string>",
+            "eu.opencloud.desktop": self.organizationDomain,
         })
         infoPlist.write_text(content)
 

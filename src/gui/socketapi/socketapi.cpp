@@ -830,7 +830,7 @@ void SocketApi::command_V2_VFS_HYDRATE_FILE(const QSharedPointer<SocketApiJobV2>
     });
     expiry->start();
     _pendingStreams.insert(token, {job, account->space(spaceId), fileId, expiry});
-    job->success({{QStringLiteral("token"), token}});
+    job->success({{QStringLiteral("token"), token}, {QStringLiteral("item"), item->value(QStringLiteral("item"))}});
 }
 
 void SocketApi::handleStreamConnection(QLocalSocket *socket, const QString &token)

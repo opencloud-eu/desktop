@@ -27,6 +27,10 @@
 #include "updater/updater.h"
 #endif
 
+#ifdef Q_OS_MACOS
+#include "gui/macOS/fileproviderdomainmanager.h"
+#endif
+
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QCryptographicHash>
@@ -415,6 +419,9 @@ int main(int argc, char **argv)
 
         // Create the (Q)Application instance:
         QApplication app(argc, argv);
+#ifdef Q_OS_MACOS
+        FileProviderDomainManager::disableProcessMaterialization();
+#endif
 
         // this might change the application name etc
         if (auto result = Resources::JsonTheme::instance().loadSystemTheme()) {
@@ -490,6 +497,7 @@ int main(int argc, char **argv)
         }
 
         auto ocApp = Application::createInstance(displayLanguage, options.debugMode);
+        FolderMan::instance()->startFileProvider();
 
         QObject::connect(platform.get(), &Platform::requestAttention, ocApp.get(), &Application::showSettings);
 
