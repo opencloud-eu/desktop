@@ -77,6 +77,11 @@ const QString pauseSyncWhenMeteredC()
 }
 const QString moveToTrashC() { return QStringLiteral("moveToTrash"); }
 
+QString notificationChannelKey(NotificationChannel channel)
+{
+    return QStringLiteral("Notifications/%1").arg(Utility::enumToString(channel));
+}
+
 const QString issuesWidgetFilterC()
 {
     return QStringLiteral("issuesWidgetFilter");
@@ -414,6 +419,16 @@ bool ConfigFile::moveToTrash() const
 void ConfigFile::setMoveToTrash(bool isChecked)
 {
     setValue(moveToTrashC(), isChecked);
+}
+
+bool ConfigFile::notificationChannelEnabled(NotificationChannel channel) const
+{
+    return getValue(notificationChannelKey(channel), true).toBool();
+}
+
+void ConfigFile::setNotificationChannelEnabled(NotificationChannel channel, bool enabled)
+{
+    setValue(notificationChannelKey(channel), enabled);
 }
 
 bool ConfigFile::crashReporter() const

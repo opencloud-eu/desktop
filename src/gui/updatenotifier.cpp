@@ -52,7 +52,7 @@ void UpdateNotifier::checkForUpdates(const AccountPtr &account)
                                         tr("A new version %1 is available. You are using version %2.",
                                             "The first placeholder is the new version, the second one the current version")
                                             .arg(currentVersion, version().toString()),
-                                        Resources::FontIcon(u''));
+                                        Resources::FontIcon(u''), NotificationChannel::AppUpdates);
                                     notification->setButtonText(tr("Open Download Page"));
                                     connect(notification, &Notification::clicked, this, [url] { QDesktopServices::openUrl(url); });
                                     ocApp()->notificationManager()->pushNotification(notification);

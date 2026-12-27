@@ -172,7 +172,7 @@ void Application::slotAccountStateAdded(AccountStatePtr accountState) const
                    "Using this client with unsupported server versions is untested and "
                    "potentially dangerous. Proceed at your own risk.")
                     .arg(account->displayNameWithHost(), account->capabilities().status().versionString()),
-                Resources::FontIcon(u'')));
+                Resources::FontIcon(u''), NotificationChannel::Server));
         }
     });
 
