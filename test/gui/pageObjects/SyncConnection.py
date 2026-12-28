@@ -47,7 +47,7 @@ class SyncConnection:
         return None
 
     @staticmethod
-    def open_menu(sync_connection):
+    def open_menu(sync_connection, shift):
         connection = None
         connection_elements = SyncConnection.get_sync_connections()
         if not connection_elements:
@@ -60,14 +60,21 @@ class SyncConnection:
                 break
         if connection is None:
             raise NoSuchElementException(f"Sync connection '{sync_connection}' not found")
-        connection.native_click(button='right')
+        if shift:
+            connection.native_click(shift, button='right')
+        else:
+            connection.native_click(button='right')
 
     @staticmethod
-    def perform_action(action, sync_connection=None):
+    def perform_action(action, sync_connection=None, shift=False):
         if sync_connection is None:
             sync_connection = get_config('syncConnectionName')
-        SyncConnection.open_menu(sync_connection)
+        SyncConnection.open_menu(sync_connection, shift)
         app().find_element(SyncConnection.MENU_ITEM.by, action).click()
+
+    @staticmethod
+    def copy_url_to_clipboard():
+        SyncConnection.perform_action("Copy URL to clipboard", shift=True)
 
     @staticmethod
     def force_sync():

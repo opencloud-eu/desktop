@@ -24,3 +24,12 @@ Feature: File Explorer Context Menu
         Then the private link should be copied to the clipboard
         When user "Alice" copies the private link of folder "mydocs" from the file explorer context menu
         Then the private link should be copied to the clipboard
+
+    
+    Scenario: Copy the URL of space to the clipboard
+        Given user "Alice" has been created in the server with default attributes
+        And user "Alice" has created folder "copy-folder" in the server
+        And user "Alice" has set up a client with default settings
+        Then the folder "copy-folder" should exist on the file system
+        When the user selects "Copy URL to clipboard" in the space window
+        Then the URL should be copied to the clipboard

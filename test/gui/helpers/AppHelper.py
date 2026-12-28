@@ -7,6 +7,7 @@ from appium.webdriver import Remote, WebElement
 from appium.options.common.base import AppiumOptions
 from appium.webdriver.common.appiumby import AppiumBy as By
 from selenium.common.exceptions import WebDriverException, NoSuchElementException
+from selenium.webdriver.common.keys import Keys
 
 import helpers.api.http_helper as request
 from helpers.ConfigHelper import get_config, get_app_env, is_linux, is_windows
@@ -16,14 +17,23 @@ from helpers.Utils import wait_for
 from helpers.FilesHelper import normalize_path
 
 
-def native_click(self, **kwargs):
+def native_click(self, shift=False, **kwargs):
     x, y = get_element_center_xy(self)
     win_x, win_y = get_window_location()
     if x < win_x:
         x = x + win_x
     if y < win_y:
         y = y + win_y
-    pyautogui.click(x, y, **kwargs)
+
+    if shift:
+        shift_key = get_key(Keys.SHIFT)
+        pyautogui.keyDown(shift_key)
+
+    try:
+        pyautogui.click(x, y, **kwargs)
+    finally:
+        if shift:
+            pyautogui.keyUp(shift_key)
 
 
 def native_double_click(self, **kwargs):
