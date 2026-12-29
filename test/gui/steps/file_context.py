@@ -511,3 +511,11 @@ def step(context):
         f'Clipboard content "{clipboard_content}" does not match the private link pattern "{link_pattern}"'
     ):
         (re.fullmatch(link_pattern, clipboard_content)).should_not.be.none
+
+
+@Then('the URL should be copied to the clipboard')
+def step(context):
+    clipboard_content = FileExplorer.get_clipboard_content()
+
+    with ensure("Clipboard should not be empty"):
+        clipboard_content.should_not.be.empty

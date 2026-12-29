@@ -1,6 +1,6 @@
 import secrets
 from sure import ensure
-from behave import given as Given, then as Then
+from behave import when as When, given as Given, then as Then
 
 from pageObjects.EnterPassword import EnterPassword
 from pageObjects.Toolbar import Toolbar
@@ -17,6 +17,7 @@ from helpers.SpaceHelper import (
 )
 from helpers.api.webdav_helper import patch_resource_properties
 from helpers.ConfigHelper import set_config
+from pageObjects.SyncConnection import SyncConnection
 
 
 @Given('the administrator has created a space "{space_name}"')
@@ -82,3 +83,8 @@ def step(context, user, space_name, resource_name):
     exists = resource_exists(space_name, resource_name, user)
     with ensure('Resource "{0}" should exist but it does not', resource_name):
         exists.should.be.true
+
+
+@When('the user selects "Copy URL to clipboard" in the space window')
+def step(context):
+    SyncConnection.copy_url_to_clipboard()
